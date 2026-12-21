@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POLÍTICAS DE IGUALDAD, VIOLENCIA DE GÉNERO, LGTBI, DISCAPACIDAD Y DEPENDENCIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --card: #ffffff;
+  --text: #22252b;
+  --muted: #5d6470;
+  --accent: #8a1c2b;
+  --accent-soft: #f4e6e8;
+  --line: #e3e0d8;
+  --quote: #faf8f3;
+  --tip: #1d6b52;
+  --tip-soft: #e3f2ec;
+  --warn: #8a5a00;
+  --warn-soft: #fbf0d9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181b;
+    --card: #1f2125;
+    --text: #e8e6e1;
+    --muted: #a3a8b1;
+    --accent: #e08a97;
+    --accent-soft: #33252a;
+    --line: #34363c;
+    --quote: #25272c;
+    --tip: #7fd1b2;
+    --tip-soft: #1d2f29;
+    --warn: #f0c46a;
+    --warn-soft: #332a17;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", Tahoma, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+header.hero {
+  padding: 40px 0 24px;
+  border-bottom: 3px solid var(--accent);
+  margin-bottom: 24px;
+}
+.kicker {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: .85rem;
+}
+h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; }
+.sub { margin: 0; color: var(--muted); font-size: 1rem; }
+
+nav.toc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+nav.toc strong { display: block; margin-bottom: 8px; }
+nav.toc ol {
+  margin: 0; padding-left: 1.3em;
+  columns: 2 260px; column-gap: 32px;
+}
+nav.toc li { margin: 2px 0; break-inside: avoid; }
+a { color: var(--accent); text-underline-offset: 3px; }
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  scroll-margin-top: 12px;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+h3 { margin: 22px 0 6px; font-size: 1.15rem; }
+h3 small { display: block; font-weight: 400; color: var(--muted); font-size: .9rem; }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 1.3em; }
+li { margin: 6px 0; }
+.note {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.truco {
+  background: var(--tip-soft);
+  border-left: 4px solid var(--tip);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.truco strong:first-child { color: var(--tip); }
+.aviso {
+  background: var(--warn-soft);
+  border-left: 4px solid var(--warn);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.aviso strong:first-child { color: var(--warn); }
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: .85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge.nuevo { background: var(--warn-soft); color: var(--warn); }
+.articulo {
+  background: var(--quote);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.articulo h3 { margin-top: 0; color: var(--accent); }
+.articulo ol { margin: 8px 0; padding-left: 1.5em; }
+.articulo ol.letras { list-style: lower-alpha; }
+.articulo li { margin: 8px 0; }
+.tabla-wrap { overflow-x: auto; margin: 12px 0; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--accent-soft); color: var(--accent); }
+details {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  background: var(--quote);
+}
+details summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style-position: outside;
+}
+details[open] summary { margin-bottom: 8px; }
+details .resp {
+  background: var(--tip-soft);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 32px; }
+
+@media (max-width: 600px) {
+  body { font-size: 1.05rem; }
+  section { padding: 16px; }
+  header.hero { padding-top: 24px; }
+}
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  section, nav.toc, .articulo { border-color: #ccc; break-inside: avoid; }
+  details { break-inside: avoid; }
+  details .resp { display: block; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">LO 3/2007 · LO 1/2004 · Ley 15/2022 · Ley 4/2023 · RDLeg 1/2013 · Ley 39/2006 · arts. 9.2, 14 y 49 CE</p>
+  <h1>POLÍTICAS DE IGUALDAD Y CONTRA LA VIOLENCIA DE GÉNERO. IGUALDAD DE TRATO DE LAS PERSONAS LGTBI. DISCAPACIDAD Y DEPENDENCIA</h1>
+  <p class="sub">Resumen de estudio, trucos de examen y texto literal de los artículos clave · Técnico Auxiliar de Informática · Actualizado a diciembre de 2026</p>
+</header>
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol>
+    <li><a href="#mapa">El mapa del tema: qué ley es cuál</a></li>
+    <li><a href="#igualdad">Igualdad de mujeres y hombres (LO 3/2007)</a></li>
+    <li><a href="#age">La igualdad en el empleo público y la AGE</a></li>
+    <li><a href="#violencia">Violencia de género (LO 1/2004)</a></li>
+    <li><a href="#trato">Igualdad de trato y no discriminación (Ley 15/2022)</a></li>
+    <li><a href="#lgtbi">Personas trans y LGTBI (Ley 4/2023)</a></li>
+    <li><a href="#discapacidad">Discapacidad: régimen jurídico</a></li>
+    <li><a href="#informatico">El rincón del informático: accesibilidad digital</a></li>
+    <li><a href="#dependencia">Dependencia (Ley 39/2006)</a></li>
+    <li><a href="#organismos">Quién es quién: organismos</a></li>
+    <li><a href="#cifras">Cifras, plazos y porcentajes clave</a></li>
+    <li><a href="#trucos">Trucos para acertar en el test</a></li>
+    <li><a href="#trampas">Trampas típicas de examen</a></li>
+    <li><a href="#test">Ponte a prueba</a></li>
+    <li><a href="#articulos">Texto de los artículos clave</a></li>
+  </ol>
+</nav>
+
+<section id="mapa">
+  <h2>1. El mapa del tema: qué ley es cuál</h2>
+  <p>Este tema parece enorme, pero son <strong>seis normas</strong> que cuelgan de <strong>tres artículos de la Constitución</strong>. Si tienes el mapa claro, cada pregunta encaja en su cajón.</p>
+
+  <h3>Las raíces constitucionales</h3>
+  <ul>
+    <li><strong>Art. 14 CE:</strong> igualdad ante la ley y prohibición de discriminación (nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social). Es la <strong>igualdad formal</strong>.</li>
+    <li><strong>Art. 9.2 CE:</strong> los poderes públicos deben hacer que la igualdad sea <strong>real y efectiva</strong> y remover los obstáculos. Es la <strong>igualdad material</strong> y la base de las <strong>acciones positivas</strong>.</li>
+    <li><strong>Art. 49 CE:</strong> personas con discapacidad. <strong>Reformado el 15 de febrero de 2024</strong> (BOE del 17): desaparece el término “disminuidos”. Es la <strong>primera reforma constitucional de contenido social</strong>. <span class="badge nuevo">clásico de examen</span></li>
+    <li>También suenan: art. 10 (dignidad), art. 35 (no discriminación por razón de sexo en el trabajo) y art. 50 (tercera edad).</li>
+  </ul>
+
+  <div class="tabla-wrap">
+  <table>
+    <thead>
+      <tr><th>Norma</th><th>Apodo</th><th>Tipo</th><th>Fecha</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>LO 3/2007</strong></td><td>Ley de Igualdad</td><td>Orgánica</td><td>22 de marzo de 2007</td></tr>
+      <tr><td><strong>LO 1/2004</strong></td><td>Ley Integral contra la Violencia de Género</td><td>Orgánica</td><td>28 de diciembre de 2004</td></tr>
+      <tr><td><strong>Ley 15/2022</strong></td><td>Ley Integral de Igualdad de Trato (“Ley Zerolo”)</td><td><strong>Ordinaria</strong></td><td>12 de julio de 2022</td></tr>
+      <tr><td><strong>Ley 4/2023</strong></td><td>“Ley Trans” / Ley LGTBI</td><td><strong>Ordinaria</strong></td><td>28 de febrero de 2023</td></tr>
+      <tr><td><strong>RDLeg 1/2013</strong></td><td>Texto Refundido de la Ley General de Discapacidad (TRLGDPD)</td><td>Decreto legislativo (texto refundido)</td><td>29 de noviembre de 2013</td></tr>
+      <tr><td><strong>Ley 39/2006</strong></td><td>Ley de Dependencia</td><td><strong>Ordinaria</strong></td><td>14 de diciembre de 2006</td></tr>
+      <tr><td><strong>Ley 4/2026</strong></td><td>Reforma de discapacidad y dependencia</td><td>Ordinaria</td><td>1 de octubre de 2026 (en vigor el 23 de octubre)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="truco"><strong>Truco:</strong> solo son <strong>orgánicas</strong> las dos “de mujeres”: <strong>LO 3/2007</strong> (igualdad) y <strong>LO 1/2004</strong> (violencia de género). Si en una opción lees “Ley Orgánica 4/2023” o “Ley Orgánica 39/2006”, es <strong>falsa</strong>.</div>
+
+  <h3>Normas internacionales que más se preguntan</h3>
+  <ul>
+    <li><strong>CEDAW</strong> (ONU, 1979): Convención sobre la eliminación de todas las formas de discriminación contra la mujer.</li>
+    <li><strong>Convenio de Estambul</strong> (Consejo de Europa, 2011): prevención y lucha contra la violencia contra las mujeres y la violencia doméstica. En vigor en España desde el 1 de agosto de 2014.</li>
+    <li><strong>Convención Internacional sobre los Derechos de las Personas con Discapacidad</strong> (ONU, Nueva York, 13 de diciembre de 2006). Cambia el enfoque de la discapacidad: de “médico/asistencial” a <strong>derechos humanos</strong>.</li>
+  </ul>
+</section>
+
+<section id="igualdad">
+  <h2>2. Igualdad de mujeres y hombres <small style="font-size:.9rem;color:var(--muted)">LO 3/2007</small></h2>
+  <p>Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres. Transpone directivas europeas sobre igualdad de trato.</p>
+
+  <h3>Objeto y ámbito <small>arts. 1 y 2</small></h3>
+  <ul>
+    <li><strong>Objeto:</strong> hacer efectivo el derecho de igualdad de trato y de oportunidades entre mujeres y hombres, en particular eliminando la discriminación de la mujer en cualquier ámbito de la vida.</li>
+    <li><strong>Ámbito:</strong> <strong>todas las personas físicas y jurídicas</strong>, públicas o privadas, que se encuentren o actúen en territorio español, <strong>cualquiera que sea su nacionalidad, domicilio o residencia</strong>.</li>
+    <li>La igualdad es un <strong>principio informador</strong> del ordenamiento: se integra en la interpretación y aplicación de las normas <span class="badge">art. 4</span>.</li>
+  </ul>
+
+  <h3>Conceptos estrella <small>arts. 6 a 11</small></h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Concepto</th><th>En pocas palabras</th></tr></thead>
+    <tbody>
+      <tr><td>Discriminación <strong>directa</strong> <span class="badge">art. 6.1</span></td><td>Trato menos favorable a una persona <strong>por su sexo</strong> que a otra en situación comparable.</td></tr>
+      <tr><td>Discriminación <strong>indirecta</strong> <span class="badge">art. 6.2</span></td><td>Una norma o práctica <strong>aparentemente neutra</strong> que perjudica en particular a un sexo, salvo justificación objetiva, legítima, necesaria y adecuada.</td></tr>
+      <tr><td><strong>Acoso sexual</strong> <span class="badge">art. 7.1</span></td><td>Comportamiento verbal o físico <strong>de naturaleza sexual</strong> que atenta contra la dignidad.</td></tr>
+      <tr><td><strong>Acoso por razón de sexo</strong> <span class="badge">art. 7.2</span></td><td>Comportamiento <strong>en función del sexo</strong> de una persona que atenta contra su dignidad y crea un entorno intimidatorio, degradante u ofensivo.</td></tr>
+      <tr><td>Embarazo y maternidad <span class="badge">art. 8</span></td><td>Todo trato desfavorable por embarazo o maternidad es <strong>discriminación directa</strong>.</td></tr>
+      <tr><td>Indemnidad <span class="badge">art. 9</span></td><td>Prohibidas las represalias contra quien reclama la igualdad.</td></tr>
+      <tr><td>Consecuencias <span class="badge">art. 10</span></td><td>Los actos discriminatorios son <strong>nulos</strong> y generan responsabilidad (reparación e indemnización).</td></tr>
+      <tr><td><strong>Acciones positivas</strong> <span class="badge">art. 11</span></td><td>Medidas específicas en favor de las mujeres para corregir desigualdades de hecho. Deben ser <strong>razonables, proporcionadas y temporales</strong> (mientras subsista la desigualdad). También pueden adoptarlas los particulares.</td></tr>
+      <tr><td>Carga de la prueba <span class="badge">art. 13</span></td><td>Si se aportan indicios, es el <strong>demandado</strong> quien debe probar que no discriminó. <strong>No se aplica en los procesos penales.</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="truco"><strong>Truco “sexual” vs “sexo”:</strong> si la conducta tiene <strong>contenido sexual</strong> (comentarios, tocamientos) es <strong>acoso sexual</strong>. Si se trata peor a alguien <strong>por ser mujer u hombre</strong>, sin contenido sexual (p. ej., apartarla de un proyecto por estar embarazada), es <strong>acoso por razón de sexo</strong>.</div>
+
+  <h3>Políticas públicas <small>Título II</small></h3>
+  <ul>
+    <li><strong>Transversalidad</strong> (<em>mainstreaming</em>): la igualdad informa la actuación de todos los poderes públicos <span class="badge">art. 15</span>.</li>
+    <li><strong>Plan Estratégico de Igualdad de Oportunidades</strong>: lo aprueba el <strong>Gobierno</strong> periódicamente <span class="badge">art. 17</span>.</li>
+    <li><strong>Informe periódico</strong> sobre la efectividad del principio de igualdad, del Gobierno a las Cortes <span class="badge">art. 18</span>.</li>
+    <li><strong>Informes de impacto de género</strong> en proyectos de disposiciones de carácter general y planes de especial relevancia <span class="badge">art. 19</span>.</li>
+    <li><strong>Estadísticas</strong> desagregadas por sexo <span class="badge">art. 20</span>.</li>
+  </ul>
+
+  <h3>Igualdad en la empresa <small>Título IV</small></h3>
+  <ul>
+    <li><strong>Planes de igualdad obligatorios</strong> en empresas de <strong>50 o más</strong> personas trabajadoras; también cuando lo diga el convenio colectivo o lo acuerde la autoridad laboral en un procedimiento sancionador <span class="badge">art. 45</span>.</li>
+    <li>Se inscriben en un <strong>registro</strong> de planes de igualdad e incluyen diagnóstico y auditoría retributiva <span class="badge">art. 46</span>.</li>
+    <li><strong>Distintivo “Igualdad en la Empresa”</strong> para empresas destacadas <span class="badge">art. 50</span>.</li>
+  </ul>
+
+  <h3>Presencia equilibrada y paridad</h3>
+  <ul>
+    <li><strong>Composición equilibrada:</strong> las personas de cada sexo <strong>no superan el 60 % ni bajan del 40 %</strong> <span class="badge">DA 1.ª</span>.</li>
+    <li>La <strong>LO 2/2024</strong>, de 1 de agosto, de representación paritaria, refuerza esta regla: listas electorales con alternancia de sexos (“cremallera”), Consejo de Ministros paritario y cuotas en consejos de administración de grandes empresas cotizadas.</li>
+  </ul>
+
+  <h3>Órganos <small>Título VIII</small></h3>
+  <ul>
+    <li><strong>Comisión Interministerial de Igualdad</strong> entre mujeres y hombres <span class="badge">art. 76</span>.</li>
+    <li><strong>Unidades de Igualdad</strong> en <strong>todos los Ministerios</strong> <span class="badge">art. 77</span>.</li>
+    <li><strong>Consejo de Participación de la Mujer</strong>: órgano colegiado de consulta y participación de las asociaciones de mujeres <span class="badge">art. 78</span>.</li>
+  </ul>
+</section>
+
+<section id="age">
+  <h2>3. La igualdad en el empleo público y la AGE</h2>
+  <p>El <strong>Título V de la LO 3/2007</strong> (arts. 51 a 68) es el que más cae en oposiciones de la AGE, porque te afecta directamente como futuro funcionario.</p>
+  <ul>
+    <li><strong>Criterios de actuación</strong> de las Administraciones: remover obstáculos en el acceso y la carrera, facilitar la conciliación, fomentar la formación en igualdad, presencia equilibrada en órganos de selección y valoración, eliminar discriminaciones retributivas <span class="badge">art. 51</span>.</li>
+    <li><strong>Órganos de selección</strong> y comisiones de valoración: composición equilibrada de mujeres y hombres <span class="badge">art. 53</span> (y art. 60 TREBEP).</li>
+    <li><strong>Informe de impacto de género</strong> en la aprobación de convocatorias de pruebas selectivas <span class="badge">art. 55</span>.</li>
+    <li><strong>Preferencia durante 1 año</strong> en los cursos de formación para quien se reincorpore tras un permiso por nacimiento o una excedencia por cuidado de familiares <span class="badge">art. 60</span>.</li>
+    <li><strong>Formación en igualdad</strong>: las pruebas de acceso al empleo público incluyen el estudio del principio de igualdad. <em>Por eso estás estudiando este tema.</em> <span class="badge">art. 61</span></li>
+    <li><strong>Protocolo de actuación frente al acoso sexual y por razón de sexo</strong> <span class="badge">art. 62</span>.</li>
+    <li><strong>Plan de Igualdad de la AGE</strong>: lo aprueba el <strong>Gobierno (Consejo de Ministros) al inicio de cada legislatura</strong> <span class="badge">art. 64</span>.</li>
+  </ul>
+
+  <div class="note"><strong>Actualidad:</strong> el vigente es el <strong>IV Plan para la igualdad de género en la AGE</strong> y sus organismos públicos, aprobado por Acuerdo del Consejo de Ministros de <strong>7 de octubre de 2025</strong> (BOE de 4 de noviembre de 2025). Se organiza en <strong>6 ejes</strong>, 20 objetivos y 45 medidas, con especial atención a la <strong>brecha salarial</strong>. Los anteriores fueron de 2011, 2015 y 2020.</div>
+
+  <h3>Derechos de conciliación en el TREBEP (lo justo para el test)</h3>
+  <ul>
+    <li>Permiso por <strong>nacimiento</strong>: es <strong>igual e intransferible</strong> para la madre biológica y para el otro progenitor, con 6 semanas obligatorias e ininterrumpidas tras el parto (la duración total se ha ampliado en 2025; comprueba la cifra vigente en el art. 49 TREBEP consolidado).</li>
+    <li>Permiso por razón de <strong>violencia de género</strong> para la funcionaria: las faltas de asistencia, totales o parciales, se consideran justificadas; derecho a reducción o reordenación de jornada <span class="badge">art. 49.d TREBEP</span>.</li>
+  </ul>
+</section>
+
+<section id="violencia">
+  <h2>4. Violencia de género <small style="font-size:.9rem;color:var(--muted)">LO 1/2004</small></h2>
+  <p>Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral contra la Violencia de Género. Fue pionera en Europa.</p>
+
+  <h3>¿Qué es violencia de género para esta ley? <small>art. 1</small></h3>
+  <ul>
+    <li>La que se ejerce <strong>sobre las mujeres</strong> como manifestación de la <strong>discriminación, la desigualdad y las relaciones de poder</strong> de los hombres sobre ellas…</li>
+    <li>…por parte de quienes <strong>sean o hayan sido sus cónyuges</strong> o estén o hayan estado ligados a ellas por <strong>relaciones similares de afectividad, aun sin convivencia</strong>.</li>
+    <li>Comprende violencia <strong>física y psicológica</strong>, incluidas agresiones a la libertad sexual, amenazas, coacciones y privación arbitraria de libertad.</li>
+    <li><strong>Violencia vicaria</strong> (art. 1.4, añadido por la LO 8/2021): la ejercida sobre <strong>hijos e hijas u otros familiares menores</strong> para causar daño a la mujer.</li>
+  </ul>
+  <div class="truco"><strong>Truco de las 3 claves:</strong> para que sea violencia de género <em>en sentido de la LO 1/2004</em> necesitas <strong>(1) víctima mujer + (2) agresor hombre + (3) relación de pareja o expareja</strong>, aunque no hayan convivido. Si falta la relación de pareja (un desconocido, un jefe), no entra en la LO 1/2004, aunque pueda ser violencia sexual (LO 10/2022).</div>
+
+  <h3>Estructura de la ley</h3>
+  <ol>
+    <li><strong>Título I:</strong> Sensibilización, prevención y detección (educación, publicidad, sanidad).</li>
+    <li><strong>Título II:</strong> Derechos de las mujeres víctimas.</li>
+    <li><strong>Título III:</strong> Tutela institucional.</li>
+    <li><strong>Título IV:</strong> Tutela penal.</li>
+    <li><strong>Título V:</strong> Tutela judicial.</li>
+  </ol>
+  <div class="truco"><strong>Regla mnemotécnica:</strong> “<strong>S</strong>é <strong>D</strong>e <strong>I</strong>nmediato: <strong>P</strong>ide <strong>J</strong>usticia” → <strong>S</strong>ensibilización, <strong>D</strong>erechos, <strong>I</strong>nstitucional, <strong>P</strong>enal, <strong>J</strong>udicial.</div>
+
+  <h3>Derechos de las víctimas <small>Título II</small></h3>
+  <ul>
+    <li><strong>Información</strong> <span class="badge">art. 18</span>, <strong>asistencia social integral</strong> <span class="badge">art. 19</span> y <strong>asistencia jurídica gratuita</strong>, inmediata y especializada <span class="badge">art. 20</span>.</li>
+    <li><strong>Derechos laborales</strong>: reducción o reordenación de jornada, movilidad geográfica, cambio de centro, suspensión con reserva del puesto y extinción del contrato <span class="badge">art. 21</span>.</li>
+    <li><strong>Funcionarias</strong>: reducción o reordenación de jornada, movilidad geográfica y <strong>excedencia por violencia de género</strong> <span class="badge">arts. 24-26</span>.</li>
+    <li><strong>Ayuda económica</strong> para víctimas con rentas bajas y especiales dificultades de empleo: equivalente a <strong>6 meses de subsidio por desempleo</strong>, ampliable según discapacidad o cargas familiares <span class="badge">art. 27</span>.</li>
+    <li>Prioridad en el acceso a <strong>vivienda protegida</strong> y residencias públicas para mayores <span class="badge">art. 28</span>.</li>
+  </ul>
+
+  <h3>Excedencia por violencia de género (TREBEP, art. 89.5)</h3>
+  <ul>
+    <li><strong>Sin</strong> tiempo mínimo de servicios previos y <strong>sin</strong> plazo de permanencia.</li>
+    <li>Primeros <strong>6 meses</strong>: reserva del puesto, cómputo de antigüedad y trienios.</li>
+    <li>Prorrogable por periodos de <strong>3 meses</strong>, hasta un máximo de <strong>18 meses</strong>, si la tutela judicial lo exige.</li>
+    <li>Los <strong>2 primeros meses</strong>: <strong>retribuciones íntegras</strong>.</li>
+  </ul>
+  <div class="truco"><strong>Truco “6-3-18-2”:</strong> 6 meses de reserva, prórrogas de 3, tope de 18 y 2 meses cobrando. Ordénalos de mayor a menor: 18 → 6 → 3 → 2.</div>
+
+  <h3>Acreditación de la condición de víctima <small>art. 23</small></h3>
+  <ul>
+    <li>Sentencia condenatoria, <strong>orden de protección</strong>, cualquier resolución judicial con medida cautelar o <strong>informe del Ministerio Fiscal</strong>.</li>
+    <li>También mediante <strong>informe de los servicios sociales</strong>, de los servicios especializados o de acogida (no hace falta denuncia para acceder a estos derechos).</li>
+  </ul>
+
+  <h3>Tutela institucional <small>Título III</small></h3>
+  <ul>
+    <li><strong>Delegación del Gobierno contra la Violencia de Género</strong> (en el Ministerio de Igualdad) <span class="badge">art. 29</span>.</li>
+    <li><strong>Observatorio Estatal de Violencia sobre la Mujer</strong>: órgano colegiado de asesoramiento, evaluación y propuesta; informe anual <span class="badge">art. 30</span>.</li>
+    <li>Unidades especializadas en las <strong>Fuerzas y Cuerpos de Seguridad</strong> <span class="badge">art. 31</span>.</li>
+  </ul>
+
+  <h3>Tutela judicial <small>Título V</small></h3>
+  <ul>
+    <li><strong>Juzgados de Violencia sobre la Mujer</strong>, con competencias penales y civiles. Con la <strong>LO 1/2025</strong> pasan a ser <strong>Secciones de Violencia sobre la Mujer</strong> de los Tribunales de Instancia y asumen también la <strong>violencia sexual</strong>.</li>
+    <li><strong>Fiscal contra la Violencia sobre la Mujer</strong> (Fiscal de Sala) <span class="badge">art. 70</span>.</li>
+    <li><strong>Medidas de protección</strong>: salida del domicilio, <strong>alejamiento</strong>, suspensión de las comunicaciones, de la patria potestad o custodia, del régimen de visitas y de la tenencia de armas <span class="badge">arts. 61-69</span>.</li>
+  </ul>
+
+  <h3>Recursos que conviene conocer</h3>
+  <ul>
+    <li><strong>016</strong>: teléfono gratuito, 24 horas, en varios idiomas, que <strong>no deja rastro en la factura</strong> (aunque sí debe borrarse del historial del móvil). También por WhatsApp y correo electrónico.</li>
+    <li><strong>ATENPRO</strong>: servicio de atención y protección móvil para víctimas.</li>
+    <li><strong>VioGén</strong>: sistema del Ministerio del Interior de seguimiento integral de los casos y valoración del riesgo.</li>
+    <li>Dispositivos telemáticos (“pulseras”) para controlar las órdenes de alejamiento.</li>
+    <li><strong>Pacto de Estado contra la Violencia de Género</strong>: aprobado en 2017 y <strong>renovado en febrero de 2025</strong>.</li>
+  </ul>
+
+  <h3>Otras leyes relacionadas</h3>
+  <ul>
+    <li><strong>LO 10/2022</strong>, de 6 de septiembre, de garantía integral de la libertad sexual (“solo sí es sí”): el <strong>consentimiento</strong> es el eje de los delitos sexuales.</li>
+    <li><strong>LO 8/2021</strong>, de protección integral a la infancia y la adolescencia frente a la violencia: introdujo la violencia vicaria en el art. 1.4.</li>
+  </ul>
+  <div class="aviso"><strong>En tramitación:</strong> el <strong>Proyecto de Ley Orgánica de medidas en materia de violencia vicaria</strong> (aprobado por el Gobierno en julio de 2026) da una definición legal más completa en el art. 1.4 de la LO 1/2004 y modifica unas diez leyes. A diciembre de 2026 sigue en las Cortes: si se aprueba antes de tu examen, repásalo.</div>
+</section>
+
+<section id="trato">
+  <h2>5. Igualdad de trato y no discriminación <small style="font-size:.9rem;color:var(--muted)">Ley 15/2022</small></h2>
+  <p>Ley 15/2022, de 12 de julio, integral para la igualdad de trato y la no discriminación. Es la “ley paraguas”: protege frente a <strong>cualquier</strong> discriminación, no solo por sexo.</p>
+
+  <h3>Motivos de discriminación protegidos <small>art. 2</small></h3>
+  <p>Nacimiento, origen racial o étnico, sexo, religión, convicción u opinión, edad, discapacidad, <strong>orientación o identidad sexual</strong>, <strong>expresión de género</strong>, enfermedad o condición de salud, estado serológico o predisposición genética, lengua, situación socioeconómica, o cualquier otra condición o circunstancia personal o social.</p>
+  <div class="truco"><strong>Truco:</strong> la lista es <strong>abierta</strong> (“cualquier otra condición”). Si una pregunta dice que la ley protege “únicamente” frente a ciertos motivos, desconfía. Y fíjate en los motivos “modernos” que no están en el art. 14 CE: <strong>estado serológico, predisposición genética, situación socioeconómica, lengua y expresión de género</strong>.</div>
+
+  <h3>Tipos de discriminación <small>art. 6</small></h3>
+  <ul>
+    <li><strong>Directa</strong> e <strong>indirecta</strong> (como en la LO 3/2007).</li>
+    <li><strong>Por asociación:</strong> a una persona por su relación con otra (p. ej., madre de un niño con discapacidad).</li>
+    <li><strong>Por error:</strong> por una apreciación equivocada de las características de la persona.</li>
+    <li><strong>Múltiple:</strong> por varios motivos a la vez. <strong>Interseccional:</strong> cuando esos motivos interactúan y generan una forma específica de discriminación.</li>
+    <li><strong>Acoso discriminatorio</strong>, <strong>inducción u orden de discriminar</strong> y <strong>represalias</strong>.</li>
+    <li>La <strong>denegación de ajustes razonables</strong> a personas con discapacidad también es discriminación.</li>
+  </ul>
+
+  <h3>Garantías</h3>
+  <ul>
+    <li><strong>Inversión de la carga de la prueba</strong>: con indicios, la parte demandada debe demostrar que no discriminó. No rige en el proceso penal.</li>
+    <li>Crea la <strong>Autoridad Independiente para la Igualdad de Trato y la No Discriminación</strong>, autoridad administrativa independiente para proteger y promover la igualdad.</li>
+    <li>Régimen de <strong>infracciones</strong> leves, graves y muy graves, con multas que pueden llegar a <strong>500.000 €</strong> en las muy graves.</li>
+  </ul>
+</section>
+
+<section id="lgtbi">
+  <h2>6. Personas trans y LGTBI <small style="font-size:.9rem;color:var(--muted)">Ley 4/2023</small></h2>
+  <p>Ley 4/2023, de 28 de febrero, para la igualdad real y efectiva de las personas trans y para la garantía de los derechos de las personas LGTBI. <strong>Es ley ordinaria</strong>.</p>
+
+  <h3>Las siglas LGTBI</h3>
+  <p><strong>L</strong>esbianas, <strong>G</strong>ais, <strong>T</strong>rans, <strong>B</strong>isexuales e <strong>I</strong>ntersexuales.</p>
+
+  <h3>Conceptos que hay que distinguir <small>art. 3</small></h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Concepto</th><th>Qué es</th><th>Pista</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Orientación sexual</strong></td><td>Atracción física, sexual o afectiva hacia otras personas.</td><td>¿<strong>A quién</strong> te atrae?</td></tr>
+      <tr><td><strong>Identidad sexual</strong></td><td>Vivencia interna e individual del sexo, que puede o no coincidir con el asignado al nacer.</td><td>¿<strong>Quién eres</strong>?</td></tr>
+      <tr><td><strong>Expresión de género</strong></td><td>Manifestación externa de la identidad (forma de vestir, comportarse…).</td><td>¿<strong>Cómo te muestras</strong>?</td></tr>
+      <tr><td><strong>Persona trans</strong></td><td>Persona cuya identidad sexual no se corresponde con el sexo asignado al nacer.</td><td>Identidad ≠ sexo asignado</td></tr>
+      <tr><td><strong>Intersexualidad</strong></td><td>Personas nacidas con características sexuales (físicas, biológicas o anatómicas) que no encajan en las normas binarias.</td><td>Cuerpo, no identidad</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Medidas clave</h3>
+  <ul>
+    <li><strong>Estrategia Estatal</strong> para la igualdad de trato y no discriminación de las personas LGTBI, y <strong>Consejo de Participación de las Personas LGTBI</strong>.</li>
+    <li><strong>Prohibidas las terapias de conversión</strong> (métodos para modificar la orientación, identidad o expresión de género), incluso con consentimiento.</li>
+    <li><strong>Intersexualidad:</strong> prohibidas las modificaciones genitales en <strong>menores de 12 años</strong>, salvo indicación médica.</li>
+    <li><strong>Empresas de más de 50 personas trabajadoras</strong>: medidas planificadas para la igualdad de las personas LGTBI y <strong>protocolo frente al acoso y la violencia</strong> (desarrollado por el RD 1026/2024).</li>
+    <li><strong>Inversión de la carga de la prueba</strong> en los procedimientos por discriminación.</li>
+    <li>Infracciones y sanciones: multas de hasta <strong>150.000 €</strong> en las muy graves.</li>
+  </ul>
+
+  <h3>Rectificación registral de la mención del sexo <small>Título II</small></h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Edad</th><th>¿Cómo?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>16 años o más</strong></td><td>Por sí misma, ante el Registro Civil.</td></tr>
+      <tr><td><strong>14 a 16 años</strong></td><td>Por sí misma, <strong>asistida por sus representantes legales</strong>.</td></tr>
+      <tr><td><strong>12 a 14 años</strong></td><td>Solo con <strong>aprobación judicial</strong> (expediente de jurisdicción voluntaria).</td></tr>
+      <tr><td><strong>Menores de 12</strong></td><td>No pueden rectificar el sexo; sí pueden cambiar el nombre.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li><strong>No</strong> se exige informe médico o psicológico ni tratamientos (principio de <strong>autodeterminación</strong>).</li>
+    <li>Tras la solicitud, la persona debe <strong>ratificarla</strong> en un plazo máximo de <strong>3 meses</strong>; la resolución se dicta en un plazo máximo de <strong>4 meses</strong> desde la solicitud.</li>
+    <li><strong>Reversión:</strong> posible pasados <strong>6 meses</strong> desde la inscripción. Si después se quiere volver a rectificar, hace falta <strong>aprobación judicial</strong>.</li>
+  </ul>
+  <div class="truco"><strong>Truco de edades “16-14-12”:</strong> cada escalón de 2 años añade un “vigilante”: a los 16, nadie; a los 14, los padres; a los 12, el juez; por debajo de 12, no se puede. Y de plazos, “<strong>3 para ratificar, 4 para resolver, 6 para revertir</strong>”.</div>
+
+  <h3>Fechas</h3>
+  <ul>
+    <li><strong>17 de mayo:</strong> Día Internacional contra la LGTBIfobia.</li>
+    <li><strong>28 de junio:</strong> Día Internacional del Orgullo LGTBI.</li>
+  </ul>
+</section>
+
+<section id="discapacidad">
+  <h2>7. Discapacidad: régimen jurídico</h2>
+
+  <h3>Normas básicas</h3>
+  <ul>
+    <li><strong>Art. 49 CE</strong> (reformado en 2024): las personas con discapacidad ejercen sus derechos en condiciones de libertad e igualdad reales y efectivas; los poderes públicos impulsan su autonomía e inclusión en <strong>entornos universalmente accesibles</strong>, con atención especial a <strong>mujeres y menores</strong>.</li>
+    <li><strong>Convención de la ONU de 2006</strong>, ratificada por España en 2007 y en vigor desde 2008. Adaptada por la <strong>Ley 26/2011</strong>.</li>
+    <li><strong>RDLeg 1/2013</strong>, de 29 de noviembre: <strong>Texto Refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social</strong> (TRLGDPD). Refundió tres leyes: la <strong>LISMI</strong> (Ley 13/1982), la <strong>LIONDAU</strong> (Ley 51/2003) y la Ley 49/2007 de infracciones y sanciones.</li>
+    <li><strong>Ley 4/2026</strong>, de 1 de octubre: gran reforma del TRLGDPD para adaptarlo al nuevo art. 49 CE. <span class="badge nuevo">novedad</span></li>
+    <li><strong>Ley 8/2021</strong>: reforma civil y procesal que <strong>suprime la incapacitación judicial</strong> y la tutela de adultos; la sustituye por <strong>medidas de apoyo</strong> (voluntarias, guarda de hecho, curatela y defensor judicial).</li>
+    <li><strong>RD 888/2022</strong>: procedimiento y nuevo baremo para reconocer el grado de discapacidad.</li>
+  </ul>
+
+  <h3>¿Quién es persona con discapacidad? <small>art. 4 TRLGDPD</small></h3>
+  <ul>
+    <li>Quien presenta <strong>deficiencias físicas, mentales, intelectuales o sensoriales, previsiblemente permanentes</strong>, que al interactuar con diversas <strong>barreras</strong> pueden impedir su participación plena y efectiva en la sociedad.</li>
+    <li>A efectos de la ley: grado reconocido <strong>igual o superior al 33 %</strong>.</li>
+    <li><strong>Novedad Ley 4/2026:</strong> quien tenga reconocida una <strong>dependencia de grado I</strong> se considera con discapacidad del <strong>33 %</strong>; con <strong>grado II o III</strong>, del <strong>65 %</strong> (no se aplica en el ámbito tributario).</li>
+    <li>También se consideran con discapacidad ≥33 % (en empleo, accesibilidad e infracciones) los pensionistas de <strong>incapacidad permanente total, absoluta o gran invalidez</strong> y los de clases pasivas por incapacidad.</li>
+  </ul>
+  <div class="truco"><strong>Truco:</strong> el modelo actual es <strong>social</strong>: la discapacidad nace de la <strong>interacción entre la persona y las barreras</strong>, no solo de la deficiencia. Si una opción define la discapacidad solo como “enfermedad” o “deficiencia”, suele ser la incorrecta.</div>
+
+  <h3>Principios y definiciones <small>arts. 2 y 3</small></h3>
+  <ul>
+    <li><strong>Accesibilidad universal:</strong> condición que deben cumplir entornos, procesos, bienes, productos y servicios para ser comprensibles, utilizables y practicables por <strong>todas las personas</strong>, de la forma más autónoma y natural posible. Incluye la <strong>accesibilidad cognitiva</strong> (lectura fácil, pictogramas…). Con la Ley 4/2026 es un <strong>derecho</strong>.</li>
+    <li><strong>Diseño universal o diseño para todas las personas:</strong> concebir desde el origen las cosas para que las pueda usar todo el mundo.</li>
+    <li><strong>Ajustes razonables:</strong> adaptaciones para un caso concreto que no impongan una carga desproporcionada. <strong>No hacerlos es discriminación.</strong></li>
+    <li><strong>Diálogo civil:</strong> participación de las organizaciones de personas con discapacidad en las políticas que les afectan.</li>
+    <li>Nuevas definiciones de 2026: <strong>capacitismo</strong>, <strong>desinstitucionalización</strong>, <strong>interseccionalidad</strong>, <strong>urgencia vital</strong> y <strong>sordoceguera</strong>.</li>
+  </ul>
+  <div class="truco"><strong>Truco “antes y después”:</strong> el <strong>diseño universal</strong> se aplica <strong>antes</strong> (al diseñar, para todos); los <strong>ajustes razonables</strong>, <strong>después</strong> (para una persona concreta, cuando el diseño no basta).</div>
+
+  <h3>Empleo</h3>
+  <ul>
+    <li><strong>Cuota de reserva del 2 %</strong> en empresas públicas y privadas de <strong>50 o más</strong> trabajadores <span class="badge">art. 42</span>. Excepcionalmente, se puede cumplir con <strong>medidas alternativas</strong>.</li>
+    <li><strong>Empleo público</strong> (art. 59 TREBEP): reserva de al menos el <strong>7 % de las vacantes</strong> en las ofertas de empleo público, y de ellas al menos el <strong>2 %</strong> para personas con <strong>discapacidad intelectual</strong>. Adaptaciones de tiempos y medios en las pruebas.</li>
+    <li><strong>Empleo protegido:</strong> los antiguos <strong>Centros Especiales de Empleo</strong> pasan a llamarse <strong>Empresas para la Inclusión Laboral de las personas con discapacidad (EIDIS)</strong> con la Ley 4/2026. Su plantilla debe tener al menos un <strong>70 %</strong> de personas con discapacidad. <span class="badge nuevo">novedad</span></li>
+    <li><strong>Empleo con apoyo</strong>: acompañamiento individualizado en empresas ordinarias <span class="badge">art. 41</span>.</li>
+  </ul>
+  <div class="truco"><strong>Truco “2-7-2-70”:</strong> <strong>2 %</strong> reserva en empresas de 50 o más · <strong>7 %</strong> de vacantes públicas · de ellas <strong>2 %</strong> intelectual · <strong>70 %</strong> de plantilla en las EIDIS.</div>
+
+  <h3>Otras novedades de la Ley 4/2026 que pueden caer</h3>
+  <ul>
+    <li><strong>Programa Estatal de Promoción de la Accesibilidad Universal</strong>, financiado entre otros con las multas impuestas por la AGE.</li>
+    <li>Protección frente a la discriminación por <strong>sistemas de inteligencia artificial</strong> (sesgos, falta de transparencia o de supervisión humana).</li>
+    <li>Reserva mínima del <strong>4 %</strong> de viviendas protegidas accesibles.</li>
+    <li>Procedimiento sancionador: plazo máximo de resolución de <strong>1 año</strong>.</li>
+    <li>Prohibido el <strong>internamiento involuntario por razón de discapacidad</strong> salvo urgencia vital.</li>
+  </ul>
+
+  <h3>Fecha</h3>
+  <ul><li><strong>3 de diciembre:</strong> Día Internacional de las Personas con Discapacidad.</li></ul>
+</section>
+
+<section id="informatico">
+  <h2>8. El rincón del informático: accesibilidad digital</h2>
+  <p>En una oposición de TAI es muy probable que te pregunten por la accesibilidad de webs y apps. Este bloque conecta el tema con tu temario técnico.</p>
+  <ul>
+    <li><strong>RD 1112/2018</strong>, de 7 de septiembre, sobre accesibilidad de los <strong>sitios web y aplicaciones móviles del sector público</strong> (transpone la Directiva (UE) 2016/2102).</li>
+    <li>Principios: <strong>perceptible, operable, comprensible y robusto</strong> (los 4 principios de las WCAG).</li>
+    <li>Norma técnica: <strong>UNE-EN 301 549</strong>, que remite a las <strong>WCAG 2.1, nivel AA</strong>.</li>
+    <li>Cada web pública debe publicar una <strong>declaración de accesibilidad</strong> y ofrecer un mecanismo de comunicación o queja.</li>
+    <li><strong>Unidades responsables de accesibilidad</strong> en cada Administración; el <strong>Observatorio de Accesibilidad Web</strong> hace el seguimiento.</li>
+    <li><strong>Ley 11/2023</strong>: transpone la Directiva europea de accesibilidad de productos y servicios (<em>European Accessibility Act</em>), aplicable desde el <strong>28 de junio de 2025</strong> a servicios privados como comercio electrónico, banca o libros electrónicos.</li>
+    <li><strong>Ley 27/2007</strong>: reconoce las <strong>lenguas de signos españolas</strong> y los medios de apoyo a la comunicación oral.</li>
+  </ul>
+  <div class="truco"><strong>Truco POCR:</strong> “<strong>P</strong>ara <strong>O</strong>poner, <strong>C</strong>ompréndelo <strong>R</strong>ápido” → <strong>P</strong>erceptible, <strong>O</strong>perable, <strong>C</strong>omprensible, <strong>R</strong>obusto. Y el nivel exigido es el <strong>AA</strong> (ni A, ni AAA).</div>
+</section>
+
+<section id="dependencia">
+  <h2>9. Dependencia <small style="font-size:.9rem;color:var(--muted)">Ley 39/2006</small></h2>
+  <p>Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia. Crea el <strong>SAAD</strong> (Sistema para la Autonomía y Atención a la Dependencia) y reconoce un <strong>derecho subjetivo de ciudadanía</strong>.</p>
+  <div class="aviso"><strong>¡Ojo, reforma reciente!</strong> La <strong>Ley 4/2026</strong> (en vigor desde el 23 de octubre de 2026) cambia mucho esta ley: nuevos servicios, plazo de resolución, incompatibilidades y financiación. Si tu manual es anterior, actualízalo con esta sección.</div>
+
+  <h3>Concepto <small>art. 2</small></h3>
+  <ul>
+    <li><strong>Dependencia:</strong> estado de <strong>carácter permanente</strong> en el que la persona, por dificultades que afectan a su autonomía, necesita <strong>cuidados y apoyos de otras personas</strong> o ayudas importantes para las <strong>actividades de la vida diaria</strong>. Puede asociarse a la edad, la discapacidad o la enfermedad, y también verse agravada por factores sociales o del entorno.</li>
+    <li><strong>Autonomía:</strong> capacidad de controlar, afrontar y tomar decisiones sobre cómo vivir.</li>
+  </ul>
+
+  <h3>Titulares <small>art. 5</small></h3>
+  <ul>
+    <li>Españoles en situación de dependencia en alguno de sus grados.</li>
+    <li>Residir en España y haberlo hecho <strong>5 años</strong>, de los cuales <strong>2 inmediatamente anteriores</strong> a la solicitud. Para los menores de 5 años, el requisito se exige a quien tenga su guarda.</li>
+    <li>No se exigen nacionalidad ni los 5 años a solicitantes y beneficiarios de <strong>asilo</strong>, protección subsidiaria o protección temporal.</li>
+    <li>Menores de <strong>6 años</strong>: escala de valoración específica (antes era hasta 3).</li>
+  </ul>
+
+  <h3>Grados de dependencia <small>art. 26</small></h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Grado</th><th>Nombre</th><th>Necesita ayuda…</th></tr></thead>
+    <tbody>
+      <tr><td><strong>I</strong></td><td>Moderada</td><td>Para varias actividades de la vida diaria, al menos <strong>1 vez al día</strong>, o apoyo intermitente o limitado.</td></tr>
+      <tr><td><strong>II</strong></td><td>Severa</td><td><strong>2 o 3 veces al día</strong>, sin apoyo permanente de un cuidador, o necesidades de apoyo extenso.</td></tr>
+      <tr><td><strong>III</strong></td><td>Gran dependencia</td><td><strong>Varias veces al día</strong>, con <strong>apoyo indispensable y continuo</strong> de otra persona o necesidades de apoyo generalizado.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Desde 2012 ya <strong>no hay “niveles” dentro de cada grado</strong>. La normativa contempla además un <strong>Grado III+ de dependencia extrema</strong> para situaciones de máxima complejidad (como la ELA).</p>
+  <div class="truco"><strong>Truco “1-2/3-varias”:</strong> el número del grado coincide con las veces al día: <strong>I → 1</strong> vez, <strong>II → 2 o 3</strong> veces, <strong>III → varias</strong> veces y apoyo continuo. Y el orden de gravedad es “<strong>MoSeGran</strong>”: Moderada, Severa, Gran.</div>
+
+  <h3>Niveles de protección <small>art. 7</small></h3>
+  <ol>
+    <li><strong>Mínimo:</strong> lo fija y financia íntegramente la <strong>AGE</strong> <span class="badge">art. 9</span>.</li>
+    <li><strong>Acordado:</strong> mediante <strong>convenios entre la AGE y cada Comunidad Autónoma</strong> <span class="badge">art. 10</span>.</li>
+    <li><strong>Adicional:</strong> lo puede establecer cada <strong>Comunidad Autónoma</strong> con sus fondos.</li>
+  </ol>
+  <div class="truco"><strong>Truco:</strong> “<strong>MAA</strong>” como una oveja tímida: <strong>M</strong>ínimo (Estado), <strong>A</strong>cordado (Estado + CA), <strong>A</strong>dicional (CA).</div>
+
+  <h3>Catálogo de servicios tras la reforma <small>art. 15.1</small></h3>
+  <ol class="letras" style="list-style: lower-alpha;">
+    <li>Prevención de la situación de dependencia.</li>
+    <li>Promoción de la autonomía personal.</li>
+    <li><strong>Teleasistencia</strong> (ahora es un <strong>derecho de todas las personas en situación de dependencia</strong>, en cualquier grado, complementario de las demás prestaciones).</li>
+    <li>Ayuda a domicilio (puede organizarse de forma colectiva).</li>
+    <li><strong>Asistencia personal</strong> <span class="badge nuevo">nuevo como servicio</span></li>
+    <li>Centro de día y de noche.</li>
+    <li><strong>Cuidados y apoyos en viviendas</strong> <span class="badge nuevo">nuevo</span></li>
+    <li>Atención residencial.</li>
+    <li><strong>Provisión de productos de apoyo</strong> para la autonomía personal (préstamo o cesión temporal) <span class="badge nuevo">nuevo</span></li>
+  </ol>
+
+  <h3>Prestaciones económicas</h3>
+  <ul>
+    <li><strong>Vinculada al servicio</strong>, cuando no se puede acceder a un servicio público o concertado <span class="badge">art. 17</span>.</li>
+    <li><strong>Para cuidados en el entorno familiar</strong> y apoyo a cuidadores no profesionales; tras la reforma el cuidador puede ser del entorno <strong>familiar o relacional</strong> <span class="badge">art. 18</span>.</li>
+    <li><strong>De asistencia personal</strong>, para contratar a un asistente, en <strong>cualquier grado y edad</strong> <span class="badge">art. 19</span>.</li>
+    <li><strong>De cuidados y apoyos en viviendas</strong> <span class="badge">art. 19 bis</span>.</li>
+    <li>Son <strong>inembargables</strong> y compatibles con trabajar.</li>
+  </ul>
+  <div class="note"><strong>Se suprime el régimen de incompatibilidades</strong> entre prestaciones del SAAD (antiguo art. 25 bis), para poder combinar servicios y prestaciones según el grado. Y la atención debe ser <strong>libre de sujeciones</strong> (físicas, mecánicas o químicas), salvo urgencia vital.</div>
+
+  <h3>Procedimiento <small>arts. 27 a 30</small></h3>
+  <ul>
+    <li>Se inicia <strong>a instancia de la persona interesada</strong> o de su representante.</li>
+    <li>Valoran los <strong>órganos de las Comunidades Autónomas</strong> con el baremo común (BVD). La valoración y la gestión de las prestaciones <strong>no pueden delegarse ni contratarse con entidades privadas</strong>.</li>
+    <li>La resolución la dicta la <strong>Comunidad Autónoma de residencia</strong> y es válida en todo el Estado.</li>
+    <li><strong>Plazo máximo de resolución: 3 meses</strong> (antes, 6). <span class="badge nuevo">novedad</span></li>
+    <li>Tramitación urgente para situaciones de especial vulnerabilidad (violencia de género, aislamiento, salud…).</li>
+    <li><strong>PIA (Programa Individual de Atención):</strong> fija los servicios y prestaciones según la <strong>voluntad, deseos y preferencias</strong> de la persona <span class="badge">art. 29</span>.</li>
+    <li><strong>Revisión del grado:</strong> por mejoría o empeoramiento, o por error de diagnóstico o de aplicación del baremo <span class="badge">art. 30</span>.</li>
+    <li>Prioridad de acceso a los servicios: <strong>grado</strong> → <strong>tiempo de espera</strong> → <strong>capacidad económica</strong>.</li>
+  </ul>
+
+  <h3>Financiación <small>arts. 32 y 33</small></h3>
+  <ul>
+    <li>La AGE paga íntegro el nivel mínimo y garantiza el <strong>50 %</strong> del gasto total certificado por cada CA; la CA aporta al menos lo mismo que la AGE.</li>
+    <li>Las personas beneficiarias participan en el coste (<strong>copago</strong>) según el tipo de servicio y su <strong>capacidad económica personal</strong>; no se computa la vivienda habitual.</li>
+    <li><strong>Nadie queda fuera del sistema por no tener recursos.</strong></li>
+  </ul>
+
+  <h3>Órganos</h3>
+  <ul>
+    <li><strong>Consejo Territorial de Servicios Sociales y del SAAD</strong>: cooperación AGE–CCAA; lo preside el Ministro o Ministra competente y las CCAA tienen <strong>mayoría</strong> <span class="badge">art. 8</span>.</li>
+    <li><strong>Comité Consultivo</strong> del SAAD (participación de agentes sociales).</li>
+    <li>Gestión estatal a través del <strong>IMSERSO</strong>.</li>
+  </ul>
+</section>
+
+<section id="organismos">
+  <h2>10. Quién es quién: organismos</h2>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Ámbito</th><th>Organismo</th><th>Depende de / función</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3">Igualdad</td><td>Instituto de las Mujeres</td><td>Organismo autónomo del Ministerio de Igualdad</td></tr>
+      <tr><td>Unidades de Igualdad</td><td>Una en cada Ministerio (art. 77 LO 3/2007)</td></tr>
+      <tr><td>Consejo de Participación de la Mujer</td><td>Participación de asociaciones de mujeres</td></tr>
+      <tr><td rowspan="2">Violencia de género</td><td>Delegación del Gobierno contra la Violencia de Género</td><td>Ministerio de Igualdad</td></tr>
+      <tr><td>Observatorio Estatal de Violencia sobre la Mujer</td><td>Asesoramiento y evaluación; informe anual</td></tr>
+      <tr><td rowspan="2">Igualdad de trato y LGTBI</td><td>Autoridad Independiente para la Igualdad de Trato y la No Discriminación</td><td>Creada por la Ley 15/2022</td></tr>
+      <tr><td>Consejo de Participación de las Personas LGTBI</td><td>Creado por la Ley 4/2023</td></tr>
+      <tr><td rowspan="4">Discapacidad</td><td>Consejo Nacional de la Discapacidad</td><td>Órgano consultivo; diálogo civil</td></tr>
+      <tr><td>Oficina de Atención a la Discapacidad (OADIS)</td><td>Atiende quejas sobre igualdad y accesibilidad</td></tr>
+      <tr><td>Real Patronato sobre Discapacidad</td><td>Organismo autónomo; integra el Observatorio Estatal de la Discapacidad</td></tr>
+      <tr><td>CERMI</td><td>Plataforma de representación de las organizaciones (no es un órgano público)</td></tr>
+      <tr><td rowspan="2">Dependencia</td><td>IMSERSO</td><td>Ministerio de Derechos Sociales, Consumo y Agenda 2030</td></tr>
+      <tr><td>Consejo Territorial de Servicios Sociales y del SAAD</td><td>Cooperación AGE–CCAA</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="cifras">
+  <h2>11. Cifras, plazos y porcentajes clave</h2>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Concepto</th><th>Dato</th><th>Referencia</th></tr></thead>
+    <tbody>
+      <tr><td>Presencia equilibrada</td><td>Ningún sexo por encima del 60 % ni por debajo del 40 %</td><td>DA 1.ª LO 3/2007</td></tr>
+      <tr><td>Plan de igualdad obligatorio</td><td>Empresas de 50 o más trabajadores</td><td>art. 45 LO 3/2007</td></tr>
+      <tr><td>Preferencia en formación tras permiso o excedencia</td><td>1 año</td><td>art. 60 LO 3/2007</td></tr>
+      <tr><td>Plan de Igualdad de la AGE</td><td>Al inicio de cada legislatura (vigente: IV Plan, 2025)</td><td>art. 64 LO 3/2007</td></tr>
+      <tr><td>Excedencia por violencia de género</td><td>Reserva 6 meses, prórrogas de 3, máximo 18; 2 meses de sueldo íntegro</td><td>art. 89.5 TREBEP</td></tr>
+      <tr><td>Ayuda económica a víctimas</td><td>6 meses de subsidio por desempleo (ampliable)</td><td>art. 27 LO 1/2004</td></tr>
+      <tr><td>Teléfono de atención</td><td>016 (gratuito, 24 h)</td><td>—</td></tr>
+      <tr><td>Multas muy graves igualdad de trato</td><td>Hasta 500.000 €</td><td>Ley 15/2022</td></tr>
+      <tr><td>Multas muy graves LGTBI</td><td>Hasta 150.000 €</td><td>Ley 4/2023</td></tr>
+      <tr><td>Rectificación registral sin ayuda</td><td>Desde 16 años</td><td>Ley 4/2023</td></tr>
+      <tr><td>Rectificación: ratificar / resolver / revertir</td><td>3 meses / 4 meses / 6 meses</td><td>Ley 4/2023</td></tr>
+      <tr><td>Protocolo LGTBI en empresas</td><td>Más de 50 trabajadores</td><td>art. 15 Ley 4/2023</td></tr>
+      <tr><td>Discapacidad reconocida</td><td>33 % o más</td><td>art. 4.2 TRLGDPD</td></tr>
+      <tr><td>Equivalencia dependencia → discapacidad</td><td>Grado I = 33 %; grados II y III = 65 %</td><td>art. 4.2 TRLGDPD (Ley 4/2026)</td></tr>
+      <tr><td>Cuota de reserva empresas</td><td>2 % en empresas de 50 o más</td><td>art. 42 TRLGDPD</td></tr>
+      <tr><td>Reserva en empleo público</td><td>7 % de vacantes (2 % discapacidad intelectual)</td><td>art. 59 TREBEP</td></tr>
+      <tr><td>Plantilla de las EIDIS</td><td>Al menos 70 % con discapacidad</td><td>art. 43 TRLGDPD</td></tr>
+      <tr><td>Viviendas protegidas accesibles</td><td>Mínimo 4 %</td><td>art. 32 TRLGDPD</td></tr>
+      <tr><td>Residencia para la dependencia</td><td>5 años, 2 inmediatamente anteriores</td><td>art. 5 Ley 39/2006</td></tr>
+      <tr><td>Escala de valoración específica</td><td>Menores de 6 años</td><td>DA 13.ª Ley 39/2006</td></tr>
+      <tr><td>Plazo de resolución de dependencia</td><td>3 meses</td><td>art. 28 Ley 39/2006</td></tr>
+      <tr><td>Financiación estatal de la dependencia</td><td>Nivel mínimo + 50 % del gasto certificado</td><td>art. 32 Ley 39/2006</td></tr>
+      <tr><td>Accesibilidad web pública</td><td>WCAG 2.1 nivel AA (UNE-EN 301 549)</td><td>RD 1112/2018</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Fechas para no olvidar</h3>
+  <ul>
+    <li><strong>8 de marzo:</strong> Día Internacional de la Mujer.</li>
+    <li><strong>17 de mayo:</strong> Día contra la LGTBIfobia. · <strong>28 de junio:</strong> Orgullo LGTBI.</li>
+    <li><strong>25 de noviembre:</strong> Día Internacional para la Eliminación de la Violencia contra la Mujer.</li>
+    <li><strong>3 de diciembre:</strong> Día Internacional de las Personas con Discapacidad.</li>
+  </ul>
+</section>
+
+<section id="trucos">
+  <h2>12. Trucos para acertar en el test</h2>
+
+  <h3>Estrategia general</h3>
+  <ul>
+    <li><strong>Lee la pregunta dos veces y subraya la palabra clave:</strong> “<em>incorrecta</em>”, “<em>no</em>”, “<em>salvo</em>”, “<em>en todo caso</em>”. La mitad de los fallos vienen de no ver el “NO”.</li>
+    <li><strong>Las palabras absolutas</strong> (“siempre”, “nunca”, “en ningún caso”, “exclusivamente”) suelen estar en opciones falsas. Las leyes de este tema están llenas de excepciones: carga de la prueba (salvo penal), ajustes razonables (salvo carga desproporcionada), discriminación indirecta (salvo justificación).</li>
+    <li><strong>Penalización:</strong> en la mayoría de convocatorias de la AGE cada error resta una parte de un acierto (consulta tus bases). Regla práctica: si descartas con seguridad <strong>dos opciones</strong> de cuatro, contesta; si no descartas ninguna, déjala en blanco.</li>
+    <li><strong>Si dos opciones dicen casi lo mismo</strong> y solo cambia un número o una palabra, la correcta suele ser una de esas dos. Concéntrate en la diferencia.</li>
+    <li><strong>“Todas son correctas”</strong>: si estás seguro de que dos opciones son ciertas y la tercera te suena, marca “todas”.</li>
+  </ul>
+
+  <h3>Trucos específicos de este tema</h3>
+  <ul>
+    <li><strong>El 50 es el número mágico de la empresa:</strong> plan de igualdad (50 o más), cuota del 2 % (50 o más) y protocolo LGTBI (más de 50).</li>
+    <li><strong>El 33 es el número mágico de la discapacidad</strong> (grado mínimo y equivalencia del grado I de dependencia). El siguiente escalón es el <strong>65 %</strong>.</li>
+    <li><strong>“40/60”</strong> es siempre la presencia equilibrada.</li>
+    <li><strong>¿Quién aprueba qué?</strong> Los planes los aprueba el <strong>Gobierno (Consejo de Ministros)</strong>; los informes van a las <strong>Cortes</strong>; la dependencia la valoran y resuelven las <strong>CCAA</strong>; la rectificación registral es ante el <strong>Registro Civil</strong>.</li>
+    <li><strong>Orgánica o no:</strong> solo LO 3/2007 y LO 1/2004 (y las que tocan derechos fundamentales o penales, como la LO 10/2022).</li>
+    <li><strong>Las tres leyes del 28-F de 2023:</strong> Ley 3/2023 de Empleo, <strong>Ley 4/2023</strong> LGTBI y LO 1/2023 de salud sexual y reproductiva. Recordarlas juntas evita confundir los números.</li>
+    <li><strong>Los examinadores adoran las novedades:</strong> reforma del art. 49 CE (2024), Ley 4/2026, IV Plan de Igualdad de la AGE (2025), EIDIS, teleasistencia como derecho y plazo de 3 meses en dependencia. Si una opción recoge la redacción nueva y otra la antigua, la nueva suele ser la correcta.</li>
+    <li><strong>Vocabulario moderno = respuesta correcta:</strong> “persona con discapacidad” (no “minusválido” ni “disminuido”), “persona en situación de dependencia”, “medidas de apoyo” (no “incapacitación”). Si una opción usa terminología antigua para describir la ley vigente, sospecha.</li>
+  </ul>
+</section>
+
+<section id="trampas">
+  <h2>13. Trampas típicas de examen</h2>
+  <ul>
+    <li>La LO 1/2004 exige relación de <strong>pareja o expareja</strong>, pero <strong>no</strong> exige convivencia.</li>
+    <li>La víctima de violencia de género puede acreditarse <strong>sin denuncia</strong>, con informe de los servicios sociales o especializados.</li>
+    <li>La excedencia por violencia de género <strong>no</strong> exige tiempo mínimo de servicios.</li>
+    <li>La <strong>inversión de la carga de la prueba</strong> no se aplica en los procesos <strong>penales</strong>.</li>
+    <li>Las acciones positivas son <strong>temporales</strong>: duran mientras subsista la desigualdad.</li>
+    <li>El acoso <strong>sexual</strong> y el acoso <strong>por razón de sexo</strong> son conceptos distintos (art. 7 LO 3/2007).</li>
+    <li>La Ley 4/2023 y la Ley 15/2022 son <strong>ordinarias</strong>, no orgánicas.</li>
+    <li>Para rectificar el sexo <strong>no</strong> se pide informe médico ni tratamiento; entre 12 y 14 años hace falta <strong>juez</strong>, no solo los padres.</li>
+    <li>Orientación sexual ≠ identidad sexual ≠ expresión de género.</li>
+    <li>El TRLGDPD es un <strong>Real Decreto Legislativo</strong> (texto refundido), no una ley orgánica.</li>
+    <li>Los Centros Especiales de Empleo ahora se llaman <strong>EIDIS</strong>; el porcentaje de plantilla sigue siendo el <strong>70 %</strong>.</li>
+    <li>En dependencia el plazo de resolución ya es de <strong>3 meses</strong>, no de 6; y ya <strong>no hay incompatibilidades</strong> generales entre prestaciones.</li>
+    <li>La residencia exigida es de <strong>5 años</strong>, de los que <strong>2</strong> son los inmediatamente anteriores (no “los 5 últimos”).</li>
+    <li>El grado de dependencia lo valora la <strong>Comunidad Autónoma</strong>, no el IMSERSO (salvo en Ceuta y Melilla).</li>
+    <li>La reforma del art. 49 CE fue en <strong>2024</strong>, por el procedimiento ordinario del art. 167 CE.</li>
+  </ul>
+  <div class="note">Antes del examen, contrasta las cifras con la <strong>versión consolidada del BOE</strong> de cada ley (varias se han reformado en 2024–2026) y con el <strong>temario oficial de tu convocatoria</strong>, que fija la fecha de referencia de la normativa.</div>
+</section>
+
+<section id="test">
+  <h2>14. Ponte a prueba</h2>
+  <p>Intenta responder antes de desplegar la solución.</p>
+
+  <details>
+    <summary>1. ¿Qué tipo de norma es la Ley 4/2023, de las personas trans y LGTBI?</summary>
+    <div class="resp"><strong>Ley ordinaria.</strong> Solo LO 3/2007 y LO 1/2004 son orgánicas en este tema.</div>
+  </details>
+
+  <details>
+    <summary>2. Una empresa con 50 trabajadores, ¿está obligada a tener plan de igualdad?</summary>
+    <div class="resp"><strong>Sí.</strong> La obligación alcanza a las empresas de <strong>50 o más</strong> trabajadores (art. 45 LO 3/2007).</div>
+  </details>
+
+  <details>
+    <summary>3. Un jefe aparta a una trabajadora de un ascenso por haberse quedado embarazada. ¿Qué es?</summary>
+    <div class="resp"><strong>Discriminación directa por razón de sexo</strong> (art. 8 LO 3/2007). No es acoso sexual, porque no hay contenido sexual.</div>
+  </details>
+
+  <details>
+    <summary>4. ¿Cuánto dura como máximo la reserva de puesto en la excedencia por violencia de género, con prórrogas?</summary>
+    <div class="resp"><strong>18 meses</strong> (6 iniciales, prorrogables de 3 en 3). Los 2 primeros meses, con retribuciones íntegras.</div>
+  </details>
+
+  <details>
+    <summary>5. ¿Qué órgano aprueba el Plan de Igualdad de la AGE y cuándo?</summary>
+    <div class="resp">El <strong>Gobierno (Consejo de Ministros)</strong>, <strong>al inicio de cada legislatura</strong> (art. 64 LO 3/2007). El vigente es el IV Plan, de octubre de 2025.</div>
+  </details>
+
+  <details>
+    <summary>6. Una persona de 13 años quiere rectificar la mención del sexo en el Registro Civil. ¿Puede?</summary>
+    <div class="resp">Sí, pero <strong>solo con aprobación judicial</strong> (tramo de 12 a 14 años).</div>
+  </details>
+
+  <details>
+    <summary>7. ¿Qué diferencia hay entre discriminación múltiple e interseccional?</summary>
+    <div class="resp">En la <strong>múltiple</strong> concurren varios motivos; en la <strong>interseccional</strong> esos motivos interactúan y producen una forma específica de discriminación (Ley 15/2022).</div>
+  </details>
+
+  <details>
+    <summary>8. ¿Qué porcentaje de vacantes de la oferta de empleo público se reserva a personas con discapacidad?</summary>
+    <div class="resp">Al menos el <strong>7 %</strong>, y dentro de él al menos el <strong>2 %</strong> para discapacidad intelectual (art. 59 TREBEP).</div>
+  </details>
+
+  <details>
+    <summary>9. Una persona tiene reconocido un grado II de dependencia. ¿Qué grado de discapacidad se le asimila?</summary>
+    <div class="resp">Un <strong>65 %</strong> (Ley 4/2026). Al grado I le corresponde el 33 %. No se aplica a efectos tributarios.</div>
+  </details>
+
+  <details>
+    <summary>10. ¿Cuál es hoy el plazo máximo para resolver el reconocimiento de la dependencia?</summary>
+    <div class="resp"><strong>3 meses</strong> (art. 28 Ley 39/2006, tras la Ley 4/2026). Antes eran 6.</div>
+  </details>
+
+  <details>
+    <summary>11. ¿Qué nivel de las WCAG exige el RD 1112/2018 a las webs del sector público?</summary>
+    <div class="resp">Las <strong>WCAG 2.1 nivel AA</strong>, a través de la norma <strong>UNE-EN 301 549</strong>.</div>
+  </details>
+
+  <details>
+    <summary>12. ¿Cuáles son los tres niveles de protección del SAAD y quién financia cada uno?</summary>
+    <div class="resp"><strong>Mínimo</strong> (AGE), <strong>acordado</strong> (convenios AGE–CCAA) y <strong>adicional</strong> (cada CA).</div>
+  </details>
+
+  <details>
+    <summary>13. ¿Necesita una víctima de violencia de género haber denunciado para acreditar su condición?</summary>
+    <div class="resp"><strong>No.</strong> Además de resoluciones judiciales o informe fiscal, basta un informe de los servicios sociales, especializados o de acogida (art. 23 LO 1/2004).</div>
+  </details>
+
+  <details>
+    <summary>14. ¿Cómo se llaman ahora los Centros Especiales de Empleo?</summary>
+    <div class="resp"><strong>Empresas para la Inclusión Laboral de las personas con discapacidad (EIDIS)</strong>, desde la Ley 4/2026. Mantienen el mínimo del 70 % de plantilla con discapacidad.</div>
+  </details>
+</section>
+
+<section id="articulos">
+  <h2>Texto de los artículos clave</h2>
+
+  <div class="articulo">
+    <h3>Artículo 9.2 CE</h3>
+    <p>Corresponde a los poderes públicos promover las condiciones para que la libertad y la igualdad del individuo y de los grupos en que se integra sean reales y efectivas; remover los obstáculos que impidan o dificulten su plenitud y facilitar la participación de todos los ciudadanos en la vida política, económica, cultural y social.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 14 CE</h3>
+    <p>Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 49 CE <small>(redacción tras la reforma de 15 de febrero de 2024)</small></h3>
+    <ol>
+      <li>Las personas con discapacidad ejercen los derechos previstos en este Título en condiciones de libertad e igualdad reales y efectivas. Se regulará por ley la protección especial que sea necesaria para dicho ejercicio.</li>
+      <li>Los poderes públicos impulsarán las políticas que garanticen la plena autonomía personal y la inclusión social de las personas con discapacidad, en entornos universalmente accesibles. Asimismo, fomentarán la participación de sus organizaciones, en los términos que la ley establezca. Se atenderán particularmente las necesidades específicas de las mujeres y los menores con discapacidad.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 6 LO 3/2007 <small>(apartados 1 y 2)</small></h3>
+    <ol>
+      <li>Se considera discriminación directa por razón de sexo la situación en que se encuentra una persona que sea, haya sido o pudiera ser tratada, en atención a su sexo, de manera menos favorable que otra en situación comparable.</li>
+      <li>Se considera discriminación indirecta por razón de sexo la situación en que una disposición, criterio o práctica aparentemente neutros pone a personas de un sexo en desventaja particular con respecto a personas del otro, salvo que dicha disposición, criterio o práctica puedan justificarse objetivamente en atención a una finalidad legítima y que los medios para alcanzar dicha finalidad sean necesarios y adecuados.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 7 LO 3/2007 <small>(apartados 1 y 2)</small></h3>
+    <ol>
+      <li>Sin perjuicio de lo establecido en el Código Penal, a los efectos de esta Ley constituye acoso sexual cualquier comportamiento, verbal o físico, de naturaleza sexual que tenga el propósito o produzca el efecto de atentar contra la dignidad de una persona, en particular cuando se crea un entorno intimidatorio, degradante u ofensivo.</li>
+      <li>Constituye acoso por razón de sexo cualquier comportamiento realizado en función del sexo de una persona, con el propósito o el efecto de atentar contra su dignidad y de crear un entorno intimidatorio, degradante u ofensivo.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 11 LO 3/2007</h3>
+    <ol>
+      <li>Con el fin de hacer efectivo el derecho constitucional de la igualdad, los Poderes Públicos adoptarán medidas específicas en favor de las mujeres para corregir situaciones patentes de desigualdad de hecho respecto de los hombres. Tales medidas, que serán aplicables en tanto subsistan dichas situaciones, habrán de ser razonables y proporcionadas en relación con el objetivo perseguido en cada caso.</li>
+      <li>También las personas físicas y jurídicas privadas podrán adoptar este tipo de medidas en los términos establecidos en la presente Ley.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 1 LO 1/2004</h3>
+    <ol>
+      <li>La presente Ley tiene por objeto actuar contra la violencia que, como manifestación de la discriminación, la situación de desigualdad y las relaciones de poder de los hombres sobre las mujeres, se ejerce sobre éstas por parte de quienes sean o hayan sido sus cónyuges o de quienes estén o hayan estado ligados a ellas por relaciones similares de afectividad, aun sin convivencia.</li>
+      <li>Por esta ley se establecen medidas de protección integral cuya finalidad es prevenir, sancionar y erradicar esta violencia y prestar asistencia a las mujeres, a sus hijos menores y a los menores sujetos a su tutela, o guarda y custodia, víctimas de esta violencia.</li>
+      <li>La violencia de género a que se refiere la presente Ley comprende todo acto de violencia física y psicológica, incluidas las agresiones a la libertad sexual, las amenazas, las coacciones o la privación arbitraria de libertad.</li>
+      <li>La violencia de género a que se refiere esta Ley también comprende la violencia que con el objetivo de causar perjuicio o daño a las mujeres se ejerza sobre sus familiares o allegados menores de edad por parte de las personas indicadas en el apartado primero.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 4.2 TRLGDPD <small>(redacción de la Ley 4/2026)</small></h3>
+    <p>Además de lo establecido en el apartado anterior, a los efectos de esta ley, tendrán la consideración de personas con discapacidad aquellas a quienes se les haya reconocido un grado de discapacidad igual o superior al 33 por ciento.</p>
+    <p>Se considerará también, a los efectos de esta ley, que presentan una discapacidad del 33 por ciento las personas a las que se les haya reconocido oficialmente una situación de dependencia en grado I, así como una discapacidad del 65 por ciento a las personas a las que se les haya reconocido oficialmente una situación de dependencia en grado II y III. Esta asimilación provocará efectos exclusivamente en los ámbitos previstos por ley o por otras normas que expresamente la contemplen, no siendo de aplicación en el ámbito tributario.</p>
+    <p>Sin perjuicio de lo anterior, a los efectos de la sección 1.ª del capítulo V y del capítulo VIII del título I, así como del título II, se considerará que presentan una discapacidad en grado igual o superior al 33 por ciento las personas pensionistas de la Seguridad Social que tengan reconocida una pensión de incapacidad permanente en el grado de total, absoluta o gran invalidez y a las personas pensionistas de clases pasivas que tengan reconocida una pensión de jubilación o de retiro por incapacidad permanente para el servicio.</p>
+    <p>Independientemente de lo expresado anteriormente, la persona podrá solicitar la valoración con base en su discapacidad real.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 15.1 Ley 39/2006 <small>(redacción de la Ley 4/2026)</small></h3>
+    <p>El Catálogo de servicios comprende los siguientes servicios sociales de promoción de la autonomía y atención a la dependencia, en los términos que se especifican en este capítulo:</p>
+    <ol class="letras">
+      <li>Servicio de prevención de la situación de dependencia.</li>
+      <li>Servicio de promoción de la autonomía personal.</li>
+      <li>Servicio de teleasistencia.</li>
+      <li>Servicio de ayuda a domicilio.</li>
+      <li>Servicio de asistencia personal.</li>
+      <li>Servicio de centro de día y de noche.</li>
+      <li>Servicio de cuidados y apoyos en viviendas.</li>
+      <li>Servicio de atención residencial.</li>
+      <li>Servicio de provisión de productos de apoyo para la autonomía personal.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 28.1 y 28.2 Ley 39/2006 <small>(redacción de la Ley 4/2026)</small></h3>
+    <ol>
+      <li>El procedimiento se iniciará a instancia de la persona que pueda estar afectada por algún grado de dependencia o de quien ostente su representación, estableciéndose un plazo máximo de 3 meses para su resolución.</li>
+      <li>El reconocimiento de la situación de dependencia se efectuará mediante resolución expedida por la Administración Autonómica correspondiente a la residencia del solicitante y tendrá validez en todo el territorio del Estado.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>Igualdad · Violencia de género · Igualdad de trato y LGTBI · Discapacidad · Dependencia</footer>
+</div>
+</body>
+</html>

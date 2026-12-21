@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEMA 1 PARTE 4: EL GOBIERNO. COMPOSICIÓN, NOMBRAMIENTO Y CESE. FUNCIONES. RELACIONES CON LAS CORTES GENERALES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --card: #ffffff;
+  --text: #22252b;
+  --muted: #5d6470;
+  --accent: #8a1c2b;
+  --accent-soft: #f4e6e8;
+  --line: #e3e0d8;
+  --quote: #faf8f3;
+  --trick: #fff6d6;
+  --trick-line: #c9962b;
+  --trick-text: #5a4210;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181b;
+    --card: #1f2125;
+    --text: #e8e6e1;
+    --muted: #a3a8b1;
+    --accent: #e08a97;
+    --accent-soft: #33252a;
+    --line: #34363c;
+    --quote: #25272c;
+    --trick: #3a3019;
+    --trick-line: #d9ac4a;
+    --trick-text: #f1deac;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", Tahoma, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+header.hero {
+  padding: 40px 0 24px;
+  border-bottom: 3px solid var(--accent);
+  margin-bottom: 24px;
+}
+.kicker {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: .85rem;
+}
+h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; }
+.sub { margin: 0; color: var(--muted); font-size: 1rem; }
+
+nav.toc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+nav.toc strong { display: block; margin-bottom: 8px; }
+nav.toc ol {
+  margin: 0; padding-left: 1.3em;
+  columns: 2 260px; column-gap: 32px;
+}
+nav.toc li { margin: 2px 0; break-inside: avoid; }
+a { color: var(--accent); text-underline-offset: 3px; }
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  scroll-margin-top: 12px;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+h3 { margin: 22px 0 6px; font-size: 1.15rem; }
+h3 small { display: block; font-weight: 400; color: var(--muted); font-size: .9rem; }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 1.3em; }
+li { margin: 6px 0; }
+.note {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.truco {
+  background: var(--trick);
+  border-left: 4px solid var(--trick-line);
+  color: var(--trick-text);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 14px 0;
+}
+.truco strong.t { display: block; margin-bottom: 2px; }
+.trampa {
+  border: 2px dashed var(--accent);
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 14px 0;
+}
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: .85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.articulo {
+  background: var(--quote);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.articulo h3 { margin-top: 0; color: var(--accent); }
+.articulo ol { margin: 8px 0; padding-left: 1.5em; }
+.articulo ol.letras { list-style: lower-alpha; }
+.articulo li { margin: 8px 0; }
+
+.tabla-wrap { overflow-x: auto; margin: 12px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  min-width: 520px;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--accent-soft); color: var(--accent); }
+tbody tr:nth-child(even) { background: var(--quote); }
+
+details {
+  background: var(--quote);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 10px 0;
+}
+details summary { cursor: pointer; font-weight: 700; }
+details[open] summary { margin-bottom: 6px; color: var(--accent); }
+details p { margin: 4px 0; }
+
+footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 32px; }
+
+@media (max-width: 600px) {
+  body { font-size: 1.05rem; }
+  section { padding: 16px; }
+  header.hero { padding-top: 24px; }
+}
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  section, nav.toc, .articulo, details, .truco { border-color: #ccc; break-inside: avoid; }
+  details { display: block; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Títulos IV y V de la Constitución Española · arts. 97 a 116 CE</p>
+  <h1>TEMA 1 PARTE 4: EL GOBIERNO. COMPOSICIÓN, NOMBRAMIENTO Y CESE. FUNCIONES. RELACIONES CON LAS CORTES GENERALES</h1>
+  <p class="sub">Resumen de estudio, trucos de memorización, preguntas tipo test y texto literal de los artículos</p>
+</header>
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol>
+    <li><a href="#gobierno">El Gobierno en la Constitución</a></li>
+    <li><a href="#composicion">Composición del Gobierno</a></li>
+    <li><a href="#nombramiento">Nombramiento (investidura)</a></li>
+    <li><a href="#cese">Cese del Gobierno</a></li>
+    <li><a href="#estatuto">Estatuto: incompatibilidades y responsabilidad</a></li>
+    <li><a href="#funciones">Funciones del Gobierno</a></li>
+    <li><a href="#relaciones">Relaciones Gobierno – Cortes Generales</a></li>
+    <li><a href="#confianza-censura">Cuestión de confianza vs. moción de censura</a></li>
+    <li><a href="#estados">Estados de alarma, excepción y sitio</a></li>
+    <li><a href="#trucos">Trucos y números clave</a></li>
+    <li><a href="#test">Preguntas tipo test frecuentes</a></li>
+    <li><a href="#articulos">Texto de los artículos (97-102 y 108-116)</a></li>
+  </ol>
+</nav>
+
+<section id="gobierno">
+  <h2>1. El Gobierno en la Constitución</h2>
+  <p>El Gobierno se regula en el <strong>Título IV</strong> (arts. 97 a 107, "Del Gobierno y de la Administración") y sus relaciones con las Cortes en el <strong>Título V</strong> (arts. 108 a 116).</p>
+  <p>El Gobierno es el órgano constitucional que ostenta la <strong>dirección política del Estado</strong> y encabeza el Poder Ejecutivo <span class="badge">art. 97 CE</span>.</p>
+  <ul>
+    <li>No confundir <strong>Gobierno</strong> (órgano político, arts. 97-102) con <strong>Administración Pública</strong> (órgano que ejecuta, arts. 103 y ss.).</li>
+    <li>La Administración depende del Gobierno: éste la <em>dirige</em>.</li>
+    <li>Regulación de desarrollo: <strong>Ley 50/1997, de 27 de noviembre, del Gobierno</strong>.</li>
+  </ul>
+  <div class="truco">
+    <strong class="t">🧠 Truco: art. 97 = "Dirige 3, ejerce 2"</strong>
+    El Gobierno <strong>DIRIGE</strong>: (1) la política <em>interior y exterior</em>, (2) la Administración <em>civil y militar</em> y (3) la <em>defensa del Estado</em>.<br>
+    El Gobierno <strong>EJERCE</strong>: (1) la <em>función ejecutiva</em> y (2) la <em>potestad reglamentaria</em>.
+  </div>
+</section>
+
+<section id="composicion">
+  <h2>2. Composición del Gobierno</h2>
+  <p>Según el <strong>art. 98.1 CE</strong>, el Gobierno se compone de:</p>
+  <ul>
+    <li>El <strong>Presidente</strong>.</li>
+    <li>Los <strong>Vicepresidentes</strong>, <em>en su caso</em> (no es obligatorio que existan).</li>
+    <li>Los <strong>Ministros</strong>.</li>
+    <li>Los <strong>demás miembros que establezca la ley</strong>.</li>
+  </ul>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "P-V-M + ley"</strong>
+    Presidente, Vicepresidentes (si los hay), Ministros y los que la ley diga. Los Secretarios de Estado <strong>no</strong> son miembros del Gobierno.
+  </div>
+
+  <h3>Reparto de papeles</h3>
+  <ul>
+    <li><strong>El Presidente</strong> dirige la acción del Gobierno y coordina las funciones de los demás miembros <span class="badge">art. 98.2 CE</span>.</li>
+    <li>Cada <strong>Ministro</strong> mantiene su competencia y responsabilidad directa en su gestión <span class="badge">art. 98.2 CE</span>.</li>
+    <li>Principios de funcionamiento (Ley 50/1997): <strong>dirección presidencial</strong>, <strong>colegialidad</strong> y <strong>departamental</strong>.</li>
+  </ul>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "Presidente dirige, Consejo decide, Ministro gestiona"</strong>
+    Presidente → dirección. Consejo de Ministros → colegialidad. Ministro → su departamento.
+  </div>
+
+  <h3>Órganos del Gobierno (Ley 50/1997)</h3>
+  <ul>
+    <li><strong>Consejo de Ministros</strong>: órgano colegiado del Gobierno (Presidente, Vicepresidentes y Ministros).</li>
+    <li><strong>Comisiones Delegadas del Gobierno</strong>.</li>
+    <li><strong>Comisión General de Secretarios de Estado y Subsecretarios</strong>: prepara los asuntos del Consejo de Ministros.</li>
+    <li><strong>Secretariado del Gobierno</strong>: apoyo al Consejo de Ministros.</li>
+  </ul>
+  <div class="note">El <strong>Rey puede presidir</strong> el Consejo de Ministros cuando lo estime oportuno, a petición del Presidente del Gobierno, pero solo para ser informado de los asuntos de Estado <span class="badge">art. 62 g) CE</span>.</div>
+</section>
+
+<section id="nombramiento">
+  <h2>3. Nombramiento del Gobierno</h2>
+
+  <h3>A. El Presidente del Gobierno: la investidura <small>art. 99 CE</small></h3>
+  <ol>
+    <li><strong>Consultas:</strong> tras cada renovación del Congreso (y en los demás supuestos constitucionales), el Rey consulta a los representantes designados por los Grupos políticos con representación parlamentaria.</li>
+    <li><strong>Propuesta:</strong> el Rey, <strong>a través del Presidente del Congreso</strong>, propone un candidato a la Presidencia del Gobierno.</li>
+    <li><strong>Programa:</strong> el candidato expone ante el Congreso su programa político y solicita la confianza de la Cámara.</li>
+    <li><strong>Primera votación:</strong> necesita <strong>mayoría absoluta</strong> del Congreso (176 de 350 diputados). Si la obtiene, el Rey lo nombra Presidente.</li>
+    <li><strong>Segunda votación:</strong> si no hay mayoría absoluta, nueva votación <strong>48 horas después</strong> y basta la <strong>mayoría simple</strong>.</li>
+    <li><strong>Nuevas propuestas:</strong> si fracasan ambas votaciones, se tramitan sucesivas propuestas.</li>
+    <li><strong>Disolución automática:</strong> si pasan <strong>dos meses</strong> desde la primera votación y ningún candidato obtiene la confianza, el Rey <strong>disuelve ambas Cámaras y convoca elecciones</strong>, con el refrendo del Presidente del Congreso.</li>
+  </ol>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "El Rey propone, el Congreso dispone, el Rey nombra"</strong>
+    El <strong>Senado no interviene</strong> en la investidura. Y el refrendo de la propuesta y del nombramiento lo da el <strong>Presidente del Congreso</strong> (art. 64 CE), no el Presidente del Gobierno (¡aún no existe!).
+  </div>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "2 · 48 · 2" del art. 99</strong>
+    <strong>2</strong> votaciones (1.ª absoluta, 2.ª simple) · <strong>48</strong> horas entre ellas · <strong>2</strong> meses hasta la disolución automática.
+  </div>
+
+  <h3>B. Los demás miembros del Gobierno <small>art. 100 CE</small></h3>
+  <ul>
+    <li>Son <strong>nombrados y separados por el Rey, a propuesta del Presidente del Gobierno</strong>.</li>
+    <li>El Congreso <strong>no vota</strong> el nombramiento de los ministros.</li>
+    <li>Los miembros del Gobierno toman posesión prometiendo o jurando ante el Rey.</li>
+  </ul>
+</section>
+
+<section id="cese">
+  <h2>4. Cese del Gobierno</h2>
+  <p>El Gobierno cesa en estos tres casos <span class="badge">art. 101.1 CE</span>:</p>
+  <ul>
+    <li><strong>E</strong>lecciones generales (tras su celebración).</li>
+    <li><strong>C</strong>onfianza parlamentaria perdida, en los casos previstos en la Constitución (cuestión de confianza denegada o moción de censura aprobada).</li>
+    <li><strong>D</strong>imisión o fallecimiento de su <strong>Presidente</strong>.</li>
+  </ul>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "E-C-D"</strong>
+    <strong>E</strong>lecciones · <strong>C</strong>onfianza perdida · <strong>D</strong>imisión/fallecimiento <em>del Presidente</em>.
+  </div>
+  <div class="trampa">
+    <strong>⚠ Trampa típica:</strong> la dimisión o el fallecimiento de un <em>ministro</em> <strong>no</strong> hace cesar al Gobierno; solo el del <strong>Presidente</strong>. El Presidente puede cesar y nombrar ministros libremente (art. 100).
+  </div>
+
+  <h3>Gobierno en funciones <small>art. 101.2 CE y art. 21 Ley 50/1997</small></h3>
+  <ul>
+    <li>El Gobierno cesante <strong>continúa en funciones hasta la toma de posesión del nuevo Gobierno</strong>.</li>
+    <li>Debe facilitar el traspaso de poderes y limitar su gestión al <strong>despacho ordinario de los asuntos públicos</strong> (salvo urgencia debidamente acreditada).</li>
+    <li>Un Gobierno en funciones <strong>no puede</strong>: aprobar el proyecto de Ley de Presupuestos Generales del Estado, ni presentar proyectos de ley a las Cortes.</li>
+    <li>El Presidente en funciones <strong>no puede</strong>: plantear la cuestión de confianza, ni proponer la disolución de las Cámaras (y no cabe moción de censura contra un Gobierno en funciones).</li>
+  </ul>
+  <div class="note">Cuando el Gobierno cesa por pérdida de confianza, <strong>presenta la dimisión al Rey</strong> y se procede a una nueva designación según el art. 99 <span class="badge">art. 114 CE</span>.</div>
+</section>
+
+<section id="estatuto">
+  <h2>5. Estatuto de los miembros del Gobierno</h2>
+
+  <h3>A. Incompatibilidades <small>art. 98.3 y 98.4 CE</small></h3>
+  <p>Los miembros del Gobierno <strong>no podrán ejercer</strong>:</p>
+  <ul>
+    <li>Otras <strong>funciones representativas</strong>, salvo las del <strong>mandato parlamentario</strong> (pueden ser diputados o senadores).</li>
+    <li>Cualquier otra <strong>función pública</strong> que no derive de su cargo.</li>
+    <li>Ninguna <strong>actividad profesional o mercantil</strong>.</li>
+  </ul>
+  <p>El estatuto e incompatibilidades se regulan por <strong>ley</strong>.</p>
+  <div class="note">No es necesario ser parlamentario para ser ministro ni Presidente del Gobierno: es posible, pero no obligatorio.</div>
+
+  <h3>B. Responsabilidad <small>arts. 102 y 108 CE</small></h3>
+  <ul>
+    <li><strong>Responsabilidad política:</strong> el Gobierno responde <strong>solidariamente</strong> ante el <strong>Congreso de los Diputados</strong> (art. 108). No ante el Senado, ni ante las "Cortes".</li>
+    <li><strong>Responsabilidad criminal:</strong> exigible ante la <strong>Sala de lo Penal del Tribunal Supremo</strong> (art. 102.1).</li>
+    <li><strong>Traición o delitos contra la seguridad del Estado:</strong> la acusación solo puede plantearse por iniciativa de <strong>1/4 de los miembros del Congreso</strong> y con la aprobación de la <strong>mayoría absoluta</strong> del mismo (art. 102.2).</li>
+    <li><strong>No se aplica la prerrogativa real de gracia</strong> (indulto) en ninguno de estos supuestos (art. 102.3).</li>
+  </ul>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "1/4 acusa, absoluta aprueba, Supremo juzga, sin indulto"</strong>
+    Cuarta parte propone · mayoría absoluta aprueba · Sala Penal del Supremo · el Rey no puede indultar.
+  </div>
+</section>
+
+<section id="funciones">
+  <h2>6. Funciones del Gobierno</h2>
+  <div class="note">Función general <span class="badge">art. 97 CE</span>: dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado; ejerce la función ejecutiva y la potestad reglamentaria.</div>
+
+  <h3>A. Funciones de dirección política</h3>
+  <ul>
+    <li>Fijar el <strong>programa político</strong> y dirigir la política interior y exterior.</li>
+    <li>Dirigir la <strong>Administración civil y militar</strong> y la defensa del Estado.</li>
+    <li>Proponer al Rey el <strong>nombramiento</strong> de determinados cargos: p. ej., el Fiscal General del Estado (art. 124.4) y dos Magistrados del Tribunal Constitucional (art. 159.1).</li>
+  </ul>
+
+  <h3>B. Función ejecutiva y potestad reglamentaria</h3>
+  <ul>
+    <li>Aprobar <strong>reglamentos</strong> (reales decretos) y ejecutar las leyes.</li>
+    <li>Acordar los <strong>decretos</strong> que el Rey expide <span class="badge">art. 62 f) CE</span>.</li>
+  </ul>
+
+  <h3>C. Funciones normativas y con rango de ley</h3>
+  <ul>
+    <li><strong>Iniciativa legislativa:</strong> aprobar <strong>proyectos de ley</strong> y remitirlos a las Cortes <span class="badge">art. 87 y 88 CE</span>.</li>
+    <li><strong>Decretos-leyes</strong> en caso de extraordinaria y urgente necesidad, con convalidación del Congreso en <strong>30 días</strong> <span class="badge">art. 86 CE</span>.</li>
+    <li><strong>Decretos legislativos</strong>, previa delegación de las Cortes <span class="badge">arts. 82 a 85 CE</span>.</li>
+  </ul>
+
+  <h3>D. Funciones presupuestarias <small>art. 134 CE</small></h3>
+  <ul>
+    <li>Elaborar y presentar al Congreso los <strong>Presupuestos Generales del Estado</strong>, al menos <strong>tres meses antes</strong> de la expiración de los del año anterior.</li>
+  </ul>
+
+  <h3>E. Funciones internacionales y de defensa</h3>
+  <ul>
+    <li>Dirigir la <strong>política exterior</strong> y negociar los <strong>tratados internacionales</strong>.</li>
+    <li>Dirigir la defensa del Estado.</li>
+  </ul>
+
+  <h3>F. Funciones de garantía y excepción</h3>
+  <ul>
+    <li>Declarar los estados de <strong>alarma</strong> y de <strong>excepción</strong>, y proponer el de <strong>sitio</strong> <span class="badge">art. 116 CE</span>.</li>
+    <li>El Presidente puede interponer el <strong>recurso de inconstitucionalidad</strong> <span class="badge">art. 162.1 a) CE</span>.</li>
+    <li>Proponer el <strong>referéndum consultivo</strong> (el Presidente, previa autorización del Congreso) <span class="badge">art. 92 CE</span>.</li>
+  </ul>
+
+  <h3>G. Funciones específicas del Presidente del Gobierno</h3>
+  <ul>
+    <li>Dirigir la acción del Gobierno y coordinar a sus miembros <span class="badge">art. 98.2 CE</span>.</li>
+    <li><strong>Proponer</strong> el nombramiento y cese de Vicepresidentes y Ministros <span class="badge">art. 100 CE</span>.</li>
+    <li>Plantear la <strong>cuestión de confianza</strong> <span class="badge">art. 112 CE</span>.</li>
+    <li>Proponer la <strong>disolución</strong> del Congreso, del Senado o de las Cortes Generales <span class="badge">art. 115 CE</span>.</li>
+    <li><strong>Refrendar</strong> los actos del Rey <span class="badge">art. 64 CE</span>.</li>
+  </ul>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "El Gobierno propone, el Rey firma"</strong>
+    Casi todo lo que hace el Rey en materia de Gobierno parte de una propuesta del Presidente: ministros, disolución, decretos. Excepción: la propuesta del candidato a Presidente, que hace el Rey a través del Presidente del Congreso.
+  </div>
+</section>
+
+<section id="relaciones">
+  <h2>7. Relaciones entre el Gobierno y las Cortes Generales</h2>
+  <p>El Título V (<strong>arts. 108 a 116</strong>) regula los instrumentos de control y de relación entre ambos poderes. Sistema parlamentario: el Gobierno <strong>nace del Congreso</strong> y <strong>responde ante el Congreso</strong>.</p>
+
+  <h3>A. Instrumentos de información y control</h3>
+  <ul>
+    <li><strong>Responsabilidad política <span class="badge">art. 108</span>:</strong> el Gobierno responde <em>solidariamente</em> en su gestión política ante el <strong>Congreso</strong>.</li>
+    <li><strong>Información y ayuda <span class="badge">art. 109</span>:</strong> las Cámaras y sus Comisiones pueden recabarla del Gobierno, de sus Departamentos y de cualquier autoridad del Estado y de las Comunidades Autónomas, a través de los Presidentes de las Cámaras.</li>
+    <li><strong>Comparecencia <span class="badge">art. 110</span>:</strong> las Cámaras y sus Comisiones pueden <strong>reclamar la presencia</strong> de los miembros del Gobierno. Estos tienen <strong>acceso</strong> a las sesiones y la facultad de <strong>hacerse oír</strong>, y pueden solicitar que informen funcionarios de sus Departamentos.</li>
+    <li><strong>Interpelaciones y preguntas <span class="badge">art. 111</span>:</strong> el Gobierno y cada uno de sus miembros están sometidos a ellas. El Reglamento fija un <strong>tiempo mínimo semanal</strong>. Toda <strong>interpelación</strong> puede dar lugar a una <strong>moción</strong>.</li>
+    <li><strong>Comisiones de investigación <span class="badge">art. 76</span>:</strong> el Congreso y el Senado (o ambos conjuntamente) pueden crearlas sobre cualquier asunto de interés público. Es obligatorio comparecer; sus conclusiones <em>no vinculan</em> a los tribunales.</li>
+  </ul>
+
+  <h3>B. Instrumentos que afectan a la continuidad del Gobierno</h3>
+  <ul>
+    <li><strong>Cuestión de confianza <span class="badge">art. 112</span>:</strong> la plantea el Presidente, previa deliberación del Consejo de Ministros, sobre su programa o una declaración de política general. Se entiende otorgada con la <strong>mayoría simple</strong>.</li>
+    <li><strong>Moción de censura <span class="badge">art. 113</span>:</strong> el Congreso exige la responsabilidad política del Gobierno por <strong>mayoría absoluta</strong>. Debe ser propuesta por al menos <strong>1/10 de los diputados</strong> (35) e incluir un <strong>candidato a la Presidencia</strong> (moción <em>constructiva</em>).</li>
+    <li><strong>Consecuencias <span class="badge">art. 114</span>:</strong> si el Congreso niega su confianza, el Gobierno <strong>dimite</strong> ante el Rey y se procede según el art. 99. Si aprueba una moción de censura, el Gobierno dimite y el candidato incluido se entiende investido y el Rey lo nombra Presidente.</li>
+    <li><strong>Disolución <span class="badge">art. 115</span>:</strong> el Presidente, previa deliberación del Consejo de Ministros y <strong>bajo su exclusiva responsabilidad</strong>, puede proponer la disolución del Congreso, del Senado o de las Cortes; la decreta el Rey, y el decreto fija la fecha de las elecciones.</li>
+  </ul>
+
+  <h3>C. Límites a la disolución <small>art. 115.2 y 115.3 CE</small></h3>
+  <ul>
+    <li><strong>No</strong> puede proponerse mientras esté en trámite una <strong>moción de censura</strong>.</li>
+    <li><strong>No</strong> procede nueva disolución antes de <strong>un año</strong> desde la anterior (salvo la disolución automática del art. 99.5).</li>
+    <li><strong>No</strong> puede disolverse el Congreso durante los estados de alarma, excepción o sitio (art. 116.5).</li>
+  </ul>
+
+  <h3>D. Colaboración Gobierno → Cortes</h3>
+  <ul>
+    <li>El Gobierno ejerce la <strong>iniciativa legislativa</strong> (proyectos de ley), dicta decretos-leyes y decretos legislativos.</li>
+    <li>Presenta los <strong>Presupuestos Generales del Estado</strong>.</li>
+    <li>Solicita la <strong>autorización</strong> de las Cortes para ciertos tratados (art. 94) y del Congreso para el estado de excepción y de sitio (art. 116).</li>
+  </ul>
+
+  <div class="truco">
+    <strong class="t">🧠 Truco: la "escalera" 108 → 116 con verbos</strong>
+    Piensa en el Gobierno subiendo peldaños:<br>
+    <strong>108 RESPONDE</strong> ante el Congreso →<br>
+    <strong>109 INFORMA</strong> a las Cámaras →<br>
+    <strong>110 COMPARECE</strong> →<br>
+    <strong>111 CONTESTA</strong> preguntas e interpelaciones →<br>
+    <strong>112 pide CONFIANZA</strong> →<br>
+    <strong>113 sufre CENSURA</strong> →<br>
+    <strong>114 DIMITE</strong> →<br>
+    <strong>115 DISUELVE</strong> (el Presidente puede disolver) →<br>
+    <strong>116 declara ESTADOS</strong> excepcionales.
+  </div>
+</section>
+
+<section id="confianza-censura">
+  <h2>8. Cuestión de confianza vs. moción de censura</h2>
+  <div class="tabla-wrap">
+    <table>
+      <thead>
+        <tr><th>Aspecto</th><th>Cuestión de confianza (art. 112)</th><th>Moción de censura (art. 113)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Quién la plantea</strong></td><td>El Presidente del Gobierno</td><td>Al menos 1/10 de los diputados (35)</td></tr>
+        <tr><td><strong>Requisito previo</strong></td><td>Deliberación del Consejo de Ministros</td><td>Incluir un candidato a la Presidencia (constructiva)</td></tr>
+        <tr><td><strong>Objeto</strong></td><td>Programa o declaración de política general</td><td>Exigir la responsabilidad política del Gobierno</td></tr>
+        <tr><td><strong>Mayoría necesaria</strong></td><td><strong>Simple</strong></td><td><strong>Absoluta</strong> (176 de 350)</td></tr>
+        <tr><td><strong>Plazo</strong></td><td>Sin plazo fijado</td><td>No se vota hasta pasados <strong>5 días</strong>; en los 2 primeros pueden presentarse mociones alternativas</td></tr>
+        <tr><td><strong>Si prospera</strong></td><td>El Presidente conserva la confianza</td><td>El Gobierno dimite y el candidato es investido y nombrado por el Rey</td></tr>
+        <tr><td><strong>Si no prospera</strong></td><td>El Gobierno dimite ante el Rey y se aplica el art. 99</td><td>Los firmantes no pueden presentar otra en el mismo período de sesiones</td></tr>
+        <tr><td><strong>Contra un Gobierno en funciones</strong></td><td>No puede plantearse</td><td>No cabe</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "lo que pides tú, simple; lo que te tumba, absoluta"</strong>
+    Si el Presidente <em>pide</em> la confianza (cuestión de confianza) o es investido en 2.ª votación, basta <strong>mayoría simple</strong>. Si el Congreso <em>derriba</em> al Gobierno (moción de censura) o se da algo grave (investidura en 1.ª votación, estado de sitio, acusación por traición), hace falta <strong>mayoría absoluta</strong>.
+  </div>
+  <div class="trampa">
+    <strong>⚠ Trampa típica:</strong> el Presidente puede disolver las Cámaras, pero <strong>no</strong> mientras haya una moción de censura en trámite. Y la moción de censura es <strong>constructiva</strong>: debe proponer ya un candidato alternativo.
+  </div>
+</section>
+
+<section id="estados">
+  <h2>9. Estados de alarma, excepción y sitio</h2>
+  <p>Los regula una <strong>ley orgánica</strong> <span class="badge">art. 116.1 CE</span>.</p>
+  <div class="tabla-wrap">
+    <table>
+      <thead>
+        <tr><th>Estado</th><th>Quién lo declara</th><th>Papel del Congreso</th><th>Duración</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Alarma</strong> (116.2)</td><td>El Gobierno, mediante decreto acordado en Consejo de Ministros</td><td>Se le <strong>da cuenta</strong>; sin su autorización no puede prorrogarse</td><td><strong>15 días</strong> máximo</td></tr>
+        <tr><td><strong>Excepción</strong> (116.3)</td><td>El Gobierno, mediante decreto acordado en Consejo de Ministros</td><td><strong>Autorización previa</strong></td><td><strong>30 días</strong>, prorrogable por otros 30</td></tr>
+        <tr><td><strong>Sitio</strong> (116.4)</td><td>El Congreso, por <strong>mayoría absoluta</strong>, a propuesta <strong>exclusiva</strong> del Gobierno</td><td><strong>Decide</strong> ámbito, duración y condiciones</td><td>La fija el Congreso</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><strong>No se puede disolver el Congreso</strong> durante estos estados; si no están en período de sesiones, las Cámaras quedan <strong>automáticamente convocadas</strong>.</li>
+    <li>El funcionamiento de las Cámaras y demás poderes constitucionales <strong>no puede interrumpirse</strong>.</li>
+    <li>Si el Congreso está disuelto o ha expirado su mandato, asume sus competencias la <strong>Diputación Permanente</strong>.</li>
+    <li>La declaración <strong>no modifica el principio de responsabilidad</strong> del Gobierno y de sus agentes.</li>
+  </ul>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "A-E-S" = el Congreso pinta cada vez más</strong>
+    <strong>A</strong>larma: el Congreso <em>sabe</em> (se le da cuenta) · <strong>E</strong>xcepción: el Congreso <em>autoriza</em> · <strong>S</strong>itio: el Congreso <em>decide</em>.<br>
+    Números: <strong>15</strong> (alarma) · <strong>30 + 30</strong> (excepción) · <strong>sin plazo fijo</strong> (sitio).
+  </div>
+</section>
+
+<section id="trucos">
+  <h2>10. Trucos y números clave</h2>
+
+  <h3>Mapa de artículos (una frase por artículo)</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Art.</th><th>Contenido</th></tr></thead>
+      <tbody>
+        <tr><td>97</td><td>Funciones del Gobierno</td></tr>
+        <tr><td>98</td><td>Composición, Presidente, incompatibilidades</td></tr>
+        <tr><td>99</td><td>Investidura del Presidente</td></tr>
+        <tr><td>100</td><td>Nombramiento/cese de los demás miembros</td></tr>
+        <tr><td>101</td><td>Cese del Gobierno y Gobierno en funciones</td></tr>
+        <tr><td>102</td><td>Responsabilidad criminal</td></tr>
+        <tr><td>108</td><td>Responsabilidad solidaria ante el Congreso</td></tr>
+        <tr><td>109</td><td>Información y ayuda</td></tr>
+        <tr><td>110</td><td>Comparecencia y acceso a las Cámaras</td></tr>
+        <tr><td>111</td><td>Interpelaciones y preguntas</td></tr>
+        <tr><td>112</td><td>Cuestión de confianza</td></tr>
+        <tr><td>113</td><td>Moción de censura</td></tr>
+        <tr><td>114</td><td>Consecuencias de la pérdida de confianza</td></tr>
+        <tr><td>115</td><td>Disolución</td></tr>
+        <tr><td>116</td><td>Estados de alarma, excepción y sitio</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Cifras que se preguntan siempre</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Dato</th><th>Cifra</th><th>Dónde</th></tr></thead>
+      <tbody>
+        <tr><td>Mayoría en la 1.ª votación de investidura</td><td>Absoluta (176)</td><td>99.3</td></tr>
+        <tr><td>Tiempo entre votaciones de investidura</td><td>48 horas</td><td>99.3</td></tr>
+        <tr><td>Plazo para la disolución automática</td><td>2 meses desde la 1.ª votación</td><td>99.5</td></tr>
+        <tr><td>Firmas para una moción de censura</td><td>1/10 de los diputados (35)</td><td>113.2</td></tr>
+        <tr><td>Mayoría para aprobar la moción de censura</td><td>Absoluta</td><td>113.1</td></tr>
+        <tr><td>Espera para votar la moción de censura</td><td>5 días (alternativas en los 2 primeros)</td><td>113.3</td></tr>
+        <tr><td>Mayoría en la cuestión de confianza</td><td>Simple</td><td>112</td></tr>
+        <tr><td>Intervalo mínimo entre disoluciones</td><td>1 año</td><td>115.3</td></tr>
+        <tr><td>Iniciativa para acusar por traición</td><td>1/4 del Congreso + mayoría absoluta</td><td>102.2</td></tr>
+        <tr><td>Duración del estado de alarma</td><td>15 días</td><td>116.2</td></tr>
+        <tr><td>Duración del estado de excepción</td><td>30 días + 30 de prórroga</td><td>116.3</td></tr>
+        <tr><td>Declaración del estado de sitio</td><td>Mayoría absoluta del Congreso</td><td>116.4</td></tr>
+        <tr><td>Convalidación de un decreto-ley</td><td>30 días en el Congreso</td><td>86.2</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="truco">
+    <strong class="t">🧠 Truco: "El Congreso manda, el Senado mira"</strong>
+    En investidura, cuestión de confianza, moción de censura, responsabilidad política (108), alarma/excepción/sitio y acusación por traición, la protagonista es <strong>siempre el Congreso</strong>. El Senado solo aparece en <em>información/comparecencias</em> (109-110), <em>preguntas</em> (111) y como posible objeto de disolución (115).
+  </div>
+
+  <div class="truco">
+    <strong class="t">🧠 Truco: ¿quién refrenda qué?</strong>
+    Propuesta y nombramiento del Presidente del Gobierno y la disolución del art. 99.5 → <strong>Presidente del Congreso</strong>. Todo lo demás → <strong>Presidente del Gobierno</strong> (o el Ministro competente).
+  </div>
+
+  <h3>Errores más frecuentes en los exámenes</h3>
+  <ul>
+    <li>Decir que el Gobierno responde ante las "Cortes Generales" o ante el Senado: <strong>es ante el Congreso</strong>.</li>
+    <li>Creer que el Gobierno cesa si dimite un ministro: <strong>solo si dimite o fallece el Presidente</strong>.</li>
+    <li>Pensar que el Congreso vota el nombramiento de los ministros: <strong>los nombra el Rey a propuesta del Presidente</strong>.</li>
+    <li>Confundir las mayorías: investidura 2.ª vuelta y cuestión de confianza → <strong>simple</strong>; moción de censura → <strong>absoluta</strong>.</li>
+    <li>Olvidar que la moción de censura necesita <strong>candidato alternativo</strong>.</li>
+    <li>Pensar que el indulto sirve para los miembros del Gobierno condenados en el art. 102: <strong>no se aplica</strong>.</li>
+  </ul>
+</section>
+
+<section id="test">
+  <h2>11. Preguntas tipo test frecuentes</h2>
+  <p>Intenta responder antes de abrir cada respuesta.</p>
+
+  <details><summary>1. ¿De qué se compone el Gobierno según el art. 98 CE?</summary>
+    <p>Del Presidente, los Vicepresidentes (en su caso), los Ministros y los demás miembros que establezca la ley.</p>
+  </details>
+  <details><summary>2. ¿Quién propone al candidato a Presidente del Gobierno?</summary>
+    <p>El Rey, previa consulta a los representantes de los Grupos políticos con representación parlamentaria y a través del Presidente del Congreso.</p>
+  </details>
+  <details><summary>3. ¿Qué mayoría se exige en la primera votación de investidura?</summary>
+    <p>Mayoría absoluta del Congreso. En la segunda (48 horas después), mayoría simple.</p>
+  </details>
+  <details><summary>4. ¿Qué ocurre si en dos meses desde la primera votación nadie obtiene la confianza?</summary>
+    <p>El Rey disuelve ambas Cámaras y convoca nuevas elecciones, con el refrendo del Presidente del Congreso (art. 99.5).</p>
+  </details>
+  <details><summary>5. ¿Quién nombra y separa a los Ministros?</summary>
+    <p>El Rey, a propuesta del Presidente del Gobierno (art. 100).</p>
+  </details>
+  <details><summary>6. ¿En qué casos cesa el Gobierno?</summary>
+    <p>Tras elecciones generales, por pérdida de la confianza parlamentaria y por dimisión o fallecimiento de su Presidente (art. 101.1).</p>
+  </details>
+  <details><summary>7. ¿Hasta cuándo continúa el Gobierno cesante?</summary>
+    <p>En funciones, hasta la toma de posesión del nuevo Gobierno (art. 101.2).</p>
+  </details>
+  <details><summary>8. ¿Ante quién se exige la responsabilidad criminal del Presidente y los miembros del Gobierno?</summary>
+    <p>Ante la Sala de lo Penal del Tribunal Supremo (art. 102.1).</p>
+  </details>
+  <details><summary>9. ¿Ante quién responde políticamente el Gobierno y cómo?</summary>
+    <p>Solidariamente ante el Congreso de los Diputados (art. 108).</p>
+  </details>
+  <details><summary>10. ¿Cuántos diputados deben proponer una moción de censura y qué debe incluir?</summary>
+    <p>Al menos la décima parte de los diputados (35) y un candidato a la Presidencia del Gobierno (art. 113.2).</p>
+  </details>
+  <details><summary>11. ¿Cuántos días deben pasar para votar la moción de censura?</summary>
+    <p>Cinco días desde su presentación; en los dos primeros pueden presentarse mociones alternativas (art. 113.3).</p>
+  </details>
+  <details><summary>12. ¿Qué mayoría exige la cuestión de confianza?</summary>
+    <p>Mayoría simple de los diputados (art. 112).</p>
+  </details>
+  <details><summary>13. ¿Cuándo no puede proponerse la disolución de las Cámaras?</summary>
+    <p>Con una moción de censura en trámite, antes de que pase un año desde la última disolución (salvo art. 99.5) y durante los estados de alarma, excepción o sitio.</p>
+  </details>
+  <details><summary>14. ¿Quién declara el estado de alarma y por cuánto tiempo?</summary>
+    <p>El Gobierno, por decreto acordado en Consejo de Ministros, por un máximo de 15 días; la prórroga requiere autorización del Congreso.</p>
+  </details>
+  <details><summary>15. ¿Qué mayoría se necesita para declarar el estado de sitio?</summary>
+    <p>Mayoría absoluta del Congreso, a propuesta exclusiva del Gobierno (art. 116.4).</p>
+  </details>
+  <details><summary>16. ¿Qué incompatibilidades tienen los miembros del Gobierno?</summary>
+    <p>No pueden ejercer otras funciones representativas (salvo el mandato parlamentario), ni otra función pública ajena a su cargo, ni actividad profesional o mercantil (art. 98.3).</p>
+  </details>
+  <details><summary>17. ¿Puede un Gobierno en funciones aprobar los Presupuestos Generales del Estado?</summary>
+    <p>No. Tampoco presentar proyectos de ley a las Cortes (art. 21 Ley 50/1997).</p>
+  </details>
+</section>
+
+<section id="articulos">
+  <h2>Títulos IV y V (arts. 97-102 y 108-116): texto de los artículos</h2>
+
+  <div class="articulo">
+    <h3>Artículo 97</h3>
+    <p>El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 98</h3>
+    <ol>
+      <li>El Gobierno se compone del Presidente, de los Vicepresidentes, en su caso, de los Ministros y de los demás miembros que establezca la ley.</li>
+      <li>El Presidente dirige la acción del Gobierno y coordina las funciones de los demás miembros del mismo, sin perjuicio de la competencia y responsabilidad directa de éstos en su gestión.</li>
+      <li>Los miembros del Gobierno no podrán ejercer otras funciones representativas que las propias del mandato parlamentario, ni cualquier otra función pública que no derive de su cargo, ni actividad profesional o mercantil alguna.</li>
+      <li>La ley regulará el estatuto e incompatibilidades de los miembros del Gobierno.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 99</h3>
+    <ol>
+      <li>Después de cada renovación del Congreso de los Diputados, y en los demás supuestos constitucionales en que así proceda, el Rey, previa consulta a los representantes designados por los Grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propondrá un candidato a la Presidencia del Gobierno.</li>
+      <li>El candidato propuesto conforme a lo previsto en el apartado anterior expondrá ante el Congreso de los Diputados el programa político del Gobierno que pretenda formar y solicitará la confianza de la Cámara.</li>
+      <li>Si el Congreso de los Diputados, por el voto de la mayoría absoluta de sus miembros, otorgare su confianza a dicho candidato, el Rey le nombrará Presidente. De no alcanzarse dicha mayoría, se someterá la misma propuesta a nueva votación cuarenta y ocho horas después de la anterior, y la confianza se entenderá otorgada si obtuviere la mayoría simple.</li>
+      <li>Si efectuadas las citadas votaciones no se otorgase la confianza para la investidura, se tramitarán sucesivas propuestas en la forma prevista en los apartados anteriores.</li>
+      <li>Si transcurrido el plazo de dos meses, a partir de la primera votación de investidura, ningún candidato hubiere obtenido la confianza del Congreso, el Rey disolverá ambas Cámaras y convocará nuevas elecciones con el refrendo del Presidente del Congreso.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 100</h3>
+    <p>Los demás miembros del Gobierno serán nombrados y separados por el Rey, a propuesta de su Presidente.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 101</h3>
+    <ol>
+      <li>El Gobierno cesa tras la celebración de elecciones generales, en los casos de pérdida de la confianza parlamentaria previstos en la Constitución, o por dimisión o fallecimiento de su Presidente.</li>
+      <li>El Gobierno cesante continuará en funciones hasta la toma de posesión del nuevo Gobierno.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 102</h3>
+    <ol>
+      <li>La responsabilidad criminal del Presidente y los demás miembros del Gobierno será exigible, en su caso, ante la Sala de lo Penal del Tribunal Supremo.</li>
+      <li>Si la acusación fuere por traición o por cualquier delito contra la seguridad del Estado en el ejercicio de sus funciones, sólo podrá ser planteada por iniciativa de la cuarta parte de los miembros del Congreso, y con la aprobación de la mayoría absoluta del mismo.</li>
+      <li>La prerrogativa real de gracia no será aplicable a ninguno de los supuestos del presente artículo.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 108</h3>
+    <p>El Gobierno responde solidariamente en su gestión política ante el Congreso de los Diputados.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 109</h3>
+    <p>Las Cámaras y sus Comisiones podrán recabar, a través de los Presidentes de aquéllas, la información y ayuda que precisen del Gobierno y de sus Departamentos y de cualesquiera autoridades del Estado y de las Comunidades Autónomas.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 110</h3>
+    <ol>
+      <li>Las Cámaras y sus Comisiones pueden reclamar la presencia de los miembros del Gobierno.</li>
+      <li>Los miembros del Gobierno tienen acceso a las sesiones de las Cámaras y a sus Comisiones y la facultad de hacerse oír en ellas, y podrán solicitar que informen ante las mismas funcionarios de sus Departamentos.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 111</h3>
+    <ol>
+      <li>El Gobierno y cada uno de sus miembros están sometidos a las interpelaciones y preguntas que se le formulen en las Cámaras. Para esta materia el Reglamento de las Cámaras establecerá un tiempo mínimo semanal.</li>
+      <li>Toda interpelación podrá dar lugar a una moción en la que la Cámara manifieste su posición.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 112</h3>
+    <p>El Presidente del Gobierno, previa deliberación del Consejo de Ministros, puede plantear ante el Congreso de los Diputados la cuestión de confianza sobre su programa o sobre una declaración de política general. La confianza se entenderá otorgada cuando vote a favor de la misma la mayoría simple de los Diputados.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 113</h3>
+    <ol>
+      <li>El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.</li>
+      <li>La moción de censura deberá ser propuesta al menos por la décima parte de los Diputados, y habrá de incluir un candidato a la Presidencia del Gobierno.</li>
+      <li>La moción de censura no podrá ser votada hasta que transcurran cinco días desde su presentación. En los dos primeros días de dicho plazo podrán presentarse mociones alternativas.</li>
+      <li>Si la moción de censura no fuere aprobada por el Congreso, sus signatarios no podrán presentar otra durante el mismo período de sesiones.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 114</h3>
+    <ol>
+      <li>Si el Congreso niega su confianza al Gobierno, éste presentará su dimisión al Rey, procediéndose a continuación a la designación de Presidente del Gobierno, según lo dispuesto en el artículo 99.</li>
+      <li>Si el Congreso adopta una moción de censura, el Gobierno presentará su dimisión al Rey y el candidato incluido en aquélla se entenderá investido de la confianza de la Cámara a los efectos previstos en el artículo 99. El Rey le nombrará Presidente del Gobierno.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 115</h3>
+    <ol>
+      <li>El Presidente del Gobierno, previa deliberación del Consejo de Ministros, y bajo su exclusiva responsabilidad, podrá proponer la disolución del Congreso, del Senado o de las Cortes Generales, que será decretada por el Rey. El decreto de disolución fijará la fecha de las elecciones.</li>
+      <li>La propuesta de disolución no podrá presentarse cuando esté en trámite una moción de censura.</li>
+      <li>No procederá nueva disolución antes de que transcurra un año desde la anterior, salvo lo dispuesto en el artículo 99, apartado 5.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 116</h3>
+    <ol>
+      <li>Una ley orgánica regulará los estados de alarma, de excepción y de sitio, y las competencias y limitaciones correspondientes.</li>
+      <li>El estado de alarma será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros por un plazo máximo de quince días, dando cuenta al Congreso de los Diputados, reunido inmediatamente al efecto y sin cuya autorización no podrá ser prorrogado dicho plazo. El decreto determinará el ámbito territorial a que se extienden los efectos de la declaración.</li>
+      <li>El estado de excepción será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros, previa autorización del Congreso de los Diputados. La autorización y proclamación del estado de excepción deberá determinar expresamente los efectos del mismo, el ámbito territorial a que se extiende y su duración, que no podrá exceder de treinta días, prorrogable por otro plazo igual, con los mismos requisitos.</li>
+      <li>El estado de sitio será declarado por la mayoría absoluta del Congreso de los Diputados, a propuesta exclusiva del Gobierno. El Congreso determinará su ámbito territorial, duración y condiciones.</li>
+      <li>No podrá procederse a la disolución del Congreso mientras estén declarados algunos de los estados comprendidos en el presente artículo, quedando automáticamente convocadas las Cámaras si no estuvieren en período de sesiones. Su funcionamiento, así como el de los demás poderes constitucionales del Estado, no podrán interrumpirse durante la vigencia de estos estados. Disuelto el Congreso o expirado su mandato, si se produjeran alguna de las situaciones que dan lugar a cualquiera de dichos estados, las competencias del Congreso serán asumidas por su Diputación Permanente.</li>
+      <li>La declaración de los estados de alarma, de excepción y de sitio no modificará el principio de responsabilidad del Gobierno y de sus agentes reconocidos en la Constitución y en las leyes.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>TEMA 1 PARTE 4 · El Gobierno. Composición, nombramiento y cese. Funciones. Relaciones con las Cortes Generales</footer>
+</div>
+</body>
+</html>

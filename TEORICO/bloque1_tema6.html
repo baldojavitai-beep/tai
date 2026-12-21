@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LA SOCIEDAD DE LA INFORMACIÓN. IDENTIDAD Y FIRMA ELECTRÓNICA: RÉGIMEN JURÍDICO. EL DNI ELECTRÓNICO. LA AGENDA DIGITAL PARA ESPAÑA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --card: #ffffff;
+  --text: #22252b;
+  --muted: #5d6470;
+  --accent: #8a1c2b;
+  --accent-soft: #f4e6e8;
+  --line: #e3e0d8;
+  --quote: #faf8f3;
+  --trick: #fff6d6;
+  --trick-line: #c9962b;
+  --trick-text: #5a4210;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181b;
+    --card: #1f2125;
+    --text: #e8e6e1;
+    --muted: #a3a8b1;
+    --accent: #e08a97;
+    --accent-soft: #33252a;
+    --line: #34363c;
+    --quote: #25272c;
+    --trick: #3a3019;
+    --trick-line: #d9ac4a;
+    --trick-text: #f1deac;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", Tahoma, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+header.hero {
+  padding: 40px 0 24px;
+  border-bottom: 3px solid var(--accent);
+  margin-bottom: 24px;
+}
+.kicker {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: .85rem;
+}
+h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; }
+.sub { margin: 0; color: var(--muted); font-size: 1rem; }
+
+nav.toc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+nav.toc strong { display: block; margin-bottom: 8px; }
+nav.toc ol {
+  margin: 0; padding-left: 1.3em;
+  columns: 2 260px; column-gap: 32px;
+}
+nav.toc li { margin: 2px 0; break-inside: avoid; }
+a { color: var(--accent); text-underline-offset: 3px; }
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  scroll-margin-top: 12px;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+h3 { margin: 22px 0 6px; font-size: 1.15rem; }
+h3 small { display: block; font-weight: 400; color: var(--muted); font-size: .9rem; }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 1.3em; }
+li { margin: 6px 0; }
+.note {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.truco {
+  background: var(--trick);
+  border-left: 4px solid var(--trick-line);
+  color: var(--trick-text);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 14px 0;
+}
+.truco strong.t { display: block; margin-bottom: 2px; }
+.trampa {
+  border: 2px dashed var(--accent);
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 14px 0;
+}
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: .85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.articulo {
+  background: var(--quote);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.articulo h3 { margin-top: 0; color: var(--accent); }
+.articulo ol { margin: 8px 0; padding-left: 1.5em; }
+.articulo ol.letras { list-style: lower-alpha; }
+.articulo li { margin: 8px 0; }
+
+.tabla-wrap { overflow-x: auto; margin: 12px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  min-width: 520px;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--accent-soft); color: var(--accent); }
+tbody tr:nth-child(even) { background: var(--quote); }
+
+details {
+  background: var(--quote);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 10px 0;
+}
+details summary { cursor: pointer; font-weight: 700; }
+details[open] summary { margin-bottom: 6px; color: var(--accent); }
+details p { margin: 4px 0; }
+
+footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 32px; }
+
+@media (max-width: 600px) {
+  body { font-size: 1.05rem; }
+  section { padding: 16px; }
+  header.hero { padding-top: 24px; }
+}
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  section, nav.toc, .articulo, details, .truco { border-color: #ccc; break-inside: avoid; }
+  details { display: block; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Ley 34/2002 · Reglamento eIDAS · Ley 6/2020 · RD 1553/2005 · Agenda Digital para España</p>
+  <h1>LA SOCIEDAD DE LA INFORMACIÓN. IDENTIDAD Y FIRMA ELECTRÓNICA: RÉGIMEN JURÍDICO. EL DNI ELECTRÓNICO. LA AGENDA DIGITAL PARA ESPAÑA</h1>
+  <p class="sub">Resumen de estudio para oposiciones (Técnico Auxiliar Informático), trucos de memorización, preguntas tipo test y preceptos clave</p>
+</header>
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol>
+    <li><a href="#sociedad">La sociedad de la información y la LSSI</a></li>
+    <li><a href="#normativa">Mapa normativo: Europa y España</a></li>
+    <li><a href="#identidad">Identidad electrónica</a></li>
+    <li><a href="#firma">La firma electrónica: tipos y efectos</a></li>
+    <li><a href="#confianza">Servicios electrónicos de confianza</a></li>
+    <li><a href="#ley6">Ley 6/2020: puntos clave</a></li>
+    <li><a href="#tecnico">Aspectos técnicos: PKI, certificados y formatos</a></li>
+    <li><a href="#dnie">El DNI electrónico</a></li>
+    <li><a href="#eidas2">eIDAS 2 y la cartera europea de identidad digital</a></li>
+    <li><a href="#agenda">La Agenda Digital para España</a></li>
+    <li><a href="#trucos">Trucos y números clave</a></li>
+    <li><a href="#test">Preguntas tipo test frecuentes</a></li>
+    <li><a href="#preceptos">Preceptos clave (texto literal)</a></li>
+  </ol>
+</nav>
+
+<section id="sociedad">
+  <h2>1. La sociedad de la información y la LSSI</h2>
+  <p>La <strong>sociedad de la información</strong> es la fase de desarrollo social en la que las <strong>tecnologías de la información y las comunicaciones (TIC)</strong> son el eje de la economía, la Administración y la vida cotidiana. No debe confundirse con la <em>sociedad del conocimiento</em> (concepto más amplio, impulsado por la UNESCO, que pone el acento en el uso del conocimiento y no solo en el acceso a la información).</p>
+
+  <h3>Hitos que suelen aparecer en los exámenes</h3>
+  <ul>
+    <li><strong>1993:</strong> Libro Blanco de Delors (crecimiento, competitividad y empleo).</li>
+    <li><strong>1994:</strong> Informe Bangemann, «Europa y la sociedad global de la información».</li>
+    <li><strong>2000:</strong> Estrategia de Lisboa y plan <strong>eEurope 2002</strong>; después eEurope 2005 e <strong>i2010</strong>.</li>
+    <li><strong>2003 y 2005:</strong> Cumbre Mundial de la Sociedad de la Información (CMSI), en <strong>Ginebra</strong> y <strong>Túnez</strong>.</li>
+    <li><strong>2010:</strong> <strong>Agenda Digital para Europa</strong>, iniciativa emblemática de la Estrategia Europa 2020.</li>
+    <li><strong>2021:</strong> Brújula Digital y <strong>Década Digital 2030</strong> (objetivos: competencias digitales básicas para el 80 % de los adultos, 20 millones de especialistas TIC, gigabit para todos los hogares, servicios públicos esenciales 100 % en línea e identidad electrónica para todos los ciudadanos).</li>
+  </ul>
+  <div class="truco">
+    <strong class="t">🧠 Truco: la cadena europea "D-B-L-i-A-D"</strong>
+    <strong>D</strong>elors (93) → <strong>B</strong>angemann (94) → <strong>L</strong>isboa/eEurope (2000) → <strong>i</strong>2010 → <strong>A</strong>genda Digital Europea (2010) → <strong>D</strong>écada Digital (2030). Cada dato avanza en el tiempo: si dudas entre dos, el que suena más "moderno" es el posterior.
+  </div>
+
+  <h3>Ley 34/2002 (LSSI-CE)</h3>
+  <p><strong>Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico</strong>. Transpone la <strong>Directiva 2000/31/CE</strong> (comercio electrónico).</p>
+  <ul>
+    <li><strong>Servicio de la sociedad de la información:</strong> todo servicio prestado <em>normalmente a título oneroso, a distancia, por vía electrónica y a petición individual del destinatario</em>. También lo son los servicios no remunerados por el destinatario si constituyen actividad económica para el prestador (p. ej., los financiados con publicidad).</li>
+    <li><strong>Información general obligatoria (art. 10):</strong> denominación social, NIF, domicilio, datos de contacto, inscripción registral y, en su caso, autorización administrativa o colegiación; también precios claros.</li>
+    <li><strong>Comunicaciones comerciales:</strong> deben ser claramente identificables (la palabra «publicidad» o la abreviatura «publi»). Están <strong>prohibidas sin consentimiento previo</strong> las comunicaciones comerciales por correo electrónico o medios equivalentes (spam) <span class="badge">art. 21</span>.</li>
+    <li><strong>Cookies:</strong> el almacenamiento o acceso a información en el equipo del usuario requiere consentimiento informado <span class="badge">art. 22.2</span>.</li>
+    <li><strong>Responsabilidad de los prestadores intermediarios</strong> <span class="badge">arts. 13 a 17</span>: operadores de redes y acceso (14), copia temporal o <em>caching</em> (15), alojamiento o <em>hosting</em> (16), enlaces y motores de búsqueda (17).</li>
+    <li><strong>Contratación electrónica:</strong> información previa y posterior a la contratación; el prestador debe <strong>confirmar la recepción</strong> de la aceptación (acuse de recibo, en el plazo de <strong>24 horas</strong>).</li>
+    <li><strong>Sanciones:</strong> muy graves <strong>150.001 a 600.000 €</strong>; graves <strong>30.001 a 150.000 €</strong>; leves hasta <strong>30.000 €</strong>.</li>
+  </ul>
+  <div class="note">Otras normas relacionadas: <strong>Ley 56/2007</strong>, de Medidas de Impulso de la Sociedad de la Información (reformó la LSSI y reforzó la accesibilidad y la atención al cliente por medios electrónicos); <strong>Ley 11/2022, de 28 de junio, General de Telecomunicaciones</strong>; <strong>LO 3/2018</strong> (LOPDGDD), cuyo Título X recoge los derechos digitales; y la <strong>Carta de Derechos Digitales</strong> (2021), que <em>no</em> tiene carácter normativo.</div>
+</section>
+
+<section id="normativa">
+  <h2>2. Mapa normativo: Europa y España</h2>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Norma</th><th>Qué regula</th><th>Dato que cae</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Directiva 1999/93/CE</strong></td><td>Marco comunitario de la firma electrónica</td><td>Derogada por eIDAS</td></tr>
+        <tr><td><strong>Ley 59/2003, de 19 de diciembre</strong></td><td>Firma electrónica (hablaba de firma «reconocida»)</td><td><strong>Derogada</strong> por la Ley 6/2020</td></tr>
+        <tr><td><strong>Reglamento (UE) 910/2014 (eIDAS)</strong>, de 23 de julio de 2014</td><td>Identificación electrónica y servicios de confianza en el mercado interior</td><td>Reglamento: directamente aplicable, sin transposición</td></tr>
+        <tr><td><strong>Ley 6/2020, de 11 de noviembre</strong></td><td>Determinados aspectos de los servicios electrónicos de confianza (complementa eIDAS)</td><td>BOE 12/11/2020; en vigor el <strong>13/11/2020</strong></td></tr>
+        <tr><td><strong>Reglamento (UE) 2024/1183 (eIDAS 2)</strong>, de 11 de abril de 2024</td><td>Marco europeo de identidad digital; cartera europea (EUDI Wallet)</td><td>DOUE 30/04/2024; en vigor el <strong>20/05/2024</strong></td></tr>
+        <tr><td><strong>RD 1553/2005, de 23 de diciembre</strong></td><td>Expedición del DNI y sus certificados de firma electrónica</td><td>Modificado, entre otros, por el RD 414/2015</td></tr>
+        <tr><td><strong>Ley 39/2015 y Ley 40/2015</strong></td><td>Procedimiento administrativo y régimen jurídico del sector público (identificación y firma de interesados y de la Administración)</td><td>Arts. 9 y 10 de la Ley 39/2015</td></tr>
+        <tr><td><strong>RD 203/2021, de 30 de marzo</strong></td><td>Reglamento de actuación y funcionamiento del sector público por medios electrónicos</td><td>Desarrolla las Leyes 39 y 40/2015</td></tr>
+        <tr><td><strong>Ley 34/2002, de 11 de julio</strong></td><td>LSSI-CE</td><td>Transpone la Directiva 2000/31/CE</td></tr>
+        <tr><td><strong>Reglamento (UE) 2019/1157</strong></td><td>Refuerzo de la seguridad de los documentos de identidad (DNI «europeo»)</td><td>Aplicable desde el 2 de agosto de 2021</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "del 59 al 6" y "910 → 14, 1183 → 24"</strong>
+    La Ley <strong>59/2003</strong> (vieja) cede el paso a la <strong>6/2020</strong> (nueva). eIDAS es el <strong>910</strong>/<strong>2014</strong>; eIDAS 2 es el <strong>2024</strong>/<strong>1183</strong>. Los años coinciden con el número de arriba: <em>910 es del 2014; 1183 es del 2024</em>.
+  </div>
+  <div class="trampa">
+    <strong>⚠ Trampa típica:</strong> eIDAS es un <strong>Reglamento</strong> (obligatorio en todos sus elementos y directamente aplicable), no una Directiva. La Ley 6/2020 <em>no</em> lo transpone: lo <strong>complementa</strong> en lo que necesita desarrollo nacional (vigencia de certificados, identificadores, revocación y suspensión, supervisión y sanciones).
+  </div>
+</section>
+
+<section id="identidad">
+  <h2>3. Identidad electrónica</h2>
+  <p>La <strong>identificación electrónica</strong> es el proceso de utilizar datos de identificación de una persona (física o jurídica, o física que representa a una jurídica) en formato electrónico. Se realiza mediante <strong>medios de identificación electrónica</strong>, agrupados en <strong>esquemas</strong> que los Estados notifican a la Comisión para su reconocimiento mutuo.</p>
+
+  <h3>Niveles de seguridad (garantía) en eIDAS</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Nivel</th><th>Idea</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bajo</strong></td><td>Grado de confianza limitado en la identidad pretendida</td></tr>
+        <tr><td><strong>Sustancial</strong></td><td>Grado de confianza sustancial</td></tr>
+        <tr><td><strong>Alto</strong></td><td>Grado de confianza más elevado; es el que exigen los trámites más sensibles</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "B-S-A"</strong>
+    <strong>B</strong>ajo → <strong>S</strong>ustancial → <strong>A</strong>lto (orden alfabético inverso a la seguridad: de menos a más). Son <strong>tres</strong> niveles.
+  </div>
+
+  <h3>Identificación y firma ante la Administración (Ley 39/2015)</h3>
+  <ul>
+    <li><strong>Identificación <span class="badge">art. 9</span>:</strong> certificados electrónicos cualificados (de firma o de sello), sistemas de <strong>clave concertada</strong> y cualquier otro sistema que la Administración considere válido.</li>
+    <li><strong>Firma <span class="badge">art. 10</span>:</strong> certificados cualificados de firma o sello, sistemas de clave concertada y otros sistemas que se consideren válidos. Basta con la <strong>identificación</strong> en general; la <strong>firma</strong> se exige cuando hay que expresar voluntad o consentimiento (p. ej., presentar solicitudes o interponer recursos).</li>
+    <li><strong>Cl@ve:</strong> sistema común de identificación, autenticación y firma de la AGE (impulsado por Acuerdo de Consejo de Ministros de septiembre de 2014). Integra <strong>Cl@ve PIN</strong> (uso ocasional, con vigencia muy corta), <strong>Cl@ve Permanente</strong> (contraseña de uso habitual) y el acceso con <strong>certificado electrónico o DNIe</strong>.</li>
+    <li><strong>Sellos y CSV (Ley 40/2015):</strong> la Administración se identifica con <strong>sede electrónica</strong> y <strong>sello electrónico</strong> y actúa de forma automatizada con <strong>sello</strong> o con <strong>código seguro de verificación (CSV)</strong>; el personal usa su firma electrónica.</li>
+  </ul>
+  <div class="note"><strong>Autofirma</strong> es la aplicación de firma de la Administración; <strong>@firma</strong> es la plataforma de validación de firmas y certificados de la AGE; <strong>VALIDe</strong> es el servicio de validación en línea.</div>
+</section>
+
+<section id="firma">
+  <h2>4. La firma electrónica: tipos y efectos</h2>
+  <p><strong>Firma electrónica:</strong> datos en formato electrónico anexos a otros datos electrónicos, o asociados de manera lógica con ellos, que el firmante utiliza para firmar.</p>
+
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Tipo</th><th>Requisitos</th><th>Efecto jurídico</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Firma electrónica (simple)</strong></td><td>Datos en formato electrónico asociados a otros datos; sin más exigencias</td><td>No se le puede negar efecto ni admisibilidad como prueba solo por ser electrónica</td></tr>
+        <tr><td><strong>Firma electrónica avanzada</strong> <span class="badge">art. 26 eIDAS</span></td><td>(a) Vinculada al firmante de manera única; (b) permite identificarlo; (c) creada con datos bajo su control exclusivo (con alto nivel de confianza); (d) vinculada a los datos firmados de modo que cualquier modificación posterior sea detectable</td><td>Mismos efectos de admisibilidad que la simple; el valor probatorio se aprecia caso a caso</td></tr>
+        <tr><td><strong>Firma electrónica cualificada</strong></td><td>Firma avanzada + creada mediante un <strong>dispositivo cualificado de creación de firma (QSCD)</strong> + basada en un <strong>certificado cualificado</strong> de firma electrónica</td><td><strong>Equivalente a la firma manuscrita</strong> <span class="badge">art. 25.2 eIDAS</span> y reconocida en todos los Estados miembros</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="truco">
+    <strong class="t">🧠 Truco: requisitos de la avanzada = "U-I-C-V"</strong>
+    <strong>U</strong>nica (vinculada al firmante) · <strong>I</strong>dentifica al firmante · <strong>C</strong>ontrol exclusivo del firmante · <strong>V</strong>inculada a los datos (detecta cambios).
+  </div>
+  <div class="truco">
+    <strong class="t">🧠 Truco: cualificada = "A + D + C"</strong>
+    <strong>A</strong>vanzada + <strong>D</strong>ispositivo cualificado (QSCD) + <strong>C</strong>ertificado cualificado. Sin los tres ingredientes no hay equivalencia con la firma manuscrita.
+  </div>
+  <div class="trampa">
+    <strong>⚠ Trampa típica:</strong> el término «firma reconocida» pertenece a la <strong>Ley 59/2003 (derogada)</strong>. Hoy se llama <strong>cualificada</strong>. Y recuerda: la firma <em>avanzada</em> no tiene automáticamente el valor de la manuscrita; solo la <em>cualificada</em> lo tiene.
+  </div>
+
+  <h3>Firma, sello y proceso técnico</h3>
+  <ul>
+    <li>La <strong>firma electrónica</strong> la crea una <strong>persona física</strong>. El <strong>sello electrónico</strong> lo crea una <strong>persona jurídica</strong> y acredita el origen y la integridad de los datos (también existe el sello cualificado).</li>
+    <li><strong>Principio de no discriminación:</strong> no se denegarán efectos jurídicos ni admisibilidad como prueba a una firma electrónica por el mero hecho de ser electrónica o de no cumplir los requisitos de la cualificada <span class="badge">art. 25.1 eIDAS</span>.</li>
+    <li>Una firma electrónica cualificada basada en un certificado cualificado emitido en un Estado miembro es reconocida como tal en todos los demás <span class="badge">art. 25.3 eIDAS</span>.</li>
+  </ul>
+</section>
+
+<section id="confianza">
+  <h2>5. Servicios electrónicos de confianza</h2>
+  <p>Son servicios electrónicos prestados normalmente a cambio de remuneración que consisten en <strong>crear, verificar y validar</strong> firmas, sellos y sellos de tiempo; la <strong>entrega electrónica certificada</strong>; la <strong>autenticación de sitios web</strong> y la <strong>preservación</strong> de firmas, sellos o certificados relativos a esos servicios.</p>
+  <ul>
+    <li><strong>Firmas electrónicas</strong> (y sus certificados).</li>
+    <li><strong>Sellos electrónicos</strong> (y sus certificados).</li>
+    <li><strong>Sellos de tiempo electrónicos:</strong> datos que vinculan otros datos a un instante concreto, probando que existían en ese momento.</li>
+    <li><strong>Servicios de entrega electrónica certificada.</strong></li>
+    <li><strong>Autenticación de sitios web</strong> (certificados de sitio web).</li>
+  </ul>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "Firmé el Sello con Tiempo y lo Envié a la Web" → F-S-T-E-W</strong>
+    <strong>F</strong>irma · <strong>S</strong>ello · <strong>T</strong>iempo (sello de tiempo) · <strong>E</strong>ntrega certificada · <strong>W</strong>eb (autenticación de sitios). Son cinco.
+  </div>
+  <div class="note">eIDAS 2 amplía la lista con el <strong>archivado electrónico</strong>, los <strong>libros mayores electrónicos</strong>, la <strong>declaración electrónica de atributos</strong> y la <strong>gestión de dispositivos de creación de firma a distancia</strong>.</div>
+
+  <h3>Prestadores cualificados y no cualificados</h3>
+  <ul>
+    <li><strong>Prestador no cualificado:</strong> puede empezar a prestar servicios sin autorización previa; está sujeto a supervisión <em>a posteriori</em>.</li>
+    <li><strong>Prestador cualificado:</strong> solo puede prestar servicios cualificados cuando el organismo de supervisión verifica el cumplimiento de los requisitos de eIDAS (auditoría de conformidad y notificación) y se le incluye en la <strong>lista de confianza (TSL)</strong>.</li>
+    <li><strong>Supervisión en España:</strong> el Ministerio competente en transformación digital (hoy, Ministerio para la Transformación Digital y de la Función Pública). Mantiene las listas de prestadores y ejerce la potestad sancionadora.</li>
+    <li><strong>Responsabilidad <span class="badge">art. 13 eIDAS</span>:</strong> la carga de probar la intención o negligencia de un prestador <em>no cualificado</em> recae en quien reclama; la de un prestador <em>cualificado</em> <strong>se presume</strong> salvo que él demuestre lo contrario.</li>
+    <li>Todos los prestadores (cualificados o no) deben adoptar medidas de seguridad adecuadas y <strong>notificar las violaciones de seguridad</strong> a las autoridades y a los afectados.</li>
+    <li><strong>Ejemplos de prestadores en España:</strong> la FNMT-RCM (Fábrica Nacional de Moneda y Timbre – Real Casa de la Moneda), la Dirección General de la Policía (para el DNIe), ACCV, Izenpe, Firmaprofesional, ANF, entre otros.</li>
+  </ul>
+</section>
+
+<section id="ley6">
+  <h2>6. Ley 6/2020: puntos clave</h2>
+  <p><strong>Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza.</strong> No es una regulación sistemática: complementa eIDAS y <strong>deroga la Ley 59/2003</strong> de firma electrónica. Se aplica a los prestadores establecidos en España, públicos o privados.</p>
+
+  <h3>Contenido esencial</h3>
+  <ul>
+    <li><strong>Vigencia de los certificados cualificados <span class="badge">art. 4</span>:</strong> <strong>no superior a cinco años</strong> (podría ser menor según la tecnología empleada). Se extinguen por <strong>caducidad</strong> o <strong>revocación</strong>.</li>
+    <li><strong>Renovación:</strong> no se permite el «encadenamiento» de renovaciones telemáticas con un certificado vigente más que <strong>una sola vez</strong>; después hay que identificarse de nuevo con las garantías exigidas.</li>
+    <li><strong>Revocación y suspensión <span class="badge">art. 5</span>:</strong> procede, entre otras causas, por solicitud del titular o de su representado, resolución judicial o administrativa, fallecimiento o incapacidad del titular, extinción de la persona jurídica, fin de la representación, compromiso de la clave privada o descubrimiento de falsedad en los datos aportados. En ciertos casos puede <strong>suspenderse</strong> la vigencia en vez de revocarse.</li>
+    <li><strong>Identidad y atributos de los titulares <span class="badge">arts. 6 y 7</span>:</strong> los certificados cualificados de persona física incluyen el número del DNI, NIE o NIF u otro código identificativo; los de persona jurídica, su NIF. Se regula la comprobación de la identidad del solicitante (presencial, o a distancia por medios con garantías equivalentes a la presencia física).</li>
+    <li><strong>Obligaciones de los prestadores <span class="badge">art. 9</span>:</strong> publicar información veraz, garantizar un servicio de consulta del estado de los certificados (para saber si están vigentes o revocados), disponer de planes de cese de actividad y notificar brechas de seguridad.</li>
+    <li><strong>Responsabilidad <span class="badge">arts. 10 y 11</span>:</strong> responden por los daños que causen por incumplimiento de sus obligaciones; se prevén limitaciones y se exige garantía económica a los prestadores cualificados.</li>
+    <li><strong>Supervisión y sanciones:</strong> infracciones leves, graves y muy graves. Cuantías orientativas: muy graves <strong>150.001 a 300.000 €</strong>, graves <strong>50.001 a 150.000 €</strong>, leves hasta <strong>50.000 €</strong>.</li>
+    <li><strong>Documentos electrónicos:</strong> regula su valor probatorio, y el <strong>DNI y sus certificados electrónicos</strong>.</li>
+  </ul>
+  <div class="note">Comprueba las cuantías sancionadoras en el texto consolidado del BOE antes del examen: son un dato de detalle que rara vez se pregunta, pero conviene tenerlo contrastado.</div>
+
+  <div class="truco">
+    <strong class="t">🧠 Truco: "5-5-1"</strong>
+    <strong>5</strong> años de vigencia máxima · <strong>5</strong> es también el tope del certificado del DNI (desde 2015) · <strong>1</strong> sola renovación telemática encadenada. Lo que recuerdes de "cinco años" sirve para casi todos los certificados.
+  </div>
+  <div class="trampa">
+    <strong>⚠ Trampa típica:</strong> no mezcles la <strong>validez del DNI</strong> (2/5/10 años o permanente según la edad) con la <strong>vigencia de sus certificados</strong> (máximo 5 años, y nunca más que la validez del propio DNI). Son dos plazos distintos.
+  </div>
+</section>
+
+<section id="tecnico">
+  <h2>7. Aspectos técnicos: PKI, certificados y formatos</h2>
+  <p>Como Técnico Auxiliar Informático te preguntarán también la parte técnica. Es la más "ganable" si memorizas las ideas básicas.</p>
+
+  <h3>Cómo funciona la firma electrónica</h3>
+  <ol>
+    <li>Se calcula el <strong>resumen (hash)</strong> del documento con una función como <strong>SHA-256</strong>.</li>
+    <li>El firmante <strong>cifra el hash con su clave privada</strong>. El resultado es la firma.</li>
+    <li>El receptor <strong>descifra la firma con la clave pública</strong> del firmante, calcula el hash del documento recibido y <strong>compara</strong> ambos. Si coinciden, hay <strong>integridad</strong>, <strong>autenticidad</strong> y <strong>no repudio</strong>.</li>
+  </ol>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "Firmo con la PRIVADA, cifro con la PÚBLICA"</strong>
+    <strong>Firmar</strong> → clave <strong>privada</strong> del emisor (solo él puede). <strong>Verificar</strong> → clave <strong>pública</strong> del emisor (todos pueden).<br>
+    <strong>Cifrar</strong> para confidencialidad → clave <strong>pública del destinatario</strong>. <strong>Descifrar</strong> → clave <strong>privada del destinatario</strong>.<br>
+    Regla corta: la privada es "para mí"; la pública es "para los demás".
+  </div>
+
+  <h3>Qué garantiza cada cosa</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Propiedad</th><th>Qué significa</th><th>La logra</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Autenticidad</strong></td><td>Se sabe quién es el firmante</td><td>Certificado + firma</td></tr>
+        <tr><td><strong>Integridad</strong></td><td>El documento no se ha modificado</td><td>Hash firmado</td></tr>
+        <tr><td><strong>No repudio</strong></td><td>El firmante no puede negar su firma</td><td>Clave privada bajo control exclusivo + certificado cualificado</td></tr>
+        <tr><td><strong>Confidencialidad</strong></td><td>Solo el destinatario lee el contenido</td><td>Cifrado (<em>no</em> la firma por sí sola)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="trampa">
+    <strong>⚠ Trampa típica:</strong> la firma electrónica <strong>no cifra</strong> el documento: aporta autenticidad, integridad y no repudio, pero <strong>no confidencialidad</strong>.
+  </div>
+
+  <h3>Infraestructura de clave pública (PKI)</h3>
+  <ul>
+    <li><strong>Autoridad de Certificación (AC / CA):</strong> emite y firma los certificados; es la parte de confianza.</li>
+    <li><strong>Autoridad de Registro (AR / RA):</strong> verifica la identidad del solicitante antes de la emisión.</li>
+    <li><strong>Autoridad de Validación (AV / VA):</strong> informa del estado de un certificado.</li>
+    <li><strong>Autoridad de Sellado de Tiempo (TSA):</strong> emite sellos de tiempo (protocolo estándar <strong>RFC 3161</strong>).</li>
+    <li><strong>Estado del certificado:</strong> <strong>CRL</strong> (lista de certificados revocados, que se publica periódicamente) y <strong>OCSP</strong> (consulta en línea y en tiempo casi real, estándar RFC 6960).</li>
+    <li><strong>Certificado:</strong> estándar <strong>X.509 v3</strong> (RFC 5280). Contiene versión, número de serie, algoritmo de firma, emisor, periodo de validez, sujeto, clave pública y extensiones; lo firma la AC.</li>
+    <li><strong>Cadena de confianza:</strong> certificado final → AC intermedia → <strong>AC raíz</strong> (autofirmada).</li>
+  </ul>
+
+  <h3>Formatos de firma avanzada (ETSI)</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Formato</th><th>Basado en</th><th>Uso típico</th></tr></thead>
+      <tbody>
+        <tr><td><strong>XAdES</strong></td><td>XML</td><td>Facturae, documentos XML, trámites de la Administración</td></tr>
+        <tr><td><strong>CAdES</strong></td><td>CMS / PKCS#7</td><td>Ficheros binarios; firma «adjunta» o «separada»</td></tr>
+        <tr><td><strong>PAdES</strong></td><td>PDF</td><td>Documentos PDF con firma visible o invisible</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><strong>Niveles de preservación:</strong> <strong>B</strong> (básico), <strong>T</strong> (con sello de tiempo), <strong>LT</strong> (con datos de validación a largo plazo) y <strong>LTA</strong> (con archivo a largo plazo). Cada nivel añade protección sobre el anterior.</li>
+    <li><strong>Modalidades de firma:</strong> <em>enveloped</em> (la firma va dentro del documento), <em>enveloping</em> (el documento va dentro de la firma) y <em>detached</em> (firma separada del documento).</li>
+    <li><strong>Contenedores de claves/certificados:</strong> <strong>PKCS#12</strong> (<em>.p12 / .pfx</em>, contiene clave privada y certificado, protegido con contraseña) y <strong>PKCS#11</strong> (interfaz para tarjetas inteligentes y dispositivos criptográficos, como el DNIe).</li>
+  </ul>
+  <div class="truco">
+    <strong class="t">🧠 Truco: la letra inicial dice el formato</strong>
+    <strong>X</strong>AdES → <strong>X</strong>ML · <strong>C</strong>AdES → <strong>C</strong>MS (binario) · <strong>P</strong>AdES → <strong>P</strong>DF. Y los niveles crecen con las letras: B → T → LT → LTA (<em>Básico, Tiempo, Larga duración, Archivo</em>).
+  </div>
+</section>
+
+<section id="dnie">
+  <h2>8. El DNI electrónico</h2>
+  <p>El <strong>Documento Nacional de Identidad (DNI)</strong> es un documento público y oficial, personal e intransferible, que acredita la identidad y los datos personales de su titular. Lo expide la <strong>Dirección General de la Policía</strong> (Ministerio del Interior). Es <strong>obligatorio a partir de los 14 años</strong> (LO 4/2015, de protección de la seguridad ciudadana).</p>
+  <p>El <strong>DNI electrónico (DNIe)</strong> incorpora un <strong>chip</strong> y permite dos cosas: acreditar <strong>electrónicamente</strong> la identidad de su titular y <strong>firmar</strong> electrónicamente documentos. La firma electrónica hecha con el DNIe tiene, respecto de los datos en forma electrónica, el mismo valor que la firma manuscrita respecto de los datos en papel <span class="badge">RD 1553/2005</span>.</p>
+
+  <h3>Evolución</h3>
+  <ul>
+    <li><strong>DNIe 1.0 (2006):</strong> primer DNI con chip y certificados; se emitió por primera vez en Burgos.</li>
+    <li><strong>DNI 3.0 (2015):</strong> incorpora la tecnología <strong>NFC</strong> (lectura sin contacto) y un nuevo diseño y medidas de seguridad. El <strong>RD 414/2015</strong> amplió la vigencia de los certificados de <strong>30 meses a 5 años</strong>.</li>
+    <li><strong>DNI 4.0 o «DNI europeo» (desde 2021):</strong> adaptado al Reglamento (UE) 2019/1157. Su chip guarda los datos de filiación, la <strong>imagen facial</strong> y <strong>dos impresiones dactilares</strong>, y los certificados de autenticación y firma.</li>
+    <li><strong>DNI digital / MiDNI (2025-2026):</strong> aplicación móvil de la Policía Nacional. Su primera fase permite acreditar la identidad de forma presencial mediante un código QR firmado y sellado por la Policía; la fase telemática (identificación y firma en gestiones por internet) estaba prevista para 2026. Comprueba el estado actual antes del examen.</li>
+  </ul>
+
+  <h3>Qué contiene el chip</h3>
+  <ul>
+    <li><strong>Datos de filiación</strong> del titular (los mismos que aparecen impresos).</li>
+    <li><strong>Imagen facial</strong> y <strong>plantilla de huella dactilar</strong> (más datos biométricos en el DNI 4.0).</li>
+    <li><strong>Certificado de autenticación:</strong> acredita la identidad del titular en una transacción telemática.</li>
+    <li><strong>Certificado de firma:</strong> permite firmar documentos con valor equivalente al de la firma manuscrita.</li>
+    <li><strong>Certificados de las autoridades</strong> de certificación (cadena de confianza) y las claves del titular.</li>
+  </ul>
+  <div class="note">El DNIe <strong>no</strong> contiene datos sanitarios, fiscales, penales, laborales ni históricos del titular.</div>
+
+  <h3>Validez del DNI según la edad</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Edad del titular</th><th>Validez del DNI</th></tr></thead>
+      <tbody>
+        <tr><td>Menores de 5 años</td><td><strong>2 años</strong></td></tr>
+        <tr><td>De 5 a 30 años</td><td><strong>5 años</strong></td></tr>
+        <tr><td>De 30 a 70 años</td><td><strong>10 años</strong></td></tr>
+        <tr><td>Mayores de 70 años</td><td><strong>Permanente</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>También se prevé validez permanente en casos excepcionales (por ejemplo, mayores de 30 años que acrediten la condición de gran inválido) y validez de un año en supuestos concretos de expedición o renovación.</p>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "2 · 5 · 10 · ∞" con las edades "5 · 30 · 70"</strong>
+    La validez crece cada vez que cruzas un umbral de edad: <strong>2</strong> años hasta los <strong>5</strong>; <strong>5</strong> años hasta los <strong>30</strong>; <strong>10</strong> años hasta los <strong>70</strong>; y después, <strong>para siempre</strong>. Aprende primero la serie de validez (2-5-10-∞) y luego la de edades (5-30-70): las dos tienen tres números y un último escalón "infinito".
+  </div>
+
+  <h3>Certificados del DNIe</h3>
+  <ul>
+    <li><strong>Vigencia:</strong> hasta <strong>5 años</strong> (antes, 30 meses), sin superar la validez del propio DNI.</li>
+    <li><strong>Edad:</strong> el DNI se obtiene a los 14 años, pero el certificado de <strong>firma</strong> solo se activa con la <strong>mayoría de edad</strong>.</li>
+    <li><strong>Activación y renovación:</strong> en las unidades de expedición de la Policía Nacional o en los puntos de actualización del DNI (PAD), donde se establece o cambia el <strong>PIN</strong> del titular.</li>
+    <li><strong>Uso:</strong> con lector de tarjetas (contacto) o por <strong>NFC</strong> (sin contacto); se utiliza el PIN para autenticarse y para firmar. En los accesos sin contacto interviene también el <strong>CAN</strong> (<em>Card Access Number</em>, número de 6 dígitos impreso en el anverso).</li>
+  </ul>
+  <div class="truco">
+    <strong class="t">🧠 Truco: dos certificados, dos verbos</strong>
+    <strong>Autenticación</strong> → "soy yo" (identidad). <strong>Firma</strong> → "lo firmo yo" (consentimiento). Si una pregunta habla de <em>acreditar la identidad</em>, es el de autenticación; si habla de <em>firmar documentos</em>, el de firma.
+  </div>
+  <div class="trampa">
+    <strong>⚠ Trampa típica:</strong> otros certificados muy usados son los de la <strong>FNMT-RCM</strong> (certificado de persona física, con vigencia de cuatro años) y los de otras autoridades de certificación. El DNIe lo emite la <strong>Policía Nacional</strong>; el certificado FNMT, la <strong>Fábrica Nacional de Moneda y Timbre</strong>. No los confundas.
+  </div>
+</section>
+
+<section id="eidas2">
+  <h2>9. eIDAS 2 y la cartera europea de identidad digital</h2>
+  <p>El <strong>Reglamento (UE) 2024/1183</strong> modifica eIDAS (no lo sustituye) para crear el <strong>marco europeo de identidad digital</strong>. Se publicó en el DOUE el 30 de abril de 2024 y entró en vigor el <strong>20 de mayo de 2024</strong>.</p>
+  <ul>
+    <li><strong>Cartera europea de identidad digital (EUDI Wallet):</strong> aplicación proporcionada por los Estados miembros que permite identificarse electrónicamente, almacenar y presentar datos de identidad y documentos oficiales y <strong>firmar con firma electrónica cualificada</strong>.</li>
+    <li>Cada Estado miembro debe ofrecer al menos una cartera a sus ciudadanos y residentes. Será <strong>gratuita</strong> (para firmar con firma cualificada, en usos no profesionales) y <strong>voluntaria</strong>: nadie puede ser discriminado por no usarla.</li>
+    <li><strong>Plazo:</strong> 24 meses desde la entrada en vigor de los actos de ejecución, es decir, hasta el <strong>24 de diciembre de 2026</strong>.</li>
+    <li>La cartera <strong>no sustituye al DNI</strong> ni integra todos los documentos de forma automática.</li>
+    <li><strong>Nuevos servicios de confianza:</strong> archivado electrónico, libros mayores electrónicos, declaraciones electrónicas de atributos, gestión remota de dispositivos de firma.</li>
+  </ul>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "24 · 24 · 24"</strong>
+    Reglamento de <strong>2024</strong>, plazo de <strong>24</strong> meses, fecha límite de <strong>24</strong> de diciembre (de 2026). Si ves un 24 en una pregunta sobre eIDAS 2, probablemente sea correcto.
+  </div>
+  <div class="note">Estamos en la fecha límite: conviene consultar si España ya ha puesto en marcha su cartera y en qué términos, porque podría ser una novedad que entre en el examen.</div>
+</section>
+
+<section id="agenda">
+  <h2>10. La Agenda Digital para España</h2>
+  <p>La <strong>Agenda Digital para España</strong> fue aprobada por el <strong>Consejo de Ministros el 15 de febrero de 2013</strong>. Es la estrategia del Gobierno para desarrollar la economía y la sociedad digital en el periodo <strong>2013-2015</strong> y la hoja de ruta para cumplir los objetivos de la <strong>Agenda Digital para Europa</strong> en 2015 y 2020.</p>
+  <ul>
+    <li>Contiene <strong>106 líneas de actuación</strong> estructuradas en <strong>seis grandes objetivos</strong>.</li>
+    <li>Se articula en <strong>nueve planes específicos</strong>, con <strong>32 indicadores clave</strong> de seguimiento (10 derivados de la Agenda Digital para Europa y 22 propios de España).</li>
+    <li>Los primeros siete planes se publicaron en julio de 2013, con una inversión prevista de unos <strong>2.100 millones de euros</strong> entre 2013 y 2015. La web de referencia fue <em>agendadigital.gob.es</em>.</li>
+  </ul>
+
+  <h3>Los seis objetivos</h3>
+  <ol>
+    <li><strong>Fomentar el despliegue de redes y servicios</strong> para garantizar la conectividad digital (redes ultrarrápidas).</li>
+    <li><strong>Desarrollar la economía digital</strong> para el crecimiento, la competitividad y la internacionalización de la empresa española.</li>
+    <li><strong>Mejorar la e-Administración</strong> y los servicios públicos digitales.</li>
+    <li><strong>Reforzar la confianza</strong> en el ámbito digital.</li>
+    <li><strong>Impulsar la I+D+i</strong> en las industrias de futuro.</li>
+    <li><strong>Promover la inclusión y alfabetización digital</strong> y la formación de nuevos profesionales TIC.</li>
+  </ol>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "R-E-A-C-I-I" y "6 · 9 · 106 · 15-F"</strong>
+    <strong>R</strong>edes · <strong>E</strong>conomía digital · <strong>A</strong>dministración electrónica · <strong>C</strong>onfianza · <strong>I</strong>+D+i · <strong>I</strong>nclusión. Se leen como "<em>reacci-i</em>" y siguen el orden lógico: infraestructura → economía → sector público → seguridad → innovación → personas.<br>
+    Y las cifras: <strong>6</strong> objetivos, <strong>9</strong> planes, <strong>106</strong> líneas, <strong>15 de febrero</strong> (2013).
+  </div>
+
+  <h3>Los nueve planes específicos</h3>
+  <ul>
+    <li>Plan de telecomunicaciones y redes ultrarrápidas.</li>
+    <li>Plan TIC en PYME y comercio electrónico.</li>
+    <li>Plan integral para la industria de contenidos digitales.</li>
+    <li>Plan de internacionalización de empresas tecnológicas.</li>
+    <li>Plan de Acción de Administración Electrónica de la AGE.</li>
+    <li>Plan de Servicios Públicos Digitales (Justicia, Salud y Educación digitales).</li>
+    <li>Plan de confianza en el ámbito digital.</li>
+    <li>Plan de desarrollo e innovación del sector TIC.</li>
+    <li>Plan de inclusión digital y empleabilidad.</li>
+  </ul>
+  <div class="note">Las fuentes oficiales no coinciden siempre en la numeración ni en los títulos exactos de los planes (varios se agruparon o renombraron en 2013-2014). Para el examen, memoriza los <strong>temas</strong> de los nueve planes más que su orden. El <strong>Plan Nacional de Ciudades Inteligentes</strong> se desarrolló después, en este marco.</div>
+  <div class="truco">
+    <strong class="t">🧠 Truco: los planes "siguen" a los objetivos</strong>
+    Cada objetivo se convierte casi directamente en un plan: redes → <em>telecomunicaciones</em>; economía → <em>PYME y comercio electrónico</em>, <em>contenidos digitales</em> e <em>internacionalización</em>; administración → <em>administración electrónica</em> y <em>servicios públicos</em>; confianza → <em>confianza digital</em>; I+D+i → <em>desarrollo e innovación TIC</em>; inclusión → <em>inclusión y empleabilidad</em>. Con eso reconstruyes los nueve.
+  </div>
+
+  <h3>Antecedentes y evolución</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Año</th><th>Iniciativa</th></tr></thead>
+      <tbody>
+        <tr><td>2001-2003</td><td><strong>Info XXI</strong></td></tr>
+        <tr><td>2003-2005</td><td><strong>España.es</strong></td></tr>
+        <tr><td>2006-2010</td><td><strong>Plan Avanza</strong></td></tr>
+        <tr><td>2011-2015</td><td><strong>Plan Avanza 2</strong></td></tr>
+        <tr><td>2013</td><td><strong>Agenda Digital para España</strong> (15 de febrero)</td></tr>
+        <tr><td>2020</td><td><strong>España Digital 2025</strong> (julio de 2020): <strong>diez ejes</strong> estratégicos; pilar digital del Plan de Recuperación, Transformación y Resiliencia</td></tr>
+        <tr><td>2022</td><td><strong>España Digital 2026</strong> (8 de julio de 2022): actualización que mantiene los diez ejes y añade <strong>dos ejes transversales</strong> (PERTE y RETECH)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><strong>España Digital 2026</strong> actúa en <strong>tres dimensiones</strong>: infraestructuras y tecnología, economía y personas.</li>
+    <li>Ejes transversales: <strong>PERTE</strong> (Proyectos Estratégicos para la Recuperación y Transformación Económica) y <strong>RETECH</strong> (Redes Territoriales de Especialización Tecnológica, proyectos propuestos por las comunidades autónomas).</li>
+    <li>Entre sus ejes figuran la conectividad digital, el impulso del <strong>5G</strong>, la <strong>ciberseguridad</strong>, la <strong>economía del dato y la inteligencia artificial</strong>, la transformación digital del sector público y de la empresa, las competencias digitales, el hub audiovisual y los <strong>derechos digitales</strong>.</li>
+    <li>La <strong>Estrategia Nacional de Inteligencia Artificial (ENIA)</strong> es uno de sus componentes; su actualización de 2024 cuenta con 30 medidas en seis ejes.</li>
+  </ul>
+  <div class="truco">
+    <strong class="t">🧠 Truco: "10 + 2 = 12"</strong>
+    España Digital 2025: <strong>10</strong> ejes. España Digital 2026: esos <strong>10</strong> + <strong>2</strong> transversales (PERTE y RETECH) = <strong>12</strong>. Fechas: la <strong>agenda original es de 2013</strong> (Agenda Digital); "España Digital" es la <strong>posterior</strong> (2020 y 2022).
+  </div>
+  <div class="trampa">
+    <strong>⚠ Trampa típica:</strong> «Agenda Digital para España» (2013, 6 objetivos y 9 planes) <strong>no es lo mismo</strong> que «España Digital 2025/2026» (2020 y 2022, 10 ejes y, después, 2 transversales). Si la pregunta menciona <em>106 líneas</em> o <em>seis objetivos</em>, es la de 2013.
+  </div>
+</section>
+
+<section id="trucos">
+  <h2>11. Trucos y números clave</h2>
+
+  <h3>Cifras que se preguntan siempre</h3>
+  <div class="tabla-wrap">
+    <table>
+      <thead><tr><th>Dato</th><th>Cifra</th><th>Dónde</th></tr></thead>
+      <tbody>
+        <tr><td>Vigencia máxima de un certificado cualificado</td><td>5 años</td><td>Ley 6/2020, art. 4</td></tr>
+        <tr><td>Vigencia de los certificados del DNI</td><td>Hasta 5 años (antes 30 meses)</td><td>RD 414/2015</td></tr>
+        <tr><td>Validez del DNI</td><td>2 (&lt;5 años) · 5 (5-30) · 10 (30-70) · permanente (&gt;70)</td><td>RD 1553/2005</td></tr>
+        <tr><td>Edad obligatoria para tener DNI</td><td>14 años</td><td>LO 4/2015</td></tr>
+        <tr><td>Fecha del Reglamento eIDAS</td><td>23 de julio de 2014 (910/2014)</td><td>DOUE</td></tr>
+        <tr><td>Entrada en vigor de la Ley 6/2020</td><td>13 de noviembre de 2020</td><td>BOE 12/11/2020</td></tr>
+        <tr><td>Entrada en vigor de eIDAS 2</td><td>20 de mayo de 2024</td><td>Reglamento 2024/1183</td></tr>
+        <tr><td>Plazo para ofrecer la cartera europea</td><td>24 meses desde los actos de ejecución (24/12/2026)</td><td>Reglamento 2024/1183</td></tr>
+        <tr><td>Niveles de garantía de eIDAS</td><td>3: bajo, sustancial y alto</td><td>eIDAS</td></tr>
+        <tr><td>Tipos de firma electrónica</td><td>3: simple, avanzada y cualificada</td><td>eIDAS</td></tr>
+        <tr><td>Servicios de confianza de eIDAS (1.ª versión)</td><td>5: firma, sello, sello de tiempo, entrega certificada y autenticación web</td><td>eIDAS</td></tr>
+        <tr><td>Agenda Digital para España</td><td>15/02/2013 · 6 objetivos · 9 planes · 106 líneas</td><td>Consejo de Ministros</td></tr>
+        <tr><td>España Digital 2025 / 2026</td><td>10 ejes / 10 + 2 transversales</td><td>2020 / 2022</td></tr>
+        <tr><td>Sanciones LSSI</td><td>Leves ≤ 30.000 · graves 30.001-150.000 · muy graves 150.001-600.000 €</td><td>Ley 34/2002</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="truco">
+    <strong class="t">🧠 Truco: lista de cosas "de 3"</strong>
+    <strong>3</strong> tipos de firma (S-A-C) · <strong>3</strong> niveles de garantía (B-S-A) · <strong>3</strong> formatos de firma (X-C-P) · <strong>3</strong> versiones del DNI electrónico que importan (1.0 de 2006, 3.0 de 2015, 4.0 de 2021) · <strong>3</strong> dimensiones de España Digital (infraestructuras, economía, personas).
+  </div>
+
+  <div class="truco">
+    <strong class="t">🧠 Truco: "quién emite qué"</strong>
+    DNIe → <strong>Policía Nacional</strong> (Interior). Certificado de ciudadano → <strong>FNMT-RCM</strong>. Cl@ve → <strong>Administración General del Estado</strong>. Supervisión de prestadores de confianza → <strong>Ministerio de Transformación Digital</strong>. Spam y cookies → <strong>AEPD</strong>.
+  </div>
+
+  <h3>Errores más frecuentes en los exámenes</h3>
+  <ul>
+    <li>Decir que eIDAS es una <strong>Directiva</strong>: es un <strong>Reglamento</strong>.</li>
+    <li>Pensar que la Ley 59/2003 sigue en vigor: fue <strong>derogada</strong> por la Ley 6/2020.</li>
+    <li>Usar el término «firma reconocida»: hoy es <strong>firma cualificada</strong>.</li>
+    <li>Creer que la firma <strong>avanzada</strong> equivale a la manuscrita: solo la <strong>cualificada</strong>.</li>
+    <li>Confundir <strong>sello electrónico</strong> (persona jurídica) con <strong>firma electrónica</strong> (persona física).</li>
+    <li>Pensar que firmar es <strong>cifrar</strong>: la firma da integridad, autenticidad y no repudio, <strong>no confidencialidad</strong>.</li>
+    <li>Cambiar las claves: se firma con la <strong>privada</strong> y se verifica con la <strong>pública</strong>.</li>
+    <li>Mezclar la validez del <strong>DNI</strong> (por edad) con la vigencia de sus <strong>certificados</strong> (hasta 5 años).</li>
+    <li>Confundir la <strong>Agenda Digital para España (2013)</strong> con <strong>España Digital 2025/2026</strong>.</li>
+    <li>Pensar que la cartera europea de identidad es <strong>obligatoria</strong> para el ciudadano o que <strong>sustituye</strong> al DNI: es <strong>voluntaria</strong> y complementaria.</li>
+  </ul>
+</section>
+
+<section id="test">
+  <h2>12. Preguntas tipo test frecuentes</h2>
+  <p>Intenta responder antes de abrir cada respuesta.</p>
+
+  <details><summary>1. ¿Qué norma regula en España determinados aspectos de los servicios electrónicos de confianza y derogó la Ley 59/2003?</summary>
+    <p>La Ley 6/2020, de 11 de noviembre.</p>
+  </details>
+  <details><summary>2. ¿Qué es el Reglamento (UE) 910/2014?</summary>
+    <p>El Reglamento eIDAS, relativo a la identificación electrónica y los servicios de confianza para las transacciones electrónicas en el mercado interior. Es directamente aplicable.</p>
+  </details>
+  <details><summary>3. ¿Cuántos tipos de firma electrónica distingue eIDAS?</summary>
+    <p>Tres: firma electrónica (simple), avanzada y cualificada.</p>
+  </details>
+  <details><summary>4. ¿Cuál de ellas tiene un efecto jurídico equivalente al de la firma manuscrita?</summary>
+    <p>La firma electrónica cualificada (art. 25.2 eIDAS).</p>
+  </details>
+  <details><summary>5. ¿Qué requisitos adicionales tiene la firma cualificada respecto de la avanzada?</summary>
+    <p>Que se cree mediante un dispositivo cualificado de creación de firma y que se base en un certificado cualificado de firma electrónica.</p>
+  </details>
+  <details><summary>6. ¿Cuáles son los requisitos de la firma electrónica avanzada?</summary>
+    <p>Estar vinculada al firmante de manera única, permitir identificarlo, crearse con datos bajo su control exclusivo y estar vinculada a los datos firmados de modo que cualquier modificación sea detectable (art. 26 eIDAS).</p>
+  </details>
+  <details><summary>7. ¿Cuál es la vigencia máxima de un certificado cualificado en España?</summary>
+    <p>Cinco años (Ley 6/2020, art. 4).</p>
+  </details>
+  <details><summary>8. ¿Qué es un sello electrónico?</summary>
+    <p>Datos en formato electrónico anexos a otros datos que garantizan el origen y la integridad de estos. Lo crea una persona jurídica, no una persona física.</p>
+  </details>
+  <details><summary>9. ¿Qué es un sello de tiempo electrónico?</summary>
+    <p>Datos que vinculan otros datos electrónicos a un instante concreto, acreditando que existían en ese momento.</p>
+  </details>
+  <details><summary>10. ¿Qué servicios de confianza reconoce el Reglamento eIDAS original?</summary>
+    <p>Firmas electrónicas, sellos electrónicos, sellos de tiempo, servicios de entrega electrónica certificada y autenticación de sitios web (con sus certificados), además de su preservación.</p>
+  </details>
+  <details><summary>11. ¿Qué niveles de seguridad de los medios de identificación electrónica establece eIDAS?</summary>
+    <p>Bajo, sustancial y alto.</p>
+  </details>
+  <details><summary>12. ¿Con qué clave se firma un documento y con cuál se verifica la firma?</summary>
+    <p>Se firma con la clave privada del firmante y se verifica con su clave pública.</p>
+  </details>
+  <details><summary>13. ¿Qué garantiza la firma electrónica y qué no?</summary>
+    <p>Garantiza autenticidad, integridad y no repudio. No garantiza confidencialidad: para eso hay que cifrar.</p>
+  </details>
+  <details><summary>14. ¿Qué estándar define el formato de los certificados digitales?</summary>
+    <p>X.509 (versión 3).</p>
+  </details>
+  <details><summary>15. ¿Qué diferencia hay entre CRL y OCSP?</summary>
+    <p>La CRL es una lista de certificados revocados publicada periódicamente; OCSP es una consulta en línea del estado de un certificado concreto.</p>
+  </details>
+  <details><summary>16. ¿Qué formato de firma avanzada está basado en XML?</summary>
+    <p>XAdES. CAdES se basa en CMS (binario) y PAdES en PDF.</p>
+  </details>
+  <details><summary>17. ¿Qué organismo expide el DNI electrónico?</summary>
+    <p>La Dirección General de la Policía (Ministerio del Interior).</p>
+  </details>
+  <details><summary>18. ¿Qué dos certificados incorpora el DNIe?</summary>
+    <p>El certificado de autenticación (acredita la identidad) y el certificado de firma (permite firmar con el valor de la firma manuscrita).</p>
+  </details>
+  <details><summary>19. ¿Cuál es la validez del DNI para un titular de 40 años?</summary>
+    <p>Diez años (de 30 a 70 años). Para menores de 5 años, dos; de 5 a 30, cinco; a partir de 70, permanente.</p>
+  </details>
+  <details><summary>20. ¿Qué vigencia tienen los certificados del DNI?</summary>
+    <p>Hasta cinco años desde el RD 414/2015 (antes eran 30 meses), sin superar la validez del DNI.</p>
+  </details>
+  <details><summary>21. ¿A partir de qué edad es obligatorio el DNI y desde cuándo se activa el certificado de firma?</summary>
+    <p>El DNI es obligatorio a partir de los 14 años; el certificado de firma se activa con la mayoría de edad.</p>
+  </details>
+  <details><summary>22. ¿Qué novedad tecnológica incorporó el DNI 3.0?</summary>
+    <p>La tecnología NFC (lectura sin contacto), junto con nuevas medidas de seguridad.</p>
+  </details>
+  <details><summary>23. ¿Qué datos biométricos guarda el chip del DNI 4.0?</summary>
+    <p>La imagen facial y dos impresiones dactilares.</p>
+  </details>
+  <details><summary>24. ¿Qué es Cl@ve?</summary>
+    <p>El sistema común de identificación, autenticación y firma electrónica de la Administración General del Estado.</p>
+  </details>
+  <details><summary>25. ¿Qué es el Reglamento (UE) 2024/1183?</summary>
+    <p>eIDAS 2: modifica eIDAS para establecer el marco europeo de identidad digital y la cartera europea de identidad digital. Entró en vigor el 20 de mayo de 2024.</p>
+  </details>
+  <details><summary>26. ¿Para qué fecha deben ofrecer los Estados miembros la cartera europea de identidad digital?</summary>
+    <p>24 meses después de la entrada en vigor de los actos de ejecución, es decir, antes del 24 de diciembre de 2026. Es gratuita y voluntaria.</p>
+  </details>
+  <details><summary>27. ¿Cuándo se aprobó la Agenda Digital para España y cuántos objetivos tiene?</summary>
+    <p>El 15 de febrero de 2013, por el Consejo de Ministros. Tiene seis objetivos, 106 líneas de actuación y nueve planes específicos.</p>
+  </details>
+  <details><summary>28. ¿Cuál es el primer objetivo de la Agenda Digital para España?</summary>
+    <p>Fomentar el despliegue de redes ultrarrápidas (conectividad digital).</p>
+  </details>
+  <details><summary>29. ¿Cuántos ejes estratégicos tiene España Digital 2026?</summary>
+    <p>Mantiene los diez ejes de España Digital 2025 y añade dos transversales: PERTE y RETECH.</p>
+  </details>
+  <details><summary>30. ¿Qué define la LSSI como servicio de la sociedad de la información?</summary>
+    <p>Todo servicio prestado normalmente a título oneroso, a distancia, por vía electrónica y a petición individual del destinatario.</p>
+  </details>
+  <details><summary>31. ¿Qué dice la LSSI de las comunicaciones comerciales por correo electrónico?</summary>
+    <p>Deben identificarse claramente como tales («publicidad» o «publi») y están prohibidas si no han sido solicitadas o expresamente autorizadas por el destinatario.</p>
+  </details>
+</section>
+
+<section id="preceptos">
+  <h2>13. Preceptos clave (texto literal)</h2>
+  <p>Estos son los preceptos que conviene saber casi de memoria. El texto de eIDAS procede de la versión española del Reglamento (UE) 910/2014; contrástalo con la versión consolidada si tu temario lo exige.</p>
+
+  <div class="articulo">
+    <h3>Reglamento (UE) 910/2014, art. 25: Efectos jurídicos de las firmas electrónicas</h3>
+    <ol>
+      <li>No se denegarán efectos jurídicos ni admisibilidad como prueba en procedimientos judiciales a una firma electrónica por el mero hecho de ser una firma electrónica o porque no cumpla los requisitos de la firma electrónica cualificada.</li>
+      <li>Una firma electrónica cualificada tendrá un efecto jurídico equivalente al de una firma manuscrita.</li>
+      <li>Una firma electrónica cualificada basada en un certificado cualificado emitido en un Estado miembro será reconocida como firma electrónica cualificada en todos los demás Estados miembros.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Reglamento (UE) 910/2014, art. 26: Requisitos de una firma electrónica avanzada</h3>
+    <p>Una firma electrónica avanzada cumplirá los requisitos siguientes:</p>
+    <ol class="letras">
+      <li>estar vinculada al firmante de manera única;</li>
+      <li>permitir la identificación del firmante;</li>
+      <li>haber sido creada utilizando datos de creación de la firma electrónica que el firmante puede utilizar, con un alto nivel de confianza, bajo su control exclusivo; y</li>
+      <li>estar vinculada con los datos firmados por la misma de modo tal que cualquier modificación ulterior de los mismos sea detectable.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Ley 34/2002 (LSSI), Anexo a): Servicios de la sociedad de la información</h3>
+    <p>«Servicios de la sociedad de la información» o «servicios»: todo servicio prestado normalmente a título oneroso, a distancia, por vía electrónica y a petición individual del destinatario.</p>
+    <p>El concepto de servicio de la sociedad de la información comprende también los servicios no remunerados por sus destinatarios, en la medida en que constituyan una actividad económica para el prestador de servicios.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Ley 6/2020, art. 4: Vigencia de los certificados cualificados (resumen)</h3>
+    <p>Los certificados electrónicos se extinguen por caducidad o por revocación. El periodo de vigencia de los certificados cualificados no será superior a cinco años, sin perjuicio de que pueda ser menor en atención a las características y a la tecnología empleada para generar los datos de creación de firma, sello o autenticación de sitio web.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Real Decreto 1553/2005: valor de la firma con el DNI (resumen)</h3>
+    <p>La firma electrónica realizada a través del Documento Nacional de Identidad tendrá, respecto de los datos consignados en forma electrónica, el mismo valor que la firma manuscrita en relación con los consignados en papel.</p>
+  </div>
+</section>
+
+<footer>La sociedad de la información · Identidad y firma electrónica: régimen jurídico · El DNI electrónico · La Agenda Digital para España</footer>
+</div>
+</body>
+</html>

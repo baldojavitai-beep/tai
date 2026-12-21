@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EBEP, TRANSPARENCIA Y AGENDA 2030</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --card: #ffffff;
+  --text: #22252b;
+  --muted: #5d6470;
+  --accent: #8a1c2b;
+  --accent-soft: #f4e6e8;
+  --line: #e3e0d8;
+  --quote: #faf8f3;
+  --tip: #1f6b45;
+  --tip-soft: #e4f2ea;
+  --warn: #8a5a00;
+  --warn-soft: #fbf0d9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181b;
+    --card: #1f2125;
+    --text: #e8e6e1;
+    --muted: #a3a8b1;
+    --accent: #e08a97;
+    --accent-soft: #33252a;
+    --line: #34363c;
+    --quote: #25272c;
+    --tip: #7fd1a4;
+    --tip-soft: #1d2e25;
+    --warn: #f0c36a;
+    --warn-soft: #332a17;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", Tahoma, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+header.hero {
+  padding: 40px 0 24px;
+  border-bottom: 3px solid var(--accent);
+  margin-bottom: 24px;
+}
+.kicker {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: .85rem;
+}
+h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; }
+.sub { margin: 0; color: var(--muted); font-size: 1rem; }
+
+nav.toc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+nav.toc strong { display: block; margin-bottom: 8px; }
+nav.toc ol {
+  margin: 0; padding-left: 1.3em;
+  columns: 2 260px; column-gap: 32px;
+}
+nav.toc li { margin: 2px 0; break-inside: avoid; }
+a { color: var(--accent); text-underline-offset: 3px; }
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  scroll-margin-top: 12px;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+h3 { margin: 22px 0 6px; font-size: 1.15rem; }
+h3 small { display: block; font-weight: 400; color: var(--muted); font-size: .9rem; }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 1.3em; }
+li { margin: 6px 0; }
+.note {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.truco {
+  background: var(--tip-soft);
+  border-left: 4px solid var(--tip);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.truco::before { content: "💡 Truco: "; font-weight: 700; color: var(--tip); }
+.trampa {
+  background: var(--warn-soft);
+  border-left: 4px solid var(--warn);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.trampa::before { content: "⚠️ Trampa típica: "; font-weight: 700; color: var(--warn); }
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: .85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.articulo {
+  background: var(--quote);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.articulo h3 { margin-top: 0; color: var(--accent); }
+.tabla { width: 100%; overflow-x: auto; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); color: var(--accent); }
+td strong { white-space: nowrap; }
+.ods { columns: 2 280px; column-gap: 28px; padding-left: 1.6em; }
+.ods li { break-inside: avoid; margin: 3px 0; }
+details {
+  background: var(--quote);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 10px 0;
+}
+summary { cursor: pointer; font-weight: 700; }
+details[open] summary { margin-bottom: 6px; }
+details .resp { color: var(--tip); font-weight: 700; }
+footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 32px; }
+
+@media (max-width: 600px) {
+  body { font-size: 1.05rem; }
+  section { padding: 16px; }
+  header.hero { padding-top: 24px; }
+  th, td { padding: 6px 8px; font-size: .95rem; }
+}
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  section, nav.toc, .articulo, details { border-color: #ccc; break-inside: avoid; }
+  details { display: block; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">TREBEP (RDLeg. 5/2015) · Ley 53/1984 · Ley 19/2013 · Agenda 2030</p>
+  <h1>EMPLEADO PÚBLICO, TRANSPARENCIA Y AGENDA 2030</h1>
+  <p class="sub">Resumen de estudio orientado al test · Técnico Auxiliar de Informática (AGE) · Actualizado a diciembre de 2026</p>
+</header>
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol>
+    <li><a href="#estrategia">Cómo atacar este tema en el test</a></li>
+    <li><a href="#ebep">El TREBEP: estructura y clases de personal</a></li>
+    <li><a href="#derechos">Derechos, permisos y deberes</a></li>
+    <li><a href="#acceso">Acceso y pérdida de la condición</a></li>
+    <li><a href="#provision">Provisión de puestos y movilidad</a></li>
+    <li><a href="#carrera">Carrera profesional y promoción interna</a></li>
+    <li><a href="#situaciones">Situaciones administrativas</a></li>
+    <li><a href="#incompat">Incompatibilidades (Ley 53/1984)</a></li>
+    <li><a href="#disciplina">Régimen disciplinario</a></li>
+    <li><a href="#transparencia">Ley 19/2013 de transparencia</a></li>
+    <li><a href="#buengobierno">Buen gobierno y CTBG</a></li>
+    <li><a href="#agenda">Agenda 2030 y ODS</a></li>
+    <li><a href="#cifras">Chuleta de cifras</a></li>
+    <li><a href="#test">Preguntas tipo test</a></li>
+  </ol>
+</nav>
+
+<section id="estrategia">
+  <h2>0. Cómo atacar este tema en el test</h2>
+  <ul>
+    <li><strong>Las preguntas son casi siempre de dato literal:</strong> plazos, porcentajes, número de artículo, quién es competente y «cuál NO es…». Memoriza cifras, no ideas generales.</li>
+    <li><strong>Pregunta en negativo:</strong> subraya mentalmente el «NO» o «INCORRECTA». Es la fuente nº 1 de fallos tontos.</li>
+    <li><strong>Desconfía de los absolutos</strong> («siempre», «en ningún caso», «exclusivamente»), salvo que la norma los use de verdad (p. ej. «la ley no podrá autorizar indultos generales» o el Presidente del CTBG «no renovable»).</li>
+    <li><strong>Penalización:</strong> en las últimas convocatorias TAI cada error ha restado 1/3 de un acierto (compruébalo en tu convocatoria). Con 4 opciones, responder totalmente al azar tiene esperanza cero; <strong>si descartas una sola opción, ya compensa contestar</strong>; si descartas dos, contesta siempre.</li>
+    <li><strong>Trampas de norma vieja:</strong> los preparadores reciclan preguntas. Datos que han cambiado: permiso por nacimiento (ahora <strong>19 semanas</strong>), interinos en vacante (<strong>máx. 3 años</strong>), permisos del art. 48 (reforma 2023) y Estrategia de Desarrollo Sostenible (<strong>revisada en 2026</strong>).</li>
+  </ul>
+  <div class="note">Tú opositas a un cuerpo del <strong>subgrupo C1</strong> (Cuerpo de Técnicos Auxiliares de Informática de la AGE). Datos como el intervalo de niveles del C1 o la promoción interna desde C2 te tocan de cerca y salen con frecuencia.</div>
+</section>
+
+<section id="ebep">
+  <h2>1. El TREBEP: estructura y clases de personal</h2>
+  <p>Texto refundido de la Ley del Estatuto Básico del Empleado Público, aprobado por <strong>Real Decreto Legislativo 5/2015, de 30 de octubre</strong>. Tiene <strong>100 artículos</strong> en <strong>8 títulos</strong>.</p>
+
+  <div class="tabla"><table>
+    <tr><th>Título</th><th>Contenido</th><th>Arts.</th></tr>
+    <tr><td>I</td><td>Objeto y ámbito de aplicación</td><td>1-7</td></tr>
+    <tr><td>II</td><td>Personal al servicio de las AAPP</td><td>8-13</td></tr>
+    <tr><td>III</td><td>Derechos y deberes. Código de conducta</td><td>14-54</td></tr>
+    <tr><td>IV</td><td>Adquisición y pérdida de la relación de servicio</td><td>55-68</td></tr>
+    <tr><td>V</td><td>Ordenación de la actividad profesional</td><td>69-84</td></tr>
+    <tr><td>VI</td><td>Situaciones administrativas</td><td>85-92</td></tr>
+    <tr><td>VII</td><td>Régimen disciplinario</td><td>93-98</td></tr>
+    <tr><td>VIII</td><td>Cooperación entre las Administraciones Públicas</td><td>99-100</td></tr>
+  </table></div>
+  <div class="truco">«Los Derechos van antes que el Disciplinario»: III derechos → IV acceso → V carrera/provisión → VI situaciones → VII disciplina. Si te preguntan en qué título está algo, sigue la vida del funcionario: entra, trabaja, cambia de situación y, si se porta mal, sanción.</div>
+
+  <h3>Clases de empleados públicos <small>art. 8 TREBEP</small></h3>
+  <ol>
+    <li><strong>Funcionarios de carrera</strong> <span class="badge">art. 9</span>: relación estatutaria regulada por el Derecho Administrativo, con carácter permanente. Solo ellos ejercen funciones que impliquen <strong>potestades públicas</strong> o salvaguardia de los intereses generales.</li>
+    <li><strong>Funcionarios interinos</strong> <span class="badge">art. 10</span>.</li>
+    <li><strong>Personal laboral</strong> (fijo, por tiempo indefinido o temporal) <span class="badge">art. 11</span>.</li>
+    <li><strong>Personal eventual</strong> <span class="badge">art. 12</span>: funciones de confianza o asesoramiento especial. Cesa automáticamente cuando cesa la autoridad a la que asesora. Su condición <strong>no</strong> es mérito para acceder a la función pública ni para la promoción interna.</li>
+  </ol>
+  <p>El <strong>personal directivo profesional</strong> <span class="badge">art. 13</span> no es una «clase» del art. 8: se designa atendiendo a mérito y capacidad, y su evaluación se hace por eficacia, eficiencia y responsabilidad.</p>
+
+  <h3>Interinos: supuestos y plazos <small>art. 10 TREBEP (reforma Ley 20/2021)</small></h3>
+  <div class="tabla"><table>
+    <tr><th>Supuesto</th><th>Duración máxima</th></tr>
+    <tr><td>a) Plazas vacantes sin posibilidad de cobertura por funcionario de carrera</td><td><strong>3 años</strong> (después, la plaza se declara desierta o se cubre)</td></tr>
+    <tr><td>b) Sustitución transitoria de los titulares</td><td>El tiempo de la ausencia</td></tr>
+    <tr><td>c) Programas de carácter temporal</td><td><strong>3 años, ampliable 12 meses</strong></td></tr>
+    <tr><td>d) Exceso o acumulación de tareas</td><td><strong>9 meses dentro de un periodo de 18</strong></td></tr>
+  </table></div>
+  <div class="truco">Interinos = «3 · sustituto · 3+1 · 9 de 18».</div>
+</section>
+
+<section id="derechos">
+  <h2>2. Derechos, permisos y deberes</h2>
+
+  <h3>Derechos individuales <small>art. 14 TREBEP</small></h3>
+  <ul>
+    <li>A la <strong>inamovilidad en la condición de funcionario de carrera</strong> (ojo: en la <em>condición</em>, no en el puesto).</li>
+    <li>Al desempeño efectivo de las funciones propias de su condición profesional.</li>
+    <li>A la progresión en la carrera profesional y a la promoción interna.</li>
+    <li>A percibir las retribuciones e indemnizaciones por razón del servicio.</li>
+    <li>A la formación continua y actualización permanente, preferentemente en horario laboral.</li>
+    <li>Al respeto de su intimidad, orientación sexual, propia imagen y dignidad en el trabajo.</li>
+    <li>A la intimidad en el uso de dispositivos digitales y a la <strong>desconexión digital</strong> <span class="badge">art. 14 j bis</span> (introducido por la LOPDGDD).</li>
+    <li>A la no discriminación, a la conciliación, a la libertad de expresión, a las vacaciones, descansos, permisos y licencias, a la jubilación y a las prestaciones de Seguridad Social.</li>
+  </ul>
+
+  <h3>Derechos ejercidos colectivamente <small>art. 15 TREBEP</small></h3>
+  <p>Libertad sindical · negociación colectiva · <strong>huelga</strong> (con garantía de los servicios esenciales) · planteamiento de conflictos colectivos · reunión.</p>
+  <div class="trampa">Te ponen «derecho a la formación» o «a la carrera» como derecho colectivo. Son <strong>individuales</strong>. Los colectivos son solo cinco: «<strong>Sindi-Nego-Huelga-Conflicto-Reunión</strong>».</div>
+
+  <h3>Retribuciones <small>arts. 21-30 TREBEP</small></h3>
+  <ul>
+    <li><strong>Básicas</strong> <span class="badge">art. 23</span>: sueldo (según subgrupo), <strong>trienios</strong> (por cada 3 años de servicio) y la parte básica de las pagas extraordinarias.</li>
+    <li><strong>Pagas extraordinarias</strong>: <strong>dos al año</strong>, cada una por el importe de una mensualidad de retribuciones básicas y de la totalidad de las complementarias, salvo las del art. 24 c) y d).</li>
+    <li><strong>Complementarias</strong> <span class="badge">art. 24</span>: progresión en la carrera, especial dificultad técnica/responsabilidad del puesto, rendimiento o resultados, y servicios extraordinarios fuera de la jornada. En la AGE se concretan en complemento de destino, específico, de productividad y gratificaciones.</li>
+    <li>Los días de <strong>huelga</strong> conllevan deducción de haberes, sin carácter de sanción <span class="badge">art. 30</span>.</li>
+  </ul>
+
+  <h3>Jornada, permisos y vacaciones <small>arts. 47-50 TREBEP</small></h3>
+  <div class="tabla"><table>
+    <tr><th>Permiso</th><th>Duración</th></tr>
+    <tr><td>Fallecimiento de cónyuge, pareja de hecho o familiar de <strong>1.<sup>er</sup> grado</strong></td><td>3 días hábiles (misma localidad) / 5 (distinta)</td></tr>
+    <tr><td>Fallecimiento de familiar de <strong>2.º grado</strong></td><td>2 días hábiles / 4</td></tr>
+    <tr><td>Accidente o enfermedad grave, hospitalización o intervención con reposo domiciliario (cónyuge, pareja, parientes hasta 2.º grado o conviviente)</td><td><strong>5 días hábiles</strong></td></tr>
+    <tr><td>Traslado de domicilio sin cambio de residencia</td><td>1 día</td></tr>
+    <tr><td>Asuntos particulares <span class="badge">art. 48 k</span></td><td><strong>6 días</strong> (+ días adicionales por trienios)</td></tr>
+    <tr><td>Matrimonio o registro de pareja de hecho <span class="badge">art. 48 l</span></td><td><strong>15 días</strong></td></tr>
+    <tr><td><strong>Nacimiento</strong> (madre biológica y otro progenitor), adopción, guarda o acogimiento <span class="badge">art. 49 a-c</span></td><td><strong>19 semanas</strong> (32 en familias monoparentales); las 6 semanas tras el parto son obligatorias e ininterrumpidas</td></tr>
+    <tr><td>Permiso parental <span class="badge">art. 49 g</span></td><td>Hasta 8 semanas, hasta que el menor cumpla 8 años, <strong>no retribuido</strong></td></tr>
+    <tr><td><strong>Vacaciones</strong> <span class="badge">art. 50</span></td><td><strong>22 días hábiles</strong> por año natural (o proporcional)</td></tr>
+  </table></div>
+  <div class="trampa">Las preguntas antiguas dicen «16 semanas» por nacimiento. Desde el <strong>RDL 9/2025 (en vigor el 31/07/2025)</strong> son <strong>19</strong>. Si aparecen ambas opciones, marca 19 salvo que el enunciado pregunte por la redacción anterior.</div>
+  <p>El <strong>teletrabajo</strong> está en el <span class="badge">art. 47 bis</span> (introducido por el RDL 29/2020): es voluntario, reversible y requiere autorización; nunca puede ser un obstáculo para la atención al ciudadano.</p>
+
+  <h3>Deberes y código de conducta <small>arts. 52-54 TREBEP</small></h3>
+  <ul>
+    <li><span class="badge">art. 52</span> Deber general: desempeñar con diligencia las tareas y velar por los intereses generales, con sujeción a la Constitución y al ordenamiento jurídico. Los principios de los arts. 53 y 54 forman el <strong>Código de Conducta</strong>.</li>
+    <li><span class="badge">art. 53</span> <strong>Principios éticos</strong>: objetividad, integridad, neutralidad, responsabilidad, imparcialidad, confidencialidad, dedicación al servicio público, transparencia, ejemplaridad, austeridad, accesibilidad, eficacia, honradez, promoción del entorno cultural y medioambiental, y respeto a la igualdad entre mujeres y hombres.</li>
+    <li><span class="badge">art. 54</span> <strong>Principios de conducta</strong>, los que más se preguntan:
+      <ul>
+        <li>Obedecerán las órdenes de los superiores <strong>salvo infracción manifiesta</strong> del ordenamiento jurídico (en cuyo caso lo pondrán en conocimiento de los órganos de inspección).</li>
+        <li>Rechazarán cualquier regalo, favor o servicio en condiciones ventajosas que vaya más allá de los <strong>usos habituales, sociales y de cortesía</strong>.</li>
+        <li>Administrarán los recursos y bienes públicos con austeridad y no los utilizarán en provecho propio.</li>
+        <li>Garantizarán la atención al ciudadano en la <strong>lengua que solicite, siempre que sea oficial</strong> en el territorio.</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="truco">Para distinguir «ético» (53) de «conducta» (54): los <strong>éticos</strong> son valores abstractos («integridad», «neutralidad»); los de <strong>conducta</strong> son comportamientos concretos («rechazarán regalos», «obedecerán», «informarán»).</div>
+</section>
+
+<section id="acceso">
+  <h2>3. Acceso al empleo público y pérdida de la condición</h2>
+  <h3>Principios rectores del acceso <small>art. 55 TREBEP</small></h3>
+  <p>Constitucionales: <strong>igualdad, mérito y capacidad</strong>. Además: publicidad de convocatorias y bases, transparencia, imparcialidad y profesionalidad de los órganos de selección, independencia y discrecionalidad técnica, adecuación entre pruebas y funciones, y agilidad.</p>
+
+  <h3>Requisitos generales <small>art. 56 TREBEP</small></h3>
+  <ul>
+    <li>Nacionalidad española (o de la UE, con matices del <span class="badge">art. 57</span>: no pueden acceder a puestos que impliquen ejercicio de poder público o salvaguardia de los intereses del Estado).</li>
+    <li>Capacidad funcional para el desempeño de las tareas.</li>
+    <li>Tener <strong>16 años</strong> y no exceder la edad máxima de jubilación forzosa.</li>
+    <li>No haber sido separado ni estar inhabilitado.</li>
+    <li>Poseer la titulación exigida.</li>
+  </ul>
+  <p><strong>Discapacidad</strong> <span class="badge">art. 59</span>: reserva de un cupo <strong>no inferior al 7 %</strong> de las vacantes, de modo que al menos el <strong>2 %</strong> sea para personas con discapacidad intelectual.</p>
+
+  <h3>Sistemas selectivos <small>art. 61 TREBEP</small></h3>
+  <p>Para funcionarios de carrera: <strong>oposición</strong> y <strong>concurso-oposición</strong>. El <strong>concurso</strong> (solo méritos) únicamente con carácter <strong>excepcional y en virtud de ley</strong>.</p>
+  <div class="trampa">«El concurso es un sistema ordinario de selección de funcionarios». FALSO. Pero ojo: el concurso <strong>sí</strong> es el sistema <strong>normal de provisión de puestos</strong> (art. 78). No confundas selección (entrar) con provisión (moverse).</div>
+
+  <h3>Adquisición de la condición <small>art. 62 TREBEP</small></h3>
+  <p>Requisitos sucesivos: superar el proceso selectivo → <strong>nombramiento</strong> (publicado en el diario oficial) → <strong>acatamiento</strong> de la Constitución, el Estatuto de Autonomía y el ordenamiento → <strong>toma de posesión</strong> en plazo.</p>
+
+  <h3>Pérdida de la condición <small>art. 63 TREBEP</small></h3>
+  <ol class="letras" style="list-style: lower-alpha;">
+    <li>Renuncia (no se admite si hay expediente disciplinario o auto de procesamiento).</li>
+    <li>Pérdida de la nacionalidad.</li>
+    <li>Jubilación total.</li>
+    <li>Separación del servicio (sanción disciplinaria firme).</li>
+    <li>Pena principal o accesoria de inhabilitación absoluta o especial, firme.</li>
+  </ol>
+  <p><strong>Jubilación</strong> <span class="badge">art. 67</span>: voluntaria, forzosa (edad legal; posible prolongación) o por incapacidad permanente. <strong>Rehabilitación</strong> <span class="badge">art. 68</span>: posible si se perdió por nacionalidad o jubilación por incapacidad y desaparece la causa.</p>
+</section>
+
+<section id="provision">
+  <h2>4. Provisión de puestos y movilidad</h2>
+  <p>Regulación básica en el <strong>TREBEP (arts. 78-84)</strong> y, para la AGE, en el <strong>RD 364/1995</strong> (Reglamento General de Ingreso, Provisión de Puestos y Promoción Profesional).</p>
+
+  <h3>Sistemas ordinarios <small>art. 78 TREBEP</small></h3>
+  <div class="tabla"><table>
+    <tr><th></th><th>Concurso <span class="badge">art. 79</span></th><th>Libre designación <span class="badge">art. 80</span></th></tr>
+    <tr><td>Carácter</td><td><strong>Procedimiento normal</strong></td><td>Excepcional: puestos de especial responsabilidad o confianza</td></tr>
+    <tr><td>Valoración</td><td>Méritos y capacidades por órganos colegiados técnicos</td><td>Apreciación <strong>discrecional</strong> de la idoneidad</td></tr>
+    <tr><td>Convocatoria</td><td>Pública</td><td><strong>También pública</strong></td></tr>
+    <tr><td>Cese</td><td>Solo por causas tasadas</td><td>Cese <strong>discrecional</strong></td></tr>
+    <tr><td>Plazo resolución (AGE)</td><td>2 meses</td><td>1 mes, prorrogable 1 más</td></tr>
+  </table></div>
+  <p>En la AGE, para participar en un concurso hay que llevar <strong>2 años</strong> en el puesto de destino definitivo (con excepciones). El concurso puede ser <strong>ordinario</strong> (méritos generales) o <strong>específico</strong> (añade méritos específicos: memoria, entrevista…).</p>
+  <p><strong>Toma de posesión tras concurso (AGE)</strong>: 3 días hábiles si no hay cambio de residencia; <strong>1 mes</strong> si lo hay.</p>
+
+  <h3>Otras formas de provisión y movilidad (AGE)</h3>
+  <ul>
+    <li><strong>Comisión de servicios</strong>: urgente e inaplazable necesidad; <strong>máximo 1 año prorrogable otro</strong>.</li>
+    <li><strong>Atribución temporal de funciones</strong>: tareas especiales que no estén asignadas a puestos.</li>
+    <li><strong>Redistribución de efectivos</strong>: a otro puesto de igual nivel, complemento específico y forma de provisión.</li>
+    <li><strong>Reasignación de efectivos</strong>: tras supresión de puestos por planes de empleo.</li>
+    <li><strong>Adscripción provisional</strong>: remoción, supresión del puesto o reingreso sin reserva.</li>
+    <li><strong>Movilidad por razón de violencia de género</strong> <span class="badge">art. 82</span> (y de violencia terrorista o sexual): derecho a traslado a otro puesto de análoga categoría sin necesidad de vacante de necesaria cobertura.</li>
+    <li><strong>Movilidad voluntaria entre Administraciones</strong> <span class="badge">art. 84</span>.</li>
+  </ul>
+  <div class="truco">El grado personal en la AGE se consolida por desempeñar puestos de un nivel durante <strong>2 años continuados o 3 con interrupción</strong>. El subgrupo <strong>C1</strong> abarca los niveles <strong>11 a 22</strong>.</div>
+</section>
+
+<section id="carrera">
+  <h2>5. Carrera profesional y promoción interna</h2>
+  <h3>Modalidades de carrera <small>art. 16 TREBEP</small></h3>
+  <div class="tabla"><table>
+    <tr><th>Modalidad</th><th>En qué consiste</th></tr>
+    <tr><td><strong>Carrera horizontal</strong> <span class="badge">art. 17</span></td><td>Progresión de grado, categoría o escalón <strong>sin cambiar de puesto</strong></td></tr>
+    <tr><td><strong>Carrera vertical</strong></td><td>Ascenso en la estructura de puestos por los procedimientos de provisión</td></tr>
+    <tr><td><strong>Promoción interna vertical</strong></td><td>Ascenso de un cuerpo o escala de un subgrupo/grupo <strong>inferior</strong> a otro <strong>superior</strong> (p. ej. C2 → C1)</td></tr>
+    <tr><td><strong>Promoción interna horizontal</strong></td><td>Acceso a cuerpos o escalas del <strong>mismo</strong> subgrupo</td></tr>
+  </table></div>
+  <div class="trampa">«Carrera horizontal» ≠ «promoción interna horizontal». La primera es progresar sin moverte de puesto; la segunda es cambiar de cuerpo dentro del mismo subgrupo.</div>
+
+  <h3>Promoción interna <small>art. 18 TREBEP</small></h3>
+  <ul>
+    <li>Mediante procesos selectivos que garanticen igualdad, mérito y capacidad.</li>
+    <li>Requisitos: poseer la titulación exigida y una antigüedad de <strong>al menos 2 años de servicio activo</strong> en el subgrupo o grupo inferior, y superar las pruebas.</li>
+    <li>En la AGE, para acceder a C1 desde C2 la titulación puede sustituirse por <strong>10 años</strong> de antigüedad en C2, o <strong>5 años + un curso específico</strong>.</li>
+  </ul>
+
+  <h3>Grupos de clasificación <small>art. 76 TREBEP</small></h3>
+  <div class="tabla"><table>
+    <tr><th>Grupo</th><th>Titulación</th></tr>
+    <tr><td>A (A1, A2)</td><td>Título universitario de grado</td></tr>
+    <tr><td>B</td><td>Técnico Superior</td></tr>
+    <tr><td><strong>C1</strong></td><td><strong>Bachiller o Técnico</strong></td></tr>
+    <tr><td>C2</td><td>Graduado en ESO</td></tr>
+  </table></div>
+  <p>Además existen las <strong>agrupaciones profesionales sin requisito de titulación</strong> (disposición adicional sexta).</p>
+
+  <h3>Evaluación del desempeño <small>art. 20 TREBEP</small></h3>
+  <p>Mide y valora la conducta profesional y el rendimiento o logro de resultados, con criterios de transparencia, objetividad, imparcialidad y no discriminación. Afecta a la carrera horizontal, la formación, la provisión y las retribuciones complementarias.</p>
+</section>
+
+<section id="situaciones">
+  <h2>6. Situaciones administrativas</h2>
+  <p><span class="badge">art. 85 TREBEP</span> Los funcionarios de carrera se hallarán en alguna de estas situaciones:</p>
+  <ol>
+    <li><strong>Servicio activo</strong> <span class="badge">art. 86</span></li>
+    <li><strong>Servicios especiales</strong> <span class="badge">art. 87</span></li>
+    <li><strong>Servicio en otras Administraciones Públicas</strong> <span class="badge">art. 88</span></li>
+    <li><strong>Excedencia</strong> <span class="badge">art. 89</span></li>
+    <li><strong>Suspensión de funciones</strong> <span class="badge">art. 90</span></li>
+  </ol>
+  <div class="truco">«<strong>Tres servicios, una excedencia y una suspensión</strong>». En la AGE perviven además situaciones de normas anteriores (p. ej. expectativa de destino y excedencia forzosa, RD 365/1995): si la pregunta dice «según el TREBEP», son solo las cinco.</div>
+
+  <h3>Servicios especiales <small>art. 87</small></h3>
+  <p>Ejemplos: miembros del Gobierno o de órganos de gobierno autonómicos, altos cargos, Diputados y Senadores, miembros de órganos constitucionales, personal eventual, misiones en organismos internacionales… Se <strong>reserva el puesto</strong> y <strong>computa</strong> a efectos de trienios, carrera y derechos pasivos.</p>
+
+  <h3>Tipos de excedencia <small>art. 89</small></h3>
+  <div class="tabla"><table>
+    <tr><th>Modalidad</th><th>Requisitos y efectos clave</th></tr>
+    <tr><td><strong>Voluntaria por interés particular</strong></td><td>Haber prestado servicios <strong>5 años</strong> inmediatamente anteriores. No si hay expediente disciplinario. Sin retribución ni cómputo de antigüedad.</td></tr>
+    <tr><td><strong>Voluntaria por agrupación familiar</strong></td><td>Sin requisito de servicios previos. Cónyuge con destino definitivo en otro municipio. No retribuida ni computable.</td></tr>
+    <tr><td><strong>Por cuidado de familiares</strong></td><td>Hijo: hasta <strong>3 años</strong>. Familiar hasta 2.º grado: hasta <strong>3 años</strong>. Computa antigüedad. Reserva del puesto <strong>al menos 2 años</strong>.</td></tr>
+    <tr><td><strong>Por violencia de género</strong> (y por violencia terrorista)</td><td>Sin requisito de servicios previos ni plazo de permanencia. Reserva <strong>6 meses</strong>, prorrogable por periodos de 3 hasta <strong>18 meses</strong>. Retribuciones íntegras los <strong>2 primeros meses</strong>.</td></tr>
+  </table></div>
+
+  <h3>Suspensión de funciones <small>arts. 90 y 98 TREBEP</small></h3>
+  <ul>
+    <li><strong>Provisional</strong>: medida cautelar durante el expediente; <strong>máximo 6 meses</strong> (salvo paralización imputable al interesado). Percibe retribuciones básicas y prestaciones familiares por hijo a cargo.</li>
+    <li><strong>Firme</strong>: por sentencia o sanción; <strong>no superior a 6 años</strong>. Si supera <strong>6 meses</strong>, pierde el puesto.</li>
+  </ul>
+  <div class="truco">Suspensión: «<strong>6-6-6</strong>»: provisional máx. 6 meses, firme máx. 6 años, más de 6 meses pierde el puesto.</div>
+</section>
+
+<section id="incompat">
+  <h2>7. Incompatibilidades <small style="font-weight:400;color:var(--muted)">(Ley 53/1984, de 26 de diciembre)</small></h2>
+  <ul>
+    <li><strong>Principio general</strong>: dedicación a un solo puesto en el sector público. No se puede percibir <strong>más de una remuneración</strong> con cargo a los presupuestos públicos, salvo las excepciones legales.</li>
+    <li><strong>Segundo puesto público</strong>: solo en casos tasados (docencia universitaria como profesor asociado a tiempo parcial, ámbito sanitario, etc.) y por interés público.</li>
+    <li><strong>Actividades privadas</strong>: requieren <strong>reconocimiento de compatibilidad</strong>. No se reconoce, entre otros casos, cuando el puesto tiene un <strong>complemento específico superior al 30 %</strong> de las retribuciones básicas (excluida la antigüedad), ni para actividades relacionadas con asuntos en los que intervenga por razón de su cargo.</li>
+    <li><strong>Actividades exceptuadas</strong> (no necesitan autorización) <span class="badge">art. 19</span>: administración del patrimonio personal o familiar; producción y creación literaria, artística, científica y técnica, y publicaciones derivadas; participación ocasional en congresos y seminarios; cursos y conferencias en centros oficiales de formación de funcionarios no habituales (<strong>máximo 75 horas al año</strong>); participación en tribunales de oposiciones; colaboración no retribuida en entidades culturales o benéficas.</li>
+    <li>Incumplir las normas de incompatibilidades cuando dé lugar a una situación de incompatibilidad es <strong>falta muy grave</strong> <span class="badge">art. 95.2 n TREBEP</span>.</li>
+  </ul>
+  <div class="note">Hay en tramitación un <strong>Anteproyecto de Ley de Administración Abierta</strong> que reformaría la Ley 19/2013 y la Ley 53/1984. Mientras no se apruebe, <strong>estudia la normativa vigente</strong>: el test pregunta por lo publicado en el BOE en la fecha de la convocatoria.</div>
+</section>
+
+<section id="disciplina">
+  <h2>8. Régimen disciplinario</h2>
+  <p>Arts. 93-98 TREBEP; en la AGE, las faltas graves y leves están en el <strong>RD 33/1986</strong> (Reglamento de Régimen Disciplinario).</p>
+
+  <h3>Principios <small>art. 94 TREBEP</small></h3>
+  <p>Legalidad y tipicidad · irretroactividad de las disposiciones desfavorables y retroactividad de las favorables · proporcionalidad · culpabilidad · presunción de inocencia. Si hay indicios de delito, se suspende el expediente hasta la resolución judicial, y los hechos probados por los tribunales vinculan a la Administración.</p>
+
+  <h3>Faltas muy graves <small>art. 95.2 TREBEP (selección)</small></h3>
+  <ul>
+    <li>Incumplimiento del deber de respeto a la Constitución y a los Estatutos de Autonomía.</li>
+    <li>Toda actuación discriminatoria y el acoso (sexual, por razón de sexo, laboral…).</li>
+    <li>Abandono del servicio y notorio incumplimiento de las funciones.</li>
+    <li><strong>Publicación o utilización indebida de la documentación o información</strong> a la que se tenga acceso por razón del cargo. <em>Muy relevante para un perfil informático.</em></li>
+    <li>Negligencia en la custodia de secretos oficiales que provoque su difusión.</li>
+    <li>Desobediencia abierta a las órdenes de un superior, salvo que constituyan infracción manifiesta del ordenamiento.</li>
+    <li>Prevalerse de la condición de funcionario para obtener una ventaja indebida.</li>
+    <li>Obstaculizar las libertades públicas y los derechos sindicales; coartar el derecho de huelga; incumplir los servicios esenciales en huelga.</li>
+    <li>Incumplir las normas de incompatibilidades.</li>
+  </ul>
+  <p>Las faltas <strong>graves</strong> y <strong>leves</strong> se fijan por ley de las Cortes o de las CCAA (en la AGE, RD 33/1986: p. ej. grave, «falta de obediencia debida»; leve, incumplimiento injustificado del horario o falta de asistencia injustificada de un día).</p>
+
+  <h3>Sanciones <small>art. 96 TREBEP</small></h3>
+  <ol class="letras" style="list-style: lower-alpha;">
+    <li><strong>Separación del servicio</strong>: solo por <strong>faltas muy graves</strong>.</li>
+    <li>Despido disciplinario del personal laboral.</li>
+    <li>Suspensión firme de funciones (máx. 6 años).</li>
+    <li>Traslado forzoso, con o sin cambio de localidad.</li>
+    <li>Demérito (penalización en la carrera).</li>
+    <li>Apercibimiento.</li>
+    <li>Cualquier otra que establezca una ley.</li>
+  </ol>
+  <p>Readmisión: si se declara improcedente el despido de un <strong>laboral fijo</strong> por falta muy grave, procede la readmisión.</p>
+
+  <h3>Prescripción <small>art. 97 TREBEP</small></h3>
+  <div class="tabla"><table>
+    <tr><th></th><th>Muy graves</th><th>Graves</th><th>Leves</th></tr>
+    <tr><td><strong>Faltas</strong></td><td>3 años</td><td>2 años</td><td>6 meses</td></tr>
+    <tr><td><strong>Sanciones</strong></td><td>3 años</td><td>2 años</td><td>1 año</td></tr>
+  </table></div>
+  <p>Las faltas prescriben desde que se cometieron (o desde el cese de su comisión si son continuadas); las sanciones, desde la firmeza de la resolución sancionadora.</p>
+  <div class="truco">«<strong>3-2-6</strong>» faltas y «<strong>3-2-1</strong>» sanciones. Lo único que cambia es la leve: la falta leve dura <em>medio</em> año; la sanción leve, uno entero.</div>
+
+  <h3>Procedimiento <small>art. 98 TREBEP</small></h3>
+  <p>No puede imponerse sanción por faltas muy graves o graves sin procedimiento previo; para las leves basta un <strong>procedimiento sumario con audiencia</strong> al interesado. Debe separarse la fase <strong>instructora</strong> de la <strong>sancionadora</strong>, encomendándolas a órganos distintos.</p>
+</section>
+
+<section id="transparencia">
+  <h2>9. Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno</h2>
+
+  <h3>Estructura</h3>
+  <div class="tabla"><table>
+    <tr><th>Parte</th><th>Contenido</th><th>Arts.</th></tr>
+    <tr><td>Título preliminar</td><td>Objeto</td><td>1</td></tr>
+    <tr><td>Título I</td><td>Transparencia de la actividad pública (ámbito, publicidad activa, derecho de acceso)</td><td>2-24</td></tr>
+    <tr><td>Título II</td><td>Buen gobierno</td><td>25-32</td></tr>
+    <tr><td>Título III</td><td>Consejo de Transparencia y Buen Gobierno</td><td>33-40</td></tr>
+  </table></div>
+  <p><strong>Entrada en vigor</strong>: el <strong>Título II</strong> (buen gobierno) al día siguiente de su publicación en el BOE; el título preliminar y los títulos I y III, <strong>al año</strong>. CCAA y entidades locales tuvieron un plazo máximo de <strong>2 años</strong> para adaptarse.</p>
+  <div class="truco">Lo primero que entró en vigor fue el <strong>buen gobierno</strong> (a los políticos se les aplicó antes). La transparencia esperó un año.</div>
+
+  <h3>Ámbito subjetivo <small>arts. 2 a 4</small></h3>
+  <ul>
+    <li><span class="badge">art. 2</span> Todas las AAPP, organismos y entidades del sector público, y también la <strong>Casa de S. M. el Rey</strong>, Congreso, Senado, Tribunal Constitucional, CGPJ, Banco de España, Defensor del Pueblo, Tribunal de Cuentas y CES <strong>en relación con sus actividades sujetas a Derecho Administrativo</strong>.</li>
+    <li><span class="badge">art. 3</span> Partidos políticos, sindicatos y organizaciones empresariales, y entidades privadas que perciban ayudas públicas de más de <strong>100.000 €</strong> al año, o cuando al menos el <strong>40 %</strong> de sus ingresos sean ayudas públicas (con un mínimo de <strong>5.000 €</strong>).</li>
+    <li><span class="badge">art. 4</span> Personas que prestan servicios públicos o ejercen potestades administrativas: obligación de suministrar información a la Administración a la que estén vinculadas, previo requerimiento.</li>
+  </ul>
+
+  <h3>Publicidad activa <small>arts. 5 a 11</small></h3>
+  <ul>
+    <li>Información institucional, organizativa y de planificación <span class="badge">art. 6</span>; de relevancia jurídica <span class="badge">art. 7</span>; económica, presupuestaria y estadística <span class="badge">art. 8</span> (contratos, convenios, subvenciones, presupuestos, retribuciones de altos cargos…).</li>
+    <li>Se publica en las sedes electrónicas o páginas web de forma <strong>clara, estructurada y entendible</strong>, preferiblemente en <strong>formatos reutilizables</strong> <span class="badge">art. 5.4</span>.</li>
+    <li><strong>Portal de la Transparencia</strong> <span class="badge">art. 10</span>, dependiente del Ministerio de la Presidencia.</li>
+    <li><span class="badge">art. 11</span> <strong>Principios técnicos del Portal</strong>: <strong>accesibilidad</strong>, <strong>interoperabilidad</strong> (conforme al Esquema Nacional de Interoperabilidad) y <strong>reutilización</strong> (Ley 37/2007).</li>
+  </ul>
+  <div class="note">Para un TAI, el <strong>art. 11</strong> es oro: enlaza el tema con ENI, accesibilidad web y datos abiertos. Pregunta fácil de colar en cualquier parte del temario.</div>
+
+  <h3>Derecho de acceso a la información pública <small>arts. 12 a 24</small></h3>
+  <ul>
+    <li><span class="badge">art. 12</span> Titulares: <strong>todas las personas</strong> (art. 105 b CE).</li>
+    <li><span class="badge">art. 13</span> Información pública: contenidos o documentos, <strong>cualquiera que sea su formato o soporte</strong>, que obren en poder de los sujetos obligados y hayan sido elaborados o adquiridos en el ejercicio de sus funciones.</li>
+    <li><span class="badge">art. 14</span> <strong>Límites</strong> (12): seguridad nacional, defensa, relaciones exteriores, seguridad pública, prevención/investigación de ilícitos, igualdad de las partes en procesos judiciales, funciones de vigilancia, inspección y control, intereses económicos y comerciales, política económica y monetaria, secreto profesional y propiedad intelectual e industrial, confidencialidad en la toma de decisiones y protección del medio ambiente.</li>
+    <li><span class="badge">art. 15</span> Protección de datos personales. <span class="badge">art. 16</span> Acceso parcial cuando proceda.</li>
+    <li><span class="badge">art. 17</span> La solicitud <strong>no necesita motivarse</strong>; debe constar identidad, información pedida, dirección de contacto (preferentemente electrónica) y modalidad de acceso.</li>
+    <li><span class="badge">art. 18</span> <strong>Causas de inadmisión</strong>: información en curso de elaboración; de carácter auxiliar o de apoyo (notas, borradores, informes internos); que requiera <strong>reelaboración</strong>; dirigida a un órgano que no la posea y se desconozca el competente; solicitudes manifiestamente repetitivas o abusivas.</li>
+  </ul>
+  <div class="trampa">Los <strong>límites</strong> (art. 14) se aplican tras ponderar y permiten denegar; las <strong>causas de inadmisión</strong> (art. 18) ni siquiera entran al fondo. Te pondrán «reelaboración» como límite: es <strong>inadmisión</strong>.</div>
+
+  <h3>Plazos del procedimiento</h3>
+  <div class="tabla"><table>
+    <tr><th>Trámite</th><th>Plazo</th></tr>
+    <tr><td>Alegaciones de terceros afectados <span class="badge">art. 19.3</span></td><td><strong>15 días</strong></td></tr>
+    <tr><td>Resolución y notificación <span class="badge">art. 20.1</span></td><td><strong>1 mes</strong>, ampliable <strong>otro mes</strong> por volumen o complejidad</td></tr>
+    <tr><td>Silencio administrativo <span class="badge">art. 20.4</span></td><td><strong>Desestimatorio</strong></td></tr>
+    <tr><td>Reclamación ante el CTBG <span class="badge">art. 24</span></td><td>Potestativa, previa al contencioso; <strong>1 mes</strong></td></tr>
+    <tr><td>Resolución de la reclamación por el CTBG</td><td><strong>3 meses</strong> (silencio desestimatorio)</td></tr>
+  </table></div>
+  <p><span class="badge">art. 22</span> El acceso se hará preferentemente por vía electrónica y es <strong>gratuito</strong>, aunque la expedición de copias o el cambio de formato pueden generar exacciones.</p>
+  <div class="truco">Transparencia = «<strong>1 + 1, 15, 1, 3, y el silencio dice NO</strong>». Recuerda que es una excepción a la regla general de silencio positivo de la Ley 39/2015.</div>
+</section>
+
+<section id="buengobierno">
+  <h2>10. Buen gobierno y Consejo de Transparencia</h2>
+  <h3>Buen gobierno <small>Título II, arts. 25-32</small></h3>
+  <ul>
+    <li><strong>Ámbito</strong>: miembros del Gobierno, Secretarios de Estado y demás <strong>altos cargos</strong> de la AGE y del sector público estatal, y sus equivalentes autonómicos y locales. <em>No</em> se aplica a los funcionarios de base (para ellos está el TREBEP).</li>
+    <li><span class="badge">art. 26</span> Principios de buen gobierno: generales y de actuación.</li>
+    <li><strong>Infracciones</strong>: en materia de conflicto de intereses <span class="badge">art. 27</span>, de gestión económico-presupuestaria <span class="badge">art. 28</span> y disciplinarias <span class="badge">art. 29</span>.</li>
+    <li><strong>Sanciones</strong>: leves → amonestación; graves → declaración del incumplimiento y su publicación en el BOE, y pérdida de la indemnización por cese; muy graves → además, <strong>destitución</strong> e imposibilidad de ser nombrado alto cargo durante <strong>5 a 10 años</strong>.</li>
+    <li><strong>Prescripción de infracciones</strong>: muy graves <strong>5 años</strong>, graves <strong>3</strong>, leves <strong>1</strong>.</li>
+  </ul>
+  <div class="trampa">No mezcles prescripciones: TREBEP faltas <strong>3-2-6 meses</strong>; buen gobierno <strong>5-3-1</strong>. A los altos cargos les dura más.</div>
+
+  <h3>Consejo de Transparencia y Buen Gobierno (CTBG) <small>Título III, arts. 33-40</small></h3>
+  <ul>
+    <li><strong>Autoridad administrativa independiente</strong>, con personalidad jurídica propia y plena capacidad de obrar <span class="badge">art. 33</span>.</li>
+    <li><strong>Órganos</strong> <span class="badge">art. 35</span>: la <strong>Comisión</strong> de Transparencia y Buen Gobierno y el <strong>Presidente</strong>.</li>
+    <li><strong>Comisión</strong> <span class="badge">art. 36</span> (8 miembros): el Presidente, un Diputado, un Senador y un representante de: Tribunal de Cuentas, Defensor del Pueblo, Agencia Española de Protección de Datos, Secretaría de Estado de Administraciones Públicas y AIReF.</li>
+    <li><strong>Presidente</strong> <span class="badge">art. 37</span>: nombrado por <strong>Real Decreto</strong>, a propuesta del Ministro competente, por <strong>5 años no renovables</strong>, previa comparecencia ante la comisión correspondiente del Congreso, que debe refrendarlo por <strong>mayoría absoluta</strong>.</li>
+    <li>Eleva una <strong>memoria anual</strong> a las Cortes Generales <span class="badge">art. 40</span>.</li>
+  </ul>
+  <div class="truco">CTBG: «<strong>5 años, sin repetir, con el sí absoluto del Congreso</strong>». Y en la Comisión hay «dos parlamentarios + cinco instituciones + el Presidente».</div>
+</section>
+
+<section id="agenda">
+  <h2>11. La Agenda 2030 y los Objetivos de Desarrollo Sostenible</h2>
+  <ul>
+    <li>Aprobada el <strong>25 de septiembre de 2015</strong> por la Asamblea General de la ONU (resolución A/RES/70/1, «Transformar nuestro mundo») por <strong>193 Estados</strong>.</li>
+    <li>Contiene <strong>17 ODS</strong> y <strong>169 metas</strong>, con un marco de indicadores global.</li>
+    <li>Sustituye a los <strong>8 Objetivos de Desarrollo del Milenio</strong> (2000-2015).</li>
+    <li>Se articula en las «<strong>5 P</strong>»: Personas, Planeta, Prosperidad, Paz y Partenariado (alianzas).</li>
+    <li>Principio rector: «<strong>no dejar a nadie atrás</strong>». Es <strong>universal</strong> (también para países desarrollados), <strong>integrada e indivisible</strong> y <strong>no vinculante</strong> jurídicamente.</li>
+    <li>Seguimiento global: <strong>Foro Político de Alto Nivel</strong> (bajo el ECOSOC), donde los países presentan <strong>Exámenes Nacionales Voluntarios</strong>.</li>
+  </ul>
+
+  <h3>Los 17 ODS</h3>
+  <ol class="ods">
+    <li>Fin de la pobreza</li>
+    <li>Hambre cero</li>
+    <li>Salud y bienestar</li>
+    <li>Educación de calidad</li>
+    <li>Igualdad de género</li>
+    <li>Agua limpia y saneamiento</li>
+    <li>Energía asequible y no contaminante</li>
+    <li>Trabajo decente y crecimiento económico</li>
+    <li><strong>Industria, innovación e infraestructura</strong></li>
+    <li>Reducción de las desigualdades</li>
+    <li>Ciudades y comunidades sostenibles</li>
+    <li>Producción y consumo responsables</li>
+    <li>Acción por el clima</li>
+    <li>Vida submarina</li>
+    <li>Vida de ecosistemas terrestres</li>
+    <li>Paz, justicia e instituciones sólidas</li>
+    <li>Alianzas para lograr los objetivos</li>
+  </ol>
+  <div class="truco">Agrupa por bloques: <strong>1-6 necesidades básicas</strong> (pobreza, hambre, salud, educación, género, agua) · <strong>7-12 economía y ciudades</strong> (energía, trabajo, industria, desigualdad, ciudades, consumo) · <strong>13-15 planeta</strong> (clima, mar, tierra: «aire, agua, tierra») · <strong>16-17 instituciones y alianzas</strong>. El ODS 16 es el que conecta con la transparencia y el buen gobierno; el <strong>ODS 9</strong> es el de la tecnología y el acceso a las TIC.</div>
+
+  <h3>La Agenda 2030 en España</h3>
+  <ul>
+    <li><strong>Plan de Acción</strong> para la implementación de la Agenda 2030 (2018).</li>
+    <li><strong>Estrategia de Desarrollo Sostenible 2030</strong> aprobada en 2021, con <strong>8 retos país</strong>.</li>
+    <li><strong>Estrategia de Desarrollo Sostenible revisada</strong>, aprobada por el Consejo de Ministros el <strong>10 de febrero de 2026</strong>: reorganiza las prioridades en <strong>4 retos país</strong> y unas 100 metas.</li>
+    <li>Ministerio responsable: <strong>Ministerio de Derechos Sociales, Consumo y Agenda 2030</strong> (Dirección General de Agenda 2030).</li>
+    <li>Órganos de gobernanza: Comisión Delegada del Gobierno para la Agenda 2030, Conferencia Sectorial para la Agenda 2030, <strong>Consejo de Desarrollo Sostenible</strong> (participación de la sociedad civil) y Comisión Mixta Congreso-Senado para la coordinación y seguimiento de la Estrategia.</li>
+  </ul>
+  <div class="trampa">«La Agenda 2030 es jurídicamente vinculante» → FALSO. «Se aprobó en la Cumbre de Río» → FALSO (Río+20 fue en 2012). «Tiene 169 objetivos» → FALSO: son 17 objetivos y 169 <strong>metas</strong>.</div>
+</section>
+
+<section id="cifras">
+  <h2>12. Chuleta de cifras (repaso de último día)</h2>
+  <div class="tabla"><table>
+    <tr><th>Dato</th><th>Cifra</th></tr>
+    <tr><td>TREBEP</td><td>RDLeg. 5/2015, 30 oct · 100 arts. · 8 títulos</td></tr>
+    <tr><td>Interino en vacante</td><td>Máx. 3 años</td></tr>
+    <tr><td>Interino por acumulación de tareas</td><td>9 meses en 18</td></tr>
+    <tr><td>Edad mínima de acceso</td><td>16 años</td></tr>
+    <tr><td>Cupo discapacidad</td><td>≥ 7 % (≥ 2 % intelectual)</td></tr>
+    <tr><td>Promoción interna</td><td>2 años de servicio activo en el subgrupo inferior</td></tr>
+    <tr><td>Vacaciones / asuntos propios / matrimonio</td><td>22 hábiles / 6 / 15</td></tr>
+    <tr><td>Permiso por nacimiento</td><td>19 semanas (32 monoparental)</td></tr>
+    <tr><td>Comisión de servicios (AGE)</td><td>1 año + 1</td></tr>
+    <tr><td>Excedencia interés particular</td><td>5 años de servicios previos</td></tr>
+    <tr><td>Excedencia cuidado de hijo</td><td>Hasta 3 años</td></tr>
+    <tr><td>Excedencia violencia de género</td><td>Reserva 6 meses (hasta 18); 2 meses retribuidos</td></tr>
+    <tr><td>Suspensión provisional / firme</td><td>6 meses / 6 años</td></tr>
+    <tr><td>Prescripción faltas TREBEP</td><td>3 años · 2 años · 6 meses</td></tr>
+    <tr><td>Prescripción sanciones TREBEP</td><td>3 años · 2 años · 1 año</td></tr>
+    <tr><td>Complemento específico que impide compatibilidad privada</td><td>&gt; 30 % de las retribuciones básicas</td></tr>
+    <tr><td>Ley de transparencia</td><td>Ley 19/2013, 9 dic · 40 arts.</td></tr>
+    <tr><td>Resolver solicitud de acceso</td><td>1 mes + 1 · silencio negativo</td></tr>
+    <tr><td>Reclamar ante el CTBG / resuelve en</td><td>1 mes / 3 meses</td></tr>
+    <tr><td>Presidente del CTBG</td><td>5 años no renovables</td></tr>
+    <tr><td>Prescripción infracciones de buen gobierno</td><td>5 · 3 · 1 años</td></tr>
+    <tr><td>Agenda 2030</td><td>25/09/2015 · 193 países · 17 ODS · 169 metas · 5 P</td></tr>
+  </table></div>
+</section>
+
+<section id="test">
+  <h2>13. Preguntas tipo test (pulsa para ver la respuesta)</h2>
+
+  <details><summary>1. El nombramiento de funcionarios interinos para cubrir plazas vacantes no podrá superar:</summary>
+  a) 2 años · b) <span class="resp">3 años</span> · c) 9 meses en un periodo de 18 · d) 3 años ampliables 12 meses.<br>
+  <span class="resp">Correcta: b).</span> La c) es la de acumulación de tareas y la d) la de programas temporales.</details>
+
+  <details><summary>2. ¿Cuál de los siguientes es un derecho individual ejercido colectivamente?</summary>
+  a) La formación continua · b) La carrera profesional · c) <span class="resp">El planteamiento de conflictos colectivos</span> · d) La desconexión digital.<br>
+  <span class="resp">Correcta: c)</span> (art. 15). El resto son individuales (art. 14).</details>
+
+  <details><summary>3. Según el TREBEP, el concurso como sistema selectivo de funcionarios de carrera:</summary>
+  a) Es el sistema ordinario · b) Es el sistema preferente para cuerpos técnicos · c) <span class="resp">Solo se aplica con carácter excepcional y en virtud de ley</span> · d) Está prohibido.<br>
+  <span class="resp">Correcta: c)</span> (art. 61.6).</details>
+
+  <details><summary>4. ¿Cuál NO es una situación administrativa del art. 85 TREBEP?</summary>
+  a) Servicios especiales · b) Suspensión de funciones · c) <span class="resp">Expectativa de destino</span> · d) Servicio en otras AAPP.<br>
+  <span class="resp">Correcta: c).</span> Existe en la AGE por normativa anterior, pero no está en la lista del art. 85.</details>
+
+  <details><summary>5. La suspensión firme de funciones no podrá exceder de:</summary>
+  a) 6 meses · b) 3 años · c) <span class="resp">6 años</span> · d) 10 años.<br>
+  <span class="resp">Correcta: c)</span> (art. 90.2).</details>
+
+  <details><summary>6. Las faltas muy graves prescriben a los:</summary>
+  a) 5 años · b) <span class="resp">3 años</span> · c) 2 años · d) 6 años.<br>
+  <span class="resp">Correcta: b)</span> (art. 97). 5 años es la prescripción de las infracciones muy graves de buen gobierno.</details>
+
+  <details><summary>7. La sanción de separación del servicio de los funcionarios solo puede imponerse por:</summary>
+  a) Faltas graves o muy graves · b) <span class="resp">Faltas muy graves</span> · c) Sentencia penal firme · d) Reincidencia en faltas leves.<br>
+  <span class="resp">Correcta: b)</span> (art. 96.1 a).</details>
+
+  <details><summary>8. Para participar en la promoción interna se exige una antigüedad de servicio activo en el subgrupo inferior de al menos:</summary>
+  a) 1 año · b) <span class="resp">2 años</span> · c) 3 años · d) 5 años.<br>
+  <span class="resp">Correcta: b)</span> (art. 18.2).</details>
+
+  <details><summary>9. El plazo máximo para resolver una solicitud de acceso a la información pública es de:</summary>
+  a) 15 días · b) <span class="resp">1 mes, ampliable por otro mes</span> · c) 3 meses · d) 2 meses improrrogables.<br>
+  <span class="resp">Correcta: b)</span> (art. 20.1), con silencio <strong>desestimatorio</strong>.</details>
+
+  <details><summary>10. Una solicitud que exige una acción previa de reelaboración:</summary>
+  a) Se deniega por aplicación de un límite del art. 14 · b) <span class="resp">Se inadmite a trámite</span> · c) Se estima parcialmente · d) Se remite al CTBG.<br>
+  <span class="resp">Correcta: b)</span> (art. 18.1 c).</details>
+
+  <details><summary>11. El Presidente del Consejo de Transparencia y Buen Gobierno es nombrado por un periodo de:</summary>
+  a) 4 años renovables · b) 6 años no renovables · c) <span class="resp">5 años no renovables</span> · d) 5 años renovables una vez.<br>
+  <span class="resp">Correcta: c)</span> (art. 37).</details>
+
+  <details><summary>12. ¿Cuál de estos principios técnicos del Portal de la Transparencia recoge el art. 11 de la Ley 19/2013?</summary>
+  a) Integridad · b) Neutralidad tecnológica · c) <span class="resp">Interoperabilidad</span> · d) Confidencialidad.<br>
+  <span class="resp">Correcta: c).</span> Los tres son accesibilidad, interoperabilidad y reutilización.</details>
+
+  <details><summary>13. La Agenda 2030 para el Desarrollo Sostenible contiene:</summary>
+  a) 8 objetivos y 21 metas · b) 17 objetivos y 230 metas · c) <span class="resp">17 objetivos y 169 metas</span> · d) 169 objetivos y 17 metas.<br>
+  <span class="resp">Correcta: c).</span></details>
+
+  <details><summary>14. El ODS 9 se denomina:</summary>
+  a) Trabajo decente y crecimiento económico · b) <span class="resp">Industria, innovación e infraestructura</span> · c) Ciudades y comunidades sostenibles · d) Reducción de las desigualdades.<br>
+  <span class="resp">Correcta: b).</span></details>
+
+  <details><summary>15. Tras la reforma de 2025, el permiso por nacimiento de la madre biológica en el TREBEP es de:</summary>
+  a) 16 semanas · b) 17 semanas · c) <span class="resp">19 semanas</span> · d) 20 semanas.<br>
+  <span class="resp">Correcta: c)</span> (art. 49 a, RDL 9/2025).</details>
+
+  <details><summary>16. ¿Cuál de estas actividades NO requiere autorización de compatibilidad?</summary>
+  a) Ejercicio libre de la abogacía · b) Segundo puesto docente en la universidad · c) <span class="resp">Participación en tribunales de oposiciones</span> · d) Consultoría informática para una empresa privada.<br>
+  <span class="resp">Correcta: c)</span> (art. 19 Ley 53/1984).</details>
+</section>
+
+<footer>EBEP · Ley 53/1984 · Ley 19/2013 · Agenda 2030 — Resumen orientado al test. Contrasta siempre los datos con el BOE vigente en la fecha de tu convocatoria.</footer>
+</div>
+</body>
+</html>

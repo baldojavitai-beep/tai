@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Temario de TECNICO AUXILIAR INFORMATICO.">
+  <title>TECNICO AUXILIAR INFORMATICO</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243a;
+      --muted: #64748b;
+      --paper: #f4f7fb;
+      --surface: #ffffff;
+      --line: #e2e8f0;
+      --accent: #2457a6;
+      --accent-soft: #eaf1fc;
+      --shadow: 0 12px 32px rgba(23, 36, 58, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .hero {
+      background: linear-gradient(125deg, #142d50, #2457a6);
+      color: white;
+      padding: 52px 22px 44px;
+    }
+    .hero-inner, main { width: min(100% - 36px, 980px); margin: 0 auto; }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #c9dcfa;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.12; }
+    .intro { max-width: 650px; margin: 14px 0 0; color: #e1ebfa; }
+    main { padding: 28px 0 64px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .count { color: var(--muted); font-size: .92rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .search {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+    }
+    button { padding: 8px 13px; cursor: pointer; font-weight: 650; }
+    button:hover { border-color: #9db6dc; background: var(--accent-soft); }
+    .search {
+      width: 100%;
+      padding: 10px 13px;
+      outline: none;
+    }
+    .search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #2457a620; }
+    .search-wrap { margin-bottom: 18px; }
+    .block {
+      overflow: hidden;
+      margin: 0 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .block-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 19px 21px;
+      border: 0;
+      border-radius: 0;
+      text-align: left;
+      background: white;
+    }
+    .block-header:hover { background: #f9fbff; }
+    .block-number {
+      display: grid;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .block-title { flex: 1; }
+    .block-title strong { display: block; font-size: 1.08rem; line-height: 1.35; }
+    .block-title small { color: var(--muted); }
+    .chevron { color: var(--muted); transition: transform .2s ease; }
+    .block-header[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+    .topics { padding: 0 21px 16px; }
+    .topic {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+    .topic[hidden] { display: none; }
+    .topic-number {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: .85rem;
+      font-weight: 750;
+    }
+    .topic p { margin: 1px 0 0; }
+    .topic-text {
+      cursor: pointer;
+      color: inherit;
+      text-decoration: none;
+      outline-offset: 3px;
+    }
+    .topic-text:hover { color: var(--accent); }
+    .topic-text:focus-visible { outline: 2px solid var(--accent); border-radius: 3px; }
+    .empty { display: none; padding: 24px; color: var(--muted); text-align: center; }
+    footer { padding: 0 18px 30px; color: var(--muted); text-align: center; font-size: .85rem; }
+
+    .media-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .media-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: #334155;
+      font: inherit;
+      font-size: .84rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .media-button:hover { border-color: #9db6dc; background: var(--accent-soft); }
+    .media-button.audio { color: #176b55; }
+    .media-button.video { color: #7951a1; }
+    dialog {
+      width: min( calc(100% - 32px), 420px);
+      padding: 0;
+      border: 0;
+      border-radius: 16px;
+      color: var(--ink);
+      box-shadow: 0 24px 70px #0f172a40;
+    }
+    dialog::backdrop { background: #0f172a99; backdrop-filter: blur(3px); }
+    .dialog-content { padding: 26px; text-align: center; }
+    .dialog-icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 13px;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.5rem;
+    }
+    .dialog-content h2 { margin: 0 0 7px; font-size: 1.25rem; }
+    .dialog-content p { margin: 0 0 20px; color: var(--muted); }
+    .dialog-content button { min-width: 100px; background: var(--accent); color: white; border-color: var(--accent); }
+    .dialog-content button:hover { background: #1d4788; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 38px 18px 32px; }
+      .hero-inner, main { width: min(100% - 28px, 980px); }
+      .block-header { padding: 15px; }
+      .topics { padding: 0 15px 12px; }
+      .topic { grid-template-columns: 30px minmax(0, 1fr); gap: 9px; }
+      .media-actions { grid-column: 2; justify-self: start; }
+    }
+    @media print {
+      body { background: white; }
+      .hero { padding: 20px; background: white; color: var(--ink); }
+      .eyebrow, .intro { color: var(--muted); }
+      .toolbar, .search-wrap, .chevron, .media-actions { display: none; }
+      .block { box-shadow: none; break-inside: avoid; }
+      .topics[hidden] { display: block !important; }
+      .topic[hidden] { display: grid !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>TECNICO AUXILIAR INFORMATICO</h1>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <span class="count" id="count">4 bloques · 34 temas</span>
+      <div class="actions">
+        <button type="button" id="expandAll">Expandir todo</button>
+        <button type="button" id="collapseAll">Contraer todo</button>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <input class="search" id="search" type="search" placeholder="Buscar en el temario…" aria-label="Buscar temas">
+    </div>
+    <div id="blocks">
+      <section class="block">
+        <button class="block-header" type="button" aria-expanded="false" aria-controls="block-1">
+          <span class="block-title"><strong>Bloque 1: Organización del Estado y Administración electrónica</strong><small>9 temas</small></span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="topics" id="block-1" hidden>
+          <article class="topic"><span class="topic-number">1</span><p class="topic-text" data-pdf="bloque1_tema1.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">La Constitución Española de 1978. Derechos y deberes fundamentales. Su garantía y suspensión. La Corona: funciones constitucionales del Rey.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque1_tema1.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque1_tema1.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">2</span><p class="topic-text" data-pdf="bloque1_tema2.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Las Cortes Generales: atribuciones del Congreso de los Diputados y del Senado. El Tribunal Constitucional: composición y atribuciones. El Defensor del Pueblo.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque1_tema2.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque1_tema2.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">3</span><p class="topic-text" data-pdf="bloque1_tema3.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">El Gobierno: composición, nombramiento y cese. Las funciones del Gobierno. Relaciones entre el Gobierno y las Cortes Generales.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque1_tema3.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque1_tema3.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">4</span><p class="topic-text" data-pdf="bloque1_tema4.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional; situaciones administrativas, incompatibilidades y régimen sancionador. La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno. La Agenda 2030 y los Objetivos de Desarrollo Sostenible.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque1_tema4.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque1_tema4.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">5</span><p class="topic-text" data-pdf="bloque1_tema5.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Políticas de igualdad y contra la violencia de género. Políticas de igualdad de trato y no discriminación de las personas LGTBI. Discapacidad y dependencia: régimen jurídico.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque1_tema5.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque1_tema5.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">6</span><p class="topic-text" data-pdf="bloque1_tema6.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">La sociedad de la información. Identidad y firma electrónica: régimen jurídico. El DNI electrónico. La Agenda Digital para España.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque1_tema6.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque1_tema6.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">7</span><p class="topic-text" data-pdf="bloque1_tema7.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">La protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales. Reglamento europeo de inteligencia artificial y su adaptación al ordenamiento jurídico español.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque1_tema7.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque1_tema7.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">8</span><p class="topic-text" data-pdf="bloque1_tema8.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. La gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Esquema Nacional de Seguridad y de Interoperabilidad. Guías CCN-STIC 800. Normas técnicas de Interoperabilidad.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque1_tema8.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque1_tema8.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">9</span><p class="topic-text" data-pdf="bloque1_tema9.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Instrumentos para el acceso electrónico a las Administraciones públicas: sedes electrónicas, canales y puntos de acceso, identificación y autenticación. Infraestructuras y servicios comunes en materia de administración electrónica.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque1_tema9.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque1_tema9.mp4" data-kind="video">▶ Vídeo</button></span></article>
+        </div>
+      </section>
+
+      <section class="block">
+        <button class="block-header" type="button" aria-expanded="false" aria-controls="block-2">
+          <span class="block-title"><strong>Bloque 2: Tecnología básica</strong><small>6 temas</small></span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="topics" id="block-2" hidden>
+          <article class="topic"><span class="topic-number">1</span><p class="topic-text" data-pdf="bloque2_tema1.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Informática básica. Representación y comunicación de la información: elementos constitutivos de un sistema de información. Características y funciones. Arquitectura de ordenadores. Componentes internos de los equipos microinformáticos.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque2_tema1.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque2_tema1.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">2</span><p class="topic-text" data-pdf="bloque2_tema2.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Periféricos: conectividad y administración. Elementos de impresión. Elementos de almacenamiento. Elementos de visualización y digitalización. Elementos de videoconferencia.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque2_tema2.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque2_tema2.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">3</span><p class="topic-text" data-pdf="bloque2_tema3.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Tipos abstractos y estructuras de datos. Organizaciones de ficheros. Algoritmos. Formatos de información y ficheros.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque2_tema3.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque2_tema3.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">4</span><p class="topic-text" data-pdf="bloque2_tema4.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Sistemas operativos. Características y elementos constitutivos. Sistemas Windows. Sistemas Unix y Linux. Sistemas operativos para dispositivos móviles.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque2_tema4.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque2_tema4.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">5</span><p class="topic-text" data-pdf="bloque2_tema5.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Sistemas de gestión de bases de datos relacionales, orientados a objetos y NoSQL: características y componentes.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque2_tema5.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque2_tema5.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">6</span><p class="topic-text" data-pdf="bloque2_tema6.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Fundamentos de inteligencia artificial, tecnologías asociadas y áreas de aplicación. Uso responsable y riesgos. Inteligencia de negocio y cuadros de mando. OLTP y OLAP.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque2_tema6.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque2_tema6.mp4" data-kind="video">▶ Vídeo</button></span></article>
+        </div>
+      </section>
+
+      <section class="block">
+        <button class="block-header" type="button" aria-expanded="false" aria-controls="block-3">
+          <span class="block-title"><strong>Bloque 3: Desarrollo de sistemas</strong><small>9 temas</small></span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="topics" id="block-3" hidden>
+          <article class="topic"><span class="topic-number">1</span><p class="topic-text" data-pdf="bloque3_tema1.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Modelado de datos, metodologías y reglas. Entidades, atributos y relaciones. Diseño de bases de datos. Diseño lógico y físico. El modelo lógico relacional. Normalización.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque3_tema1.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque3_tema1.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">2</span><p class="topic-text" data-pdf="bloque3_tema2.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Lenguajes de programación. Representación de tipos de datos. Operadores. Instrucciones condicionales. Bucles y recursividad. Procedimientos, funciones y parámetros. Vectores y registros. Estructura de un programa.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque3_tema2.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque3_tema2.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">3</span><p class="topic-text" data-pdf="bloque3_tema3.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Lenguajes de interrogación de bases de datos. Estándar ANSI SQL. Procedimientos almacenados. Eventos y disparadores.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque3_tema3.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque3_tema3.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">4</span><p class="topic-text" data-pdf="bloque3_tema4.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Diseño y programación orientada a objetos. Elementos y componentes software: objetos, clases, herencia, métodos, sobrecarga. Ventajas e inconvenientes. Patrones de diseño y lenguaje de modelado unificado (UML).</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque3_tema4.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque3_tema4.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">5</span><p class="topic-text" data-pdf="bloque3_tema5.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Arquitectura Java EE/Jakarta EE y plataforma .NET: componentes, persistencia y seguridad. Características, elementos, lenguajes y funciones en ambos entornos. Desarrollo de interfaces.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque3_tema5.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque3_tema5.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">6</span><p class="topic-text" data-pdf="bloque3_tema6.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Arquitectura de sistemas cliente/servidor y multicapas: componentes y operación. Arquitecturas de servicios web y protocolos asociados.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque3_tema6.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque3_tema6.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">7</span><p class="topic-text" data-pdf="bloque3_tema7.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Aplicaciones web. Desarrollo web front-end y en servidor, multiplataforma y multidispositivo. Lenguajes: HTML, XML y sus derivaciones. Navegadores y lenguajes de programación web. Lenguajes de script.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque3_tema7.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque3_tema7.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">8</span><p class="topic-text" data-pdf="bloque3_tema8.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Accesibilidad, diseño universal y usabilidad. Acceso y usabilidad de las tecnologías, productos y servicios relacionados con la sociedad de la información. Confidencialidad y disponibilidad de la información en puestos de usuario final. Conceptos de seguridad en el desarrollo de los sistemas.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque3_tema8.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque3_tema8.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">9</span><p class="topic-text" data-pdf="bloque3_tema9.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Repositorios: estructura y actualización. Generación de código y documentación. Metodologías de desarrollo de aplicaciones: enfoques clásicos y ágiles. Modelos de integración continua: herramientas y aplicaciones. Pruebas. Programas para control de versiones. Plataformas de desarrollo colaborativo de software. Scrum y Kanban. DevOps, DevSecOps, DataOps...</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque3_tema9.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque3_tema9.mp4" data-kind="video">▶ Vídeo</button></span></article>
+        </div>
+      </section>
+
+      <section class="block">
+        <button class="block-header" type="button" aria-expanded="false" aria-controls="block-4">
+          <span class="block-title"><strong>Bloque 4: Sistemas y comunicaciones</strong><small>10 temas</small></span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="topics" id="block-4" hidden>
+          <article class="topic"><span class="topic-number">1</span><p class="topic-text" data-pdf="bloque4_tema1.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Administración del sistema operativo y software de base. Actualización, mantenimiento y reparación del sistema operativo.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque4_tema1.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque4_tema1.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">2</span><p class="topic-text" data-pdf="bloque4_tema2.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Administración de bases de datos. Sistemas de almacenamiento y su virtualización. Políticas, sistemas y procedimientos de backup y su recuperación. Backup de sistemas físicos y virtuales. Virtualización de sistemas y virtualización de puestos de usuario.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque4_tema2.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque4_tema2.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">3</span><p class="topic-text" data-pdf="bloque4_tema3.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Administración de servidores de correo electrónico y sus protocolos. Administración de contenedores y microservicios. Cloud Computing. IaaS, PaaS, SaaS. Nubes privadas, públicas e híbridas.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque4_tema3.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque4_tema3.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">4</span><p class="topic-text" data-pdf="bloque4_tema4.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Administración de redes de área local. Gestión de usuarios. Gestión de dispositivos. Monitorización y control de tráfico.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque4_tema4.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque4_tema4.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">5</span><p class="topic-text" data-pdf="bloque4_tema5.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Conceptos de seguridad de los sistemas de información. Seguridad física. Seguridad lógica. Amenazas y vulnerabilidades. Técnicas criptográficas y protocolos seguros. Mecanismos de firma digital. Infraestructura física de un CPD: acondicionamiento y equipamiento. Sistemas de gestión de incidencias. Control remoto de puestos de usuario.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque4_tema5.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque4_tema5.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">6</span><p class="topic-text" data-pdf="bloque4_tema6.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Comunicaciones. Medios de transmisión. Modos de comunicación. Equipos terminales y equipos de interconexión y conmutación. Redes de comunicaciones. Redes de conmutación y redes de difusión. Comunicaciones móviles e inalámbricas.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque4_tema6.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque4_tema6.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">7</span><p class="topic-text" data-pdf="bloque4_tema7.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">El modelo TCP/IP y el modelo de referencia de interconexión de sistemas abiertos (OSI) de ISO. Protocolos TCP/IP.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque4_tema7.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque4_tema7.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">8</span><p class="topic-text" data-pdf="bloque4_tema8.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Internet: arquitectura de red. Origen, evolución y estado actual. Principales servicios. Protocolos HTTP, HTTPS y SSL/TLS.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque4_tema8.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque4_tema8.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">9</span><p class="topic-text" data-pdf="bloque4_tema9.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Seguridad y protección en redes de comunicaciones. Seguridad perimetral. Acceso remoto seguro a redes. Redes privadas virtuales (VPN). Seguridad en el puesto del usuario.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque4_tema9.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque4_tema9.mp4" data-kind="video">▶ Vídeo</button></span></article>
+          <article class="topic"><span class="topic-number">10</span><p class="topic-text" data-pdf="bloque4_tema10.pdf" tabindex="0" role="link" aria-label="Abrir PDF del tema">Redes locales. Tipología. Técnicas de transmisión. Métodos de acceso. Dispositivos de interconexión.</p><span class="media-actions"><button class="media-button audio" type="button" data-media="bloque4_tema10.m4a" data-kind="audio">♫ Audio</button><button class="media-button video" type="button" data-media="bloque4_tema10.mp4" data-kind="video">▶ Vídeo</button></span></article>
+        </div>
+      </section>
+    </div>
+    <p class="empty" id="empty">No se han encontrado temas que coincidan con la búsqueda.</p>
+  </main>
+
+  <dialog id="contentModal" aria-labelledby="modalTitle" aria-describedby="modalMessage">
+    <div class="dialog-content">
+      <div class="dialog-icon" aria-hidden="true">⌛</div>
+      <h2 id="modalTitle">Contenido aún en construcción</h2>
+      <p id="modalMessage">Este material todavía no está disponible. Estamos trabajando para incorporarlo.</p>
+      <button type="button" id="closeModal">Entendido</button>
+    </div>
+  </dialog>
+
+  <script>
+    const headers = [...document.querySelectorAll('.block-header')];
+    const search = document.getElementById('search');
+    const empty = document.getElementById('empty');
+
+    function setExpanded(header, expanded) {
+      header.setAttribute('aria-expanded', String(expanded));
+      document.getElementById(header.getAttribute('aria-controls')).hidden = !expanded;
+    }
+
+    headers.forEach(header => {
+      header.addEventListener('click', () => {
+        setExpanded(header, header.getAttribute('aria-expanded') !== 'true');
+      });
+    });
+
+    document.getElementById('expandAll').addEventListener('click', () => headers.forEach(h => setExpanded(h, true)));
+    document.getElementById('collapseAll').addEventListener('click', () => headers.forEach(h => setExpanded(h, false)));
+
+
+    const contentModal = document.getElementById('contentModal');
+    const closeModal = document.getElementById('closeModal');
+
+    closeModal.addEventListener('click', () => contentModal.close());
+    contentModal.addEventListener('click', event => {
+      if (event.target === contentModal) contentModal.close();
+    });
+
+    // Comprueba si un archivo existe mediante HTTP.
+    async function fileExists(filename) {
+      try {
+        let response = await fetch(filename, { method: 'HEAD', cache: 'no-store' });
+        if (response.status === 405 || response.status === 501) {
+          response = await fetch(filename, { method: 'GET', cache: 'no-store' });
+        }
+        return response.ok;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    // Al pulsar el texto del tema se busca primero su versión HTML (bloqueX_temaY.html),
+    // si no existe se busca el PDF y, si no hay ninguno, se muestra el modal.
+    // La ventana se abre de forma síncrona para evitar bloqueos del navegador.
+    document.querySelectorAll('.topic-text').forEach(topicText => {
+      const openPdf = async () => {
+        const pdfName = topicText.dataset.pdf;
+        const htmlName = pdfName.replace(/\.pdf$/i, '.html');
+        const newWindow = window.open('about:blank', '_blank');
+
+        let target = null;
+        if (await fileExists(htmlName)) target = htmlName;
+        else if (await fileExists(pdfName)) target = pdfName;
+
+        if (target) {
+          if (newWindow) newWindow.location.href = target;
+          else window.location.href = target;
+        } else {
+          if (newWindow) newWindow.close();
+          contentModal.showModal();
+        }
+      };
+
+      topicText.addEventListener('click', openPdf);
+      topicText.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openPdf();
+        }
+      });
+    });
+
+    // La comprobación de existencia se realiza mediante HTTP.
+    // Por eso esta página debe servirse desde un servidor web (no abrirse como file://).
+    document.querySelectorAll('.media-button').forEach(button => {
+      button.addEventListener('click', async () => {
+        const filename = button.dataset.media;
+        // Si no se puede comprobar el archivo (por ejemplo, al abrir con file://),
+        // se informa de que el recurso no está disponible.
+        if (await fileExists(filename)) window.open(filename, '_blank', 'noopener');
+        else contentModal.showModal();
+      });
+    });
+
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLocaleLowerCase('es');
+      let visibleTopics = 0;
+
+      document.querySelectorAll('.block').forEach(block => {
+        const topics = [...block.querySelectorAll('.topic')];
+        let blockMatches = 0;
+
+        topics.forEach(topic => {
+          const matches = topic.textContent.toLocaleLowerCase('es').includes(query);
+          topic.hidden = !matches;
+          if (matches) blockMatches++;
+        });
+
+        block.hidden = blockMatches === 0;
+        visibleTopics += blockMatches;
+
+        if (query && blockMatches) {
+          const header = block.querySelector('.block-header');
+          setExpanded(header, true);
+        }
+      });
+
+      empty.style.display = visibleTopics ? 'none' : 'block';
+      document.getElementById('count').textContent =
+        query ? `${visibleTopics} temas encontrados` : '4 bloques · 34 temas';
+    });
+  </script>
+</body>
+</html>

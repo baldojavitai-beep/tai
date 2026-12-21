@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEMA 1 PARTE 3: LA CORONA. FUNCIONES CONSTITUCIONALES DEL REY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --card: #ffffff;
+  --text: #22252b;
+  --muted: #5d6470;
+  --accent: #8a1c2b;
+  --accent-soft: #f4e6e8;
+  --line: #e3e0d8;
+  --quote: #faf8f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181b;
+    --card: #1f2125;
+    --text: #e8e6e1;
+    --muted: #a3a8b1;
+    --accent: #e08a97;
+    --accent-soft: #33252a;
+    --line: #34363c;
+    --quote: #25272c;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", Tahoma, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+header.hero {
+  padding: 40px 0 24px;
+  border-bottom: 3px solid var(--accent);
+  margin-bottom: 24px;
+}
+.kicker {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: .85rem;
+}
+h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; }
+.sub { margin: 0; color: var(--muted); font-size: 1rem; }
+
+nav.toc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+nav.toc strong { display: block; margin-bottom: 8px; }
+nav.toc ol {
+  margin: 0; padding-left: 1.3em;
+  columns: 2 260px; column-gap: 32px;
+}
+nav.toc li { margin: 2px 0; break-inside: avoid; }
+a { color: var(--accent); text-underline-offset: 3px; }
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  scroll-margin-top: 12px;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+h3 { margin: 22px 0 6px; font-size: 1.15rem; }
+h3 small { display: block; font-weight: 400; color: var(--muted); font-size: .9rem; }
+p { margin: 8px 0; }
+ul { margin: 8px 0; padding-left: 1.3em; }
+li { margin: 6px 0; }
+.note {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: .85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.articulo {
+  background: var(--quote);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.articulo h3 { margin-top: 0; color: var(--accent); }
+.articulo ol { margin: 8px 0; padding-left: 1.5em; }
+.articulo ol.letras { list-style: lower-alpha; }
+.articulo li { margin: 8px 0; }
+footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 32px; }
+
+@media (max-width: 600px) {
+  body { font-size: 1.05rem; }
+  section { padding: 16px; }
+  header.hero { padding-top: 24px; }
+}
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  section, nav.toc, .articulo { border-color: #ccc; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Título II de la Constitución Española · arts. 56 a 65 CE</p>
+  <h1>TEMA 1 PARTE 3: LA CORONA. FUNCIONES CONSTITUCIONALES DEL REY</h1>
+  <p class="sub">Resumen de estudio y texto literal de los artículos</p>
+</header>
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol>
+    <li><a href="#corona">La Corona en la Constitución</a></li>
+    <li><a href="#estatuto">Estatuto constitucional del Rey</a></li>
+    <li><a href="#regencia">Regencia y tutela</a></li>
+    <li><a href="#juramento">Juramento constitucional</a></li>
+    <li><a href="#funciones">Funciones constitucionales del Rey</a></li>
+    <li><a href="#refrendo">El refrendo de los actos del Rey</a></li>
+    <li><a href="#casa">La Casa del Rey</a></li>
+    <li><a href="#articulos">Texto del Título II (arts. 56-65)</a></li>
+  </ol>
+</nav>
+
+<section id="corona">
+  <h2>1. La Corona en la Constitución</h2>
+  <p>La Constitución configura a España como una <strong>Monarquía parlamentaria</strong> <span class="badge">art. 1.3 CE</span>.</p>
+  <p>El Rey es Jefe del Estado, pero carece de poder político propio, actuando siempre conforme a la Constitución y al principio de refrendo.</p>
+  <p>Según el <strong>artículo 56.1 CE</strong>, el Rey:</p>
+  <ul>
+    <li>Es símbolo de la unidad y permanencia del Estado.</li>
+    <li>Arbitra y modera el funcionamiento regular de las instituciones.</li>
+    <li>Asume la más alta representación del Estado español, especialmente en las relaciones internacionales.</li>
+    <li>Ejerce únicamente las funciones que la Constitución y las leyes le atribuyen expresamente.</li>
+  </ul>
+</section>
+
+<section id="estatuto">
+  <h2>2. Estatuto constitucional del Rey</h2>
+
+  <h3>a) Inviolabilidad y no responsabilidad</h3>
+  <ul>
+    <li>La persona del Rey es inviolable y no está sujeta a responsabilidad <span class="badge">art. 56.3 CE</span>.</li>
+    <li>Sus actos carecen de validez sin refrendo, salvo lo previsto en el <span class="badge">art. 65.2 CE</span>.</li>
+    <li>La responsabilidad de los actos recae en quien los refrenda <span class="badge">art. 64 CE</span>.</li>
+  </ul>
+
+  <h3>b) Sucesión a la Corona</h3>
+  <ul>
+    <li>La Corona es hereditaria <span class="badge">art. 57 CE</span>.</li>
+    <li>Se rige por el orden de primogenitura, preferencia del varón sobre la mujer y de la persona de mayor edad.</li>
+    <li>Las dudas o abdicaciones se resuelven mediante <strong>ley orgánica</strong>.</li>
+  </ul>
+</section>
+
+<section id="regencia">
+  <h2>3. Regencia y tutela</h2>
+  <ul>
+    <li>La Regencia se establece cuando el Rey es menor de edad o está incapacitado <span class="badge">art. 59 CE</span>.</li>
+    <li>Se ejerce en nombre del Rey y por mandato constitucional.</li>
+    <li>La tutela del Rey menor es incompatible con cargos políticos <span class="badge">art. 60 CE</span>.</li>
+  </ul>
+</section>
+
+<section id="juramento">
+  <h2>4. Juramento constitucional</h2>
+  <p>El Rey, al ser proclamado, jura <span class="badge">art. 61 CE</span>:</p>
+  <ul>
+    <li>Desempeñar fielmente sus funciones.</li>
+    <li>Guardar y hacer guardar la Constitución.</li>
+    <li>Respetar los derechos de los ciudadanos y de las Comunidades Autónomas.</li>
+  </ul>
+</section>
+
+<section id="funciones">
+  <h2>5. Funciones constitucionales del Rey</h2>
+  <div class="note">Las funciones del Rey se agrupan por ámbitos: <strong>fundamental para el examen</strong>.</div>
+
+  <h3>A. Funciones en relación con las Cortes Generales <small>art. 62 a), b) y c) CE</small></h3>
+  <ul>
+    <li>Sancionar y promulgar las leyes.</li>
+    <li>Convocar y disolver las Cortes Generales.</li>
+    <li>Convocar elecciones.</li>
+    <li>Convocar referéndum en los casos previstos en la Constitución.</li>
+  </ul>
+
+  <h3>B. Funciones en relación con el Gobierno <small>art. 62 d), e) y g) CE</small></h3>
+  <ul>
+    <li>Proponer candidato a Presidente del Gobierno.</li>
+    <li>Nombrar y cesar al Presidente del Gobierno.</li>
+    <li>Nombrar y separar a los miembros del Gobierno a propuesta de su Presidente.</li>
+    <li>Ser informado de los asuntos de Estado.</li>
+    <li>Presidir el Consejo de Ministros cuando lo solicite el Presidente.</li>
+  </ul>
+
+  <h3>C. Funciones normativas y administrativas <small>art. 62 f) CE</small></h3>
+  <ul>
+    <li>Expedir los decretos acordados en Consejo de Ministros.</li>
+    <li>Conferir empleos civiles y militares.</li>
+    <li>Conceder honores y distinciones conforme a la ley.</li>
+  </ul>
+
+  <h3>D. Funciones militares <small>art. 62 h) CE</small></h3>
+  <ul>
+    <li>Ostenta el mando supremo de las Fuerzas Armadas, de carácter simbólico y representativo.</li>
+  </ul>
+
+  <h3>E. Funciones en materia de justicia <small>art. 62 i) CE</small></h3>
+  <ul>
+    <li>Ejercer el derecho de gracia conforme a la ley.</li>
+    <li>Prohibición expresa de indultos generales.</li>
+  </ul>
+
+  <h3>F. Funciones en materia internacional <small>art. 63 CE</small></h3>
+  <ul>
+    <li>Acreditar embajadores y representantes diplomáticos.</li>
+    <li>Manifestar el consentimiento del Estado en tratados internacionales.</li>
+    <li>Declarar la guerra y hacer la paz, previa autorización de las Cortes Generales.</li>
+  </ul>
+
+  <h3>G. Funciones honoríficas <small>art. 62 j) CE</small></h3>
+  <ul>
+    <li>Alto Patronazgo de las Reales Academias.</li>
+  </ul>
+</section>
+
+<section id="refrendo">
+  <h2>6. El refrendo de los actos del Rey</h2>
+  <p>Todos los actos del Rey deben ser refrendados:</p>
+  <ul>
+    <li>Por el Presidente del Gobierno.</li>
+    <li>Por los Ministros competentes.</li>
+    <li>Por el Presidente del Congreso en casos específicos <span class="badge">art. 64 CE</span>.</li>
+  </ul>
+  <div class="note">El refrendo traslada la responsabilidad política y jurídica.</div>
+</section>
+
+<section id="casa">
+  <h2>7. La Casa del Rey</h2>
+  <ul>
+    <li>El Rey recibe una asignación global de los Presupuestos Generales del Estado <span class="badge">art. 65.1 CE</span>.</li>
+    <li>Nombra y releva libremente a los miembros civiles y militares de su Casa <span class="badge">art. 65.2 CE</span>.</li>
+  </ul>
+</section>
+
+<section id="articulos">
+  <h2>Título II (arts. 56-65): texto de los artículos</h2>
+
+  <div class="articulo">
+    <h3>Artículo 56</h3>
+    <ol>
+      <li>El Rey es el Jefe del Estado, símbolo de su unidad y permanencia, arbitra y modera el funcionamiento regular de las instituciones, asume la más alta representación del Estado español en las relaciones internacionales, especialmente con las naciones de su comunidad histórica, y ejerce las funciones que le atribuyen expresamente la Constitución y las leyes.</li>
+      <li>Su título es el de Rey de España y podrá utilizar los demás que correspondan a la Corona.</li>
+      <li>La persona del Rey es inviolable y no está sujeta a responsabilidad. Sus actos estarán siempre refrendados en la forma establecida en el artículo 64, careciendo de validez sin dicho refrendo, salvo lo dispuesto en el artículo 65.2.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 57</h3>
+    <ol>
+      <li>La Corona de España es hereditaria en los sucesores de S. M. Don Juan Carlos I de Borbón, legítimo heredero de la dinastía histórica. La sucesión en el trono seguirá el orden regular de primogenitura y representación, siendo preferida siempre la línea anterior a las posteriores; en la misma línea, el grado más próximo al más remoto; en el mismo grado, el varón a la mujer, y en el mismo sexo, la persona de más edad a la de menos.</li>
+      <li>El Príncipe heredero, desde su nacimiento o desde que se produzca el hecho que origine el llamamiento, tendrá la dignidad de Príncipe de Asturias y los demás títulos vinculados tradicionalmente al sucesor de la Corona de España.</li>
+      <li>Extinguidas todas las líneas llamadas en Derecho, las Cortes Generales proveerán a la sucesión en la Corona en la forma que más convenga a los intereses de España.</li>
+      <li>Aquellas personas que teniendo derecho a la sucesión en el trono contrajeren matrimonio contra la expresa prohibición del Rey y de las Cortes Generales, quedarán excluidas en la sucesión a la Corona por sí y sus descendientes.</li>
+      <li>Las abdicaciones y renuncias y cualquier duda de hecho o de derecho que ocurra en el orden de sucesión a la Corona se resolverán por una ley orgánica.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 58</h3>
+    <p>La Reina consorte o el consorte de la Reina no podrán asumir funciones constitucionales, salvo lo dispuesto para la Regencia.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 59</h3>
+    <ol>
+      <li>Cuando el Rey fuere menor de edad, el padre o la madre del Rey y, en su defecto, el pariente mayor de edad más próximo a suceder en la Corona, según el orden establecido en la Constitución, entrará a ejercer inmediatamente la Regencia y la ejercerá durante el tiempo de la minoría de edad del Rey.</li>
+      <li>Si el Rey se inhabilitare para el ejercicio de su autoridad y la imposibilidad fuere reconocida por las Cortes Generales, entrará a ejercer inmediatamente la Regencia el Príncipe heredero de la Corona, si fuere mayor de edad. Si no lo fuere, se procederá de la manera prevista en el apartado anterior, hasta que el Príncipe heredero alcance la mayoría de edad.</li>
+      <li>Si no hubiere ninguna persona a quien corresponda la Regencia, ésta será nombrada por las Cortes Generales, y se compondrá de una, tres o cinco personas.</li>
+      <li>Para ejercer la Regencia es preciso ser español y mayor de edad.</li>
+      <li>La Regencia se ejercerá por mandato constitucional y siempre en nombre del Rey.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 60</h3>
+    <ol>
+      <li>Será tutor del Rey menor la persona que en su testamento hubiese nombrado el Rey difunto, siempre que sea mayor de edad y español de nacimiento; si no lo hubiese nombrado, será tutor el padre o la madre mientras permanezcan viudos. En su defecto, lo nombrarán las Cortes Generales, pero no podrán acumularse los cargos de Regente y de tutor sino en el padre, madre o ascendientes directos del Rey.</li>
+      <li>El ejercicio de la tutela es también incompatible con el de todo cargo o representación política.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 61</h3>
+    <ol>
+      <li>El Rey, al ser proclamado ante las Cortes Generales, prestará juramento de desempeñar fielmente sus funciones, guardar y hacer guardar la Constitución y las leyes y respetar los derechos de los ciudadanos y de las Comunidades Autónomas.</li>
+      <li>El Príncipe heredero, al alcanzar la mayoría de edad, y el Regente o Regentes al hacerse cargo de sus funciones, prestarán el mismo juramento, así como el de fidelidad al Rey.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 62</h3>
+    <p>Corresponde al Rey:</p>
+    <ol class="letras">
+      <li>Sancionar y promulgar las leyes.</li>
+      <li>Convocar y disolver las Cortes Generales y convocar elecciones en los términos previstos en la Constitución.</li>
+      <li>Convocar a referéndum en los casos previstos en la Constitución.</li>
+      <li>Proponer el candidato a Presidente del Gobierno y, en su caso, nombrarlo, así como poner fin a sus funciones en los términos previstos en la Constitución.</li>
+      <li>Nombrar y separar a los miembros del Gobierno, a propuesta de su Presidente.</li>
+      <li>Expedir los decretos acordados en el Consejo de Ministros, conferir los empleos civiles y militares y conceder honores y distinciones con arreglo a las leyes.</li>
+      <li>Ser informado de los asuntos de Estado y presidir, a estos efectos, las sesiones del Consejo de Ministros, cuando lo estime oportuno, a petición del Presidente del Gobierno.</li>
+      <li>El mando supremo de las Fuerzas Armadas.</li>
+      <li>Ejercer el derecho de gracia con arreglo a la ley, que no podrá autorizar indultos generales.</li>
+      <li>El Alto Patronazgo de las Reales Academias.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 63</h3>
+    <ol>
+      <li>El Rey acredita a los embajadores y otros representantes diplomáticos. Los representantes extranjeros en España están acreditados ante él.</li>
+      <li>Al Rey corresponde manifestar el consentimiento del Estado para obligarse internacionalmente por medio de tratados, de conformidad con la Constitución y las leyes.</li>
+      <li>Al Rey corresponde, previa autorización de las Cortes Generales, declarar la guerra y hacer la paz.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 64</h3>
+    <ol>
+      <li>Los actos del Rey serán refrendados por el Presidente del Gobierno y, en su caso, por los Ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno, y la disolución prevista en el artículo 99, serán refrendados por el Presidente del Congreso.</li>
+      <li>De los actos del Rey serán responsables las personas que los refrenden.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 65</h3>
+    <ol>
+      <li>El Rey recibe de los Presupuestos del Estado una cantidad global para el sostenimiento de su Familia y Casa, y distribuye libremente la misma.</li>
+      <li>El Rey nombra y releva libremente a los miembros civiles y militares de su Casa.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>TEMA 1 PARTE 3 · La Corona. Funciones constitucionales del Rey</footer>
+</div>
+</body>
+</html>

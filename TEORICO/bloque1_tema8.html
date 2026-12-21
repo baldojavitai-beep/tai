@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administración electrónica: acceso, gestión de procedimientos, ENS, ENI, CCN-STIC y NTI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --card: #ffffff;
+  --text: #22252b;
+  --muted: #5d6470;
+  --accent: #8a1c2b;
+  --accent-soft: #f4e6e8;
+  --line: #e3e0d8;
+  --quote: #faf8f3;
+  --trick: #fff6d6;
+  --trick-line: #c9962b;
+  --trick-text: #5a4210;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181b;
+    --card: #1f2125;
+    --text: #e8e6e1;
+    --muted: #a3a8b1;
+    --accent: #e08a97;
+    --accent-soft: #33252a;
+    --line: #34363c;
+    --quote: #25272c;
+    --trick: #3a3019;
+    --trick-line: #d9ac4a;
+    --trick-text: #f1deac;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", Tahoma, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+header.hero {
+  padding: 40px 0 24px;
+  border-bottom: 3px solid var(--accent);
+  margin-bottom: 24px;
+}
+.kicker {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: .85rem;
+}
+h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; }
+.sub { margin: 0; color: var(--muted); font-size: 1rem; }
+
+nav.toc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+nav.toc strong { display: block; margin-bottom: 8px; }
+nav.toc ol {
+  margin: 0; padding-left: 1.3em;
+  columns: 2 260px; column-gap: 32px;
+}
+nav.toc li { margin: 2px 0; break-inside: avoid; }
+a { color: var(--accent); text-underline-offset: 3px; }
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  scroll-margin-top: 12px;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+h3 { margin: 22px 0 6px; font-size: 1.15rem; }
+h3 small { display: block; font-weight: 400; color: var(--muted); font-size: .9rem; }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 1.3em; }
+li { margin: 6px 0; }
+.note {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.truco {
+  background: var(--trick);
+  border-left: 4px solid var(--trick-line);
+  color: var(--trick-text);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 14px 0;
+}
+.truco strong.t { display: block; margin-bottom: 2px; }
+.trampa {
+  border: 2px dashed var(--accent);
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 14px 0;
+}
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: .85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.articulo {
+  background: var(--quote);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.articulo h3 { margin-top: 0; color: var(--accent); }
+.articulo ol { margin: 8px 0; padding-left: 1.5em; }
+.articulo ol.letras { list-style: lower-alpha; }
+.articulo li { margin: 8px 0; }
+
+.tabla-wrap { overflow-x: auto; margin: 12px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  min-width: 520px;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--accent-soft); color: var(--accent); }
+tbody tr:nth-child(even) { background: var(--quote); }
+
+details {
+  background: var(--quote);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin: 10px 0;
+}
+details summary { cursor: pointer; font-weight: 700; }
+details[open] summary { margin-bottom: 6px; color: var(--accent); }
+details p { margin: 4px 0; }
+
+footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 32px; }
+
+@media (max-width: 600px) {
+  body { font-size: 1.05rem; }
+  section { padding: 16px; }
+  header.hero { padding-top: 24px; }
+}
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  section, nav.toc, .articulo, details, .truco { border-color: #ccc; break-inside: avoid; }
+  details { display: block; }
+}
+
+.fire { background: var(--trick); color: var(--trick-text); }
+details ol.op { list-style: lower-alpha; }
+details ol.op li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<p class="kicker">Oposiciones · Técnico Auxiliar de Informática · Administración del Estado</p>
+<h1>ADMINISTRACIÓN ELECTRÓNICA: ACCESO, GESTIÓN DE PROCEDIMIENTOS, ENS, ENI, CCN-STIC Y NTI</h1>
+<p class="sub">Resumen de estudio, trucos de memorización, preguntas tipo test y artículos clave · Revisado en diciembre de 2026</p>
+</header>
+<nav class="toc" aria-label="Índice"><strong>Índice</strong><ol><li><a href="#top">Lo que más cae</a></li><li><a href="#marco">Marco normativo</a></li><li><a href="#derechos">Derechos y obligados</a></li><li><a href="#identificacion">Identificación y firma</a></li><li><a href="#sede">Sede, portal y PAGe</a></li><li><a href="#registros">Registros y documentos</a></li><li><a href="#notificaciones">Notificaciones</a></li><li><a href="#eni">ENI</a></li><li><a href="#nti">Normas Técnicas</a></li><li><a href="#ens">ENS: principios y roles</a></li><li><a href="#categorias">ENS: categorías y medidas</a></li><li><a href="#ccnstic">CCN-STIC 800</a></li><li><a href="#cifras">Cifras y siglas</a></li><li><a href="#test">Test (30 preguntas)</a></li><li><a href="#articulos">Artículos literales</a></li></ol></nav>
+<section id="top">
+<h2>Lo que más probablemente te pregunten</h2>
+<p>Es una estimación a partir de lo que suelen preguntar este tipo de exámenes (listas cerradas, plazos, siglas y definiciones), no una estadística oficial. Si vas justo de tiempo, empieza por aquí.</p><div class="tabla-wrap"><table><thead><tr><th>Prioridad</th><th>Pregunta</th><th>Respuesta corta</th></tr></thead><tbody><tr><td>🔥🔥🔥</td><td>Obligados a relacionarse electrónicamente</td><td>Art. 14.2 Ley 39/2015</td></tr><tr><td>🔥🔥🔥</td><td>Notificación electrónica rechazada</td><td>10 días <strong>naturales</strong></td></tr><tr><td>🔥🔥🔥</td><td>Dimensiones de seguridad del ENS</td><td>C, I, T, A, D</td></tr><tr><td>🔥🔥🔥</td><td>Categorías del ENS</td><td>Básica, Media, Alta</td></tr><tr><td>🔥🔥🔥</td><td>Periodicidad de la auditoría ENS</td><td>Al menos cada 2 años</td></tr><tr><td>🔥🔥🔥</td><td>Dimensiones de la interoperabilidad</td><td>Organizativa, semántica, técnica (+ temporal)</td></tr><tr><td>🔥🔥</td><td>Principios básicos del ENS</td><td>7 (art. 5)</td></tr><tr><td>🔥🔥</td><td>Requisitos mínimos del ENS</td><td>15 (art. 12.6)</td></tr><tr><td>🔥🔥</td><td>Grupos de medidas del Anexo II</td><td>org, op, mp (73 medidas)</td></tr><tr><td>🔥🔥</td><td>Cuándo se exige firma</td><td>Art. 11.2: 5 casos</td></tr><tr><td>🔥🔥</td><td>Guías CCN-STIC del ENS</td><td>Serie 800</td></tr><tr><td>🔥🔥</td><td>Normas vigentes</td><td>RD 311/2022 (ENS), RD 4/2010 (ENI), RD 203/2021 (Reglamento)</td></tr></tbody></table></div>
+</section>
+<section id="marco">
+<h2>1. Marco normativo y evolución</h2>
+<h3>La norma «del título del tema»: Ley 11/2007</h3><p>La <strong>Ley 11/2007, de 22 de junio, de acceso electrónico de los ciudadanos a los Servicios Públicos</strong> reconoció con rango de ley el <strong>derecho</strong> a relacionarse electrónicamente con la Administración y la obligación de esta de dotarse de medios. Está <strong>derogada</strong> por la Ley 39/2015 desde el <strong>2 de octubre de 2016</strong>.</p><div class="tabla-wrap"><table><thead><tr><th>Norma</th><th>Qué regula</th></tr></thead><tbody><tr><td><strong>Ley 39/2015</strong>, 1 oct.</td><td>Procedimiento Administrativo Común: relación de la Administración <em>con las personas</em> (ad extra)</td></tr><tr><td><strong>Ley 40/2015</strong>, 1 oct.</td><td>Régimen Jurídico del Sector Público: sede, portal, sello, archivo, ENI y ENS (art. 156)</td></tr><tr><td><strong>RD 203/2021</strong>, 30 mar.</td><td>Reglamento de actuación y funcionamiento del sector público por medios electrónicos. En vigor: 2 abril 2021</td></tr><tr><td><strong>RD 4/2010</strong>, 8 ene.</td><td>Esquema Nacional de Interoperabilidad (ENI)</td></tr><tr><td><strong>RD 311/2022</strong>, 3 may.</td><td>Esquema Nacional de Seguridad (ENS). Deroga el RD 3/2010</td></tr><tr><td><strong>RD 1112/2018</strong></td><td>Accesibilidad de sitios web y apps del sector público</td></tr><tr><td><strong>Rgto. (UE) 910/2014</strong> (eIDAS)</td><td>Identificación electrónica y servicios de confianza. Modificado por el Rgto. (UE) 2024/1183 (cartera europea de identidad digital)</td></tr><tr><td><strong>Rgto. (UE) 2024/903</strong></td><td>Europa Interoperable</td></tr><tr><td><strong>Ley 6/2020</strong></td><td>Servicios electrónicos de confianza (sustituye a la Ley 59/2003 de firma)</td></tr></tbody></table></div><div class="truco">
+<strong class="t">🧠 Truco: «39 fuera, 40 dentro»</strong>
+La <strong>39</strong> mira hacia <strong>fuera</strong> (ciudadanos: registro, notificación, firma). La <strong>40</strong> mira hacia <strong>dentro</strong> (organización: sede, sello, archivo, ENI/ENS).
+</div><div class="truco">
+<strong class="t">🧠 Truco: «4 es I, 311 es S»</strong>
+<strong>RD 4/2010</strong> → <strong>I</strong>nteroperabilidad. <strong>RD 311/2022</strong> → <strong>S</strong>eguridad. Por antigüedad: ENI (2010), Reglamento (2021), ENS actual (2022).
+</div><div class="note"><strong>NIS2:</strong> según las fuentes consultadas de noviembre de 2026, la Directiva (UE) 2022/2555 seguía sin transponerse en España (anteproyecto de Ley de Coordinación y Gobernanza de la Ciberseguridad). Compruébalo antes del examen.</div>
+</section>
+<section id="derechos">
+<h2>2. Acceso electrónico: derechos y sujetos obligados</h2>
+<h3>Derechos de las personas <span class="badge">art. 13 Ley 39/2015</span></h3><ul><li>Comunicarse a través del <strong>Punto de Acceso General electrónico</strong>.</li><li>Ser <strong>asistidos</strong> en el uso de medios electrónicos.</li><li>Usar las lenguas oficiales.</li><li>Acceder a información pública, archivos y registros.</li><li>Ser tratados con respeto y deferencia.</li><li>Exigir responsabilidades.</li><li><strong>Obtener y utilizar medios de identificación y firma</strong>.</li><li>Protección de datos, seguridad y confidencialidad.</li></ul><h3>Obligados a relacionarse electrónicamente <span class="badge">art. 14.2</span> <span class="badge fire">🔥 Muy preguntado</span></h3><ul><li><strong>P</strong>ersonas jurídicas.</li><li><strong>E</strong>ntidades sin personalidad jurídica.</li><li>Profesionales con <strong>C</strong>olegiación obligatoria, en el ejercicio de esa actividad (incluidos notarios y registradores).</li><li><strong>R</strong>epresentantes de un interesado obligado.</li><li><strong>E</strong>mpleados públicos, por razón de su condición.</li></ul><div class="truco">
+<strong class="t">🧠 Truco: «PECRE»</strong>
+<strong>P</strong>ersonas jurídicas · <strong>E</strong>ntidades sin personalidad · <strong>C</strong>olegiados · <strong>R</strong>epresentantes de obligados · <strong>E</strong>mpleados públicos.
+</div><div class="trampa"><strong>⚠ Trampa típica:</strong> Las <strong>personas físicas</strong> (también los <strong>autónomos</strong> no colegiados) <strong>no</strong> están obligadas por defecto: eligen y pueden cambiar de medio en cualquier momento. Por reglamento se puede obligar a ciertos colectivos (art. 14.3).</div><h3>Asistencia <span class="badge">art. 12</span></h3><ul><li>Para <strong>no obligados</strong> que lo soliciten, especialmente en identificación, firma, presentación en registro y copias auténticas.</li><li>Si no tienen medios, un <strong>funcionario habilitado</strong> puede identificar o firmar por ellos, con identificación y <strong>consentimiento expreso</strong>.</li><li>La asistencia presencial se presta en las <strong>Oficinas de Asistencia en Materia de Registros (OAMR)</strong>.</li></ul>
+</section>
+<section id="identificacion">
+<h2>3. Identificación y firma electrónica</h2>
+<h3>Del interesado <span class="badge">arts. 9, 10 y 11 Ley 39/2015</span></h3><div class="tabla-wrap"><table><thead><tr><th></th><th>Identificación (art. 9)</th><th>Firma (art. 10)</th></tr></thead><tbody><tr><td>a)</td><td>Certificado <strong>cualificado de firma</strong></td><td>Firma <strong>cualificada y avanzada</strong> basada en certificado cualificado</td></tr><tr><td>b)</td><td>Certificado <strong>cualificado de sello</strong></td><td><strong>Sello</strong> cualificado y avanzado basado en certificado cualificado</td></tr><tr><td>c)</td><td>Otro sistema que la Administración considere válido (p. ej., clave concertada), con <strong>registro previo</strong></td><td>Otro sistema que la Administración considere válido, con <strong>registro previo</strong></td></tr></tbody></table></div><h3>¿Cuándo es obligatoria la firma? <span class="badge">art. 11.2</span> <span class="badge fire">🔥 Muy preguntado</span></h3><p>En general <strong>basta identificarse</strong>. La firma solo se exige para:</p><ul><li>Formular <strong>solicitudes</strong>.</li><li>Presentar <strong>declaraciones</strong> responsables o comunicaciones.</li><li>Interponer <strong>recursos</strong>.</li><li><strong>Desistir</strong> de acciones.</li><li><strong>Renunciar</strong> a derechos.</li></ul><div class="truco">
+<strong class="t">🧠 Truco: «So-De-Re-De-Re»</strong>
+<strong>So</strong>licitudes · <strong>De</strong>claraciones · <strong>Re</strong>cursos · <strong>De</strong>sistir · <strong>Re</strong>nunciar.
+</div><h3>De la Administración <span class="badge">arts. 38 a 45 Ley 40/2015</span></h3><div class="tabla-wrap"><table><thead><tr><th>Actuación</th><th>Sistema</th></tr></thead><tbody><tr><td>Identificar la sede electrónica (art. 38)</td><td>Certificados reconocidos o cualificados de autenticación de sitio web o medio equivalente</td></tr><tr><td>Identificar a la Administración (art. 40)</td><td>Sello electrónico basado en certificado reconocido o cualificado</td></tr><tr><td>Actuación administrativa automatizada (art. 42)</td><td><strong>Sello electrónico</strong> o <strong>CSV</strong> (Código Seguro de Verificación)</td></tr><tr><td>Personal al servicio de la Administración (art. 43)</td><td>Firma electrónica del titular del órgano o empleado público</td></tr></tbody></table></div><div class="note"><strong>Actuación administrativa automatizada</strong> (art. 41 Ley 40/2015): la realizada íntegramente por medios electrónicos, <strong>sin intervención directa de un empleado público</strong>.</div><h3>Herramientas comunes</h3><div class="tabla-wrap"><table><thead><tr><th>Herramienta</th><th>Para qué</th></tr></thead><tbody><tr><td><strong>Cl@ve</strong></td><td>Identificación y firma para ciudadanos</td></tr><tr><td><strong>@firma</strong></td><td>Plataforma de validación de certificados y firmas</td></tr><tr><td><strong>TS@</strong></td><td>Sellado de tiempo</td></tr><tr><td><strong>VALIDe</strong></td><td>Validación en línea de firmas y certificados</td></tr><tr><td><strong>Autofirma</strong></td><td>Aplicación cliente de firma</td></tr><tr><td><strong>Nodo eIDAS</strong></td><td>Reconocimiento de identidades de otros países de la UE</td></tr></tbody></table></div><div class="truco">
+<strong class="t">🧠 Truco: formatos de firma «X-C-P»</strong>
+<strong>X</strong>AdES → XML · <strong>C</strong>AdES → CMS (binario, cualquier fichero) · <strong>P</strong>AdES → PDF.
+</div>
+</section>
+<section id="sede">
+<h2>4. Sede electrónica, portal, PAGe y archivo</h2>
+<div class="tabla-wrap"><table><thead><tr><th>Concepto</th><th>Definición</th><th>Norma</th></tr></thead><tbody><tr><td><strong>Sede electrónica</strong></td><td>Dirección electrónica disponible a través de redes de telecomunicaciones, cuya titularidad corresponde a una Administración u organismo; en ella se hacen los trámites que requieren identificar a la Administración y, en su caso, al ciudadano</td><td>Art. 38 Ley 40; arts. 9-12 RD 203</td></tr><tr><td><strong>Sede electrónica asociada</strong></td><td>Creada a partir de una sede por razones técnicas y organizativas; es sede a todos los efectos</td><td>RD 203/2021</td></tr><tr><td><strong>Portal de internet</strong></td><td>Punto de acceso electrónico que da acceso a la información publicada y, en su caso, a la sede</td><td>Art. 39 Ley 40</td></tr><tr><td><strong>PAGe</strong></td><td>Punto de Acceso General electrónico; en su sede se aloja la <strong>DEHú</strong></td><td>RD 203/2021 (arts. 7 y 44)</td></tr><tr><td><strong>Carpeta Ciudadana</strong></td><td>Área personalizada del ciudadano en el PAGe</td><td>RD 203/2021</td></tr><tr><td><strong>Archivo electrónico único</strong></td><td>Documentos electrónicos de procedimientos <strong>finalizados</strong></td><td>Art. 17 Ley 39; art. 46 Ley 40</td></tr></tbody></table></div><div class="trampa"><strong>⚠ Trampa típica:</strong> El titular de la <strong>sede</strong> responde de la integridad, veracidad y actualización de su información y servicios. El <strong>archivo único</strong> es de procedimientos <em>finalizados</em>, no en tramitación.</div><h3>Apoderamientos <span class="badge">art. 6 Ley 39</span></h3><ul><li>Registro electrónico de apoderamientos en cada Administración territorial.</li><li>Tres tipos: <strong>general</strong> (cualquier Administración), ante <strong>una Administración u organismo</strong>, y para <strong>trámites concretos</strong>.</li><li>Validez máxima: <strong>5 años</strong>, revocable o prorrogable.</li><li><em>Apud acta</em>: comparecencia electrónica en sede o presencial en OAMR.</li></ul>
+</section>
+<section id="registros">
+<h2>5. Gestión electrónica: registros, documentos y plazos</h2>
+<h3>Registro Electrónico General <span class="badge">art. 16 Ley 39</span> <span class="badge fire">🔥 Muy preguntado</span></h3><ul><li>Cada Administración dispone de <strong>uno</strong>; los organismos pueden tener el suyo, interoperable.</li><li>Cada asiento: número, epígrafe, fecha y hora, interesado, órgano remitente y destinatario, referencia al contenido. Se emite <strong>recibo automático</strong>.</li><li>Se puede presentar en: <strong>registros electrónicos</strong> de cualquier sujeto del art. 2.1, <strong>Correos</strong>, <strong>representaciones diplomáticas u oficinas consulares</strong>, <strong>OAMR</strong> y otros que establezcan las normas.</li><li>Lo presentado en papel se <strong>digitaliza</strong> en la OAMR y los originales <strong>se devuelven</strong> (salvo excepciones).</li><li>Registros <strong>plenamente interoperables</strong>: se conectan mediante <strong>SIR</strong> y el modelo <strong>SICRES 4.0</strong>. Aplicaciones: <strong>GEISER</strong> y <strong>ORVE</strong>.</li></ul><div class="truco">
+<strong class="t">🧠 Truco: «abierto 24 horas, pero cuenta en hábiles»</strong>
+El registro electrónico admite documentos <strong>todos los días, 24 horas</strong> (art. 31). Lo presentado en día <strong>inhábil</strong> se entiende presentado en la <strong>primera hora del primer día hábil siguiente</strong>. Sábados, domingos y festivos son inhábiles.
+</div><div class="trampa"><strong>⚠ Trampa típica:</strong> Si un <strong>obligado</strong> presenta una solicitud en papel, se le requiere para <strong>subsanar</strong> presentándola electrónicamente, y la fecha válida es la de la <strong>subsanación</strong> (art. 68.4). Plazo general de subsanación: <strong>10 días</strong>.</div><h3>Documentos, copias y expediente</h3><ul><li>Documento administrativo electrónico válido (art. 26): información en soporte electrónico identificable, con <strong>datos de identificación</strong>, <strong>referencia temporal</strong>, <strong>metadatos mínimos</strong> y <strong>firmas</strong> que correspondan.</li><li>Copias auténticas (art. 27): tienen la misma validez y eficacia que el original.</li><li>No se exigen documentos que ya obren en la Administración o hayan sido elaborados por ella (art. 28): se consultan, por ejemplo, en la <strong>Plataforma de Intermediación de Datos</strong>.</li><li>Expediente (art. 70): formato <strong>electrónico</strong>, con documentos agregados y un <strong>índice numerado</strong>.</li></ul>
+</section>
+<section id="notificaciones">
+<h2>6. Notificaciones electrónicas</h2>
+<h3>Reglas generales <span class="badge">arts. 40-44 Ley 39</span> <span class="badge fire">🔥 Muy preguntado</span></h3><ul><li>Se practican <strong>preferentemente por medios electrónicos</strong>, y siempre así a los obligados (41.1).</li><li>Deben cursarse en <strong>10 días</strong> desde que se dicta el acto (40.2).</li><li>Cabe usar medios no electrónicos si hay comparecencia <strong>espontánea</strong> en la oficina, o si por eficacia es necesaria la <strong>entrega directa</strong> por un empleado público.</li><li><strong>Nunca</strong> electrónicas: las que incluyan elementos no convertibles a formato electrónico y <strong>medios de pago</strong> como cheques (41.2).</li><li><strong>Aviso</strong> al correo o dispositivo comunicado: su falta <strong>no invalida</strong> la notificación (41.6).</li><li>Si hay varios cauces, vale la fecha de la <strong>primera</strong> (41.7).</li></ul><h3>Notificación electrónica <span class="badge">art. 43</span></h3><ul><li>Por <strong>comparecencia en sede</strong>, por <strong>DEHú</strong> o por ambas.</li><li>Se entiende practicada <strong>al acceder</strong> al contenido.</li><li>Obligatoria o elegida: <strong>rechazada a los 10 días naturales</strong> sin acceder.</li><li>La obligación de notificar en plazo se cumple con la <strong>puesta a disposición</strong>.</li></ul><h3>En papel <span class="badge">arts. 42 y 44</span></h3><ul><li>En el domicilio puede recogerla cualquier persona <strong>mayor de 14 años</strong> que haga constar su identidad.</li><li>Segundo intento <strong>una sola vez</strong>, en hora distinta, dentro de los <strong>3 días</strong> siguientes.</li><li>Si el primero fue antes de las 15 h, el segundo después (y viceversa), con <strong>3 horas</strong> de diferencia mínima.</li><li>Si es infructuosa: anuncio en el <strong>BOE</strong>.</li></ul><div class="truco">
+<strong class="t">🧠 Truco: «10 para cursar, 10 para rechazar»</strong>
+<strong>10</strong> días para cursar · <strong>10 naturales</strong> para darla por rechazada. Papel: «<strong>14-3-15-3</strong>» (14 años, 3 días, frontera 15 h, 3 horas).
+</div><div class="trampa"><strong>⚠ Trampa típica:</strong> «10 días <strong>hábiles</strong>» es la respuesta falsa clásica para el rechazo electrónico. Son <strong>naturales</strong>.</div><div class="note">En la AGE, <strong>Notific@</strong> es la plataforma de envío de notificaciones y <strong>DEHú</strong> el buzón único donde el ciudadano las recibe.</div>
+</section>
+<section id="eni">
+<h2>7. Esquema Nacional de Interoperabilidad (ENI)</h2>
+<p>Regulado por el <strong>RD 4/2010</strong> (modificado, entre otros, en 2021 y 2024); previsto en el <span class="badge">art. 156.1 Ley 40/2015</span>. Comprende criterios y recomendaciones de <strong>seguridad, normalización y conservación</strong> de la información, los formatos y las aplicaciones.</p><div class="note"><strong>Interoperabilidad:</strong> capacidad de los sistemas de información, y de los procedimientos que soportan, de compartir datos y posibilitar el intercambio de información y conocimiento.</div><h3>Principios específicos <span class="badge">art. 4</span> <span class="badge fire">🔥 Muy preguntado</span></h3><ul><li>La interoperabilidad como <strong>cualidad integral</strong>.</li><li>Carácter <strong>multidimensional</strong>.</li><li>Enfoque de <strong>soluciones multilaterales</strong>.</li></ul><h3>Dimensiones</h3><div class="tabla-wrap"><table><thead><tr><th>Dimensión</th><th>Trata de…</th><th>Palabra clave</th></tr></thead><tbody><tr><td><strong>Organizativa</strong></td><td>Colaboración entre entidades y procesos</td><td>Servicios, inventarios</td></tr><tr><td><strong>Semántica</strong></td><td>Que la información se interprete automáticamente</td><td>Modelos de datos, CISE</td></tr><tr><td><strong>Técnica</strong></td><td>Relación entre sistemas TIC: interfaces, interconexión</td><td>Estándares, Red SARA</td></tr><tr><td><em>En el tiempo</em></td><td>Interacción entre distintas oleadas tecnológicas</td><td>Conservación</td></tr></tbody></table></div><div class="truco">
+<strong class="t">🧠 Truco: principios «I-M-M», dimensiones «OST + T»</strong>
+Principios: <strong>I</strong>ntegral, <strong>M</strong>ultidimensional, <strong>M</strong>ultilateral. Dimensiones: <strong>O</strong>rganizativa, <strong>S</strong>emántica, <strong>T</strong>écnica, y la del <strong>T</strong>iempo.
+</div><h3>Artículos que caen</h3><div class="tabla-wrap"><table><thead><tr><th>Art.</th><th>Contenido</th></tr></thead><tbody><tr><td>9</td><td>Inventarios: procedimientos y servicios (<strong>SIA</strong>) y órganos y oficinas (<strong>DIR3</strong>)</td></tr><tr><td>11</td><td><strong>Estándares abiertos</strong> y, de forma complementaria, de uso generalizado</td></tr><tr><td>13</td><td><strong>Red SARA</strong> como red de comunicaciones de las AAPP</td></tr><tr><td>14</td><td>Plan de direccionamiento</td></tr><tr><td>15</td><td><strong>Hora oficial</strong>: Real Instituto y Observatorio de la Armada</td></tr><tr><td>16</td><td>Licencias: se procura la <strong>EUPL</strong></td></tr><tr><td>17</td><td>Directorios de aplicaciones reutilizables (<strong>CTT</strong>)</td></tr><tr><td>18</td><td>Política de firma electrónica y de certificados</td></tr><tr><td>21-24</td><td>Recuperación, conservación, formatos y digitalización</td></tr><tr><td>29</td><td>Actualización permanente</td></tr></tbody></table></div><div class="note"><strong>Estándar abierto</strong> (anexo): público, gratuito o a un coste que no suponga dificultad de acceso, y cuyo uso no está condicionado al pago de derechos de propiedad intelectual o industrial.</div><div class="trampa"><strong>⚠ Trampa típica:</strong> El uso <em>exclusivo</em> de un estándar no abierto solo cabe cuando no exista un estándar abierto que cubra la funcionalidad, y solo mientras tanto.</div>
+</section>
+<section id="nti">
+<h2>8. Normas Técnicas de Interoperabilidad (NTI)</h2>
+<p>Desarrollan el ENI, son de <strong>obligado cumplimiento</strong>, se aprueban y publican mediante <strong>Resolución de Secretaría de Estado</strong> y suelen ir acompañadas de guías de aplicación. <span class="badge fire">🔥 Muy preguntado</span></p><div class="tabla-wrap"><table><thead><tr><th>NTI aprobada</th><th>Resolución</th></tr></thead><tbody><tr><td>Catálogo de estándares</td><td>3 oct. 2012</td></tr><tr><td>Documento electrónico</td><td>19 jul. 2011</td></tr><tr><td>Digitalización de documentos</td><td>19 jul. 2011</td></tr><tr><td>Expediente electrónico</td><td>19 jul. 2011</td></tr><tr><td>Política de firma y sellos electrónicos y de certificados de la Administración</td><td>27 oct. 2016</td></tr><tr><td>Protocolos de intermediación de datos</td><td>28 jun. 2012</td></tr><tr><td>Relación de modelos de datos</td><td>28 jun. 2012</td></tr><tr><td>Política de gestión de documentos electrónicos</td><td>28 jun. 2012</td></tr><tr><td>Requisitos de conexión a la Red de comunicaciones de las AAPP</td><td>19 jul. 2011</td></tr><tr><td>Procedimientos de copiado auténtico y conversión</td><td>19 jul. 2011</td></tr><tr><td>Modelo de datos para el intercambio de asientos entre entidades registrales</td><td>22 jul. 2021 (SICRES 4.0; la anterior es de 2011)</td></tr><tr><td>Reutilización de recursos de información</td><td>19 feb. 2013</td></tr></tbody></table></div><div class="truco">
+<strong class="t">🧠 Truco: las 12 en tres familias de 4</strong>
+<strong>Documentos</strong>: documento, expediente, digitalización, copiado. <strong>Datos</strong>: modelos de datos, intermediación, asientos registrales, reutilización. <strong>Reglas y red</strong>: estándares, firma, gestión documental, conexión.
+</div><div class="trampa"><strong>⚠ Trampa típica:</strong> La disposición adicional primera del ENI enumera <strong>más NTI de las aprobadas</strong> (p. ej., preservación, transferencia e ingreso, valoración y eliminación, plan de direccionamiento). Distingue «prevista» de «aprobada».</div><h3>Documento electrónico: componentes</h3><ul><li><strong>Contenido</strong>, <strong>firma electrónica</strong> (en su caso) y <strong>metadatos</strong>.</li><li>Metadatos mínimos: versión NTI, identificador, órgano, fecha de captura, <strong>origen</strong> (ciudadano o Administración), estado de elaboración, nombre de formato, tipo documental y tipo de firma.</li><li>Identificador: <code>ES_&lt;Órgano&gt;_&lt;AAAA&gt;_&lt;ID específico&gt;</code>, con el órgano codificado según <strong>DIR3</strong>.</li></ul><h3>Expediente electrónico: componentes</h3><ul><li><strong>Documentos</strong>, <strong>índice electrónico</strong>, <strong>firma del índice</strong> y <strong>metadatos</strong>.</li><li>El índice firmado garantiza la <strong>integridad</strong> y permite la recuperación.</li><li>Herramienta de gestión: <strong>InSide</strong>.</li></ul><div class="truco">
+<strong class="t">🧠 Truco: «Co-Fi-Me» y «DIFM»</strong>
+Documento = <strong>Co</strong>ntenido + <strong>Fi</strong>rma + <strong>Me</strong>tadatos. Expediente = <strong>D</strong>ocumentos + <strong>I</strong>ndice + <strong>F</strong>irma + <strong>M</strong>etadatos.
+</div><div class="note"><strong>Digitalización:</strong> resolución mínima de <strong>200 píxeles por pulgada</strong>, con imagen fiel e íntegra.</div>
+</section>
+<section id="ens">
+<h2>9. Esquema Nacional de Seguridad (ENS)</h2>
+<p><strong>RD 311/2022</strong>, previsto en el <span class="badge">art. 156.2 Ley 40/2015</span>. 41 artículos, 7 capítulos y 4 anexos.</p><h3>Ámbito <span class="badge">art. 2</span></h3><ul><li>Todo el <strong>sector público</strong>.</li><li>Sistemas que tratan <strong>información clasificada</strong>.</li><li><strong>Empresas privadas</strong> que presten servicios o provean soluciones al sector público (y su cadena de suministro cuando sea necesario).</li></ul><p>Los sistemas preexistentes tuvieron <strong>24 meses</strong> para adecuarse (hasta mayo de 2024).</p><h3>Los 7 principios básicos <span class="badge">art. 5</span> <span class="badge fire">🔥 Muy preguntado</span></h3><ul><li>Seguridad como <strong>proceso integral</strong>.</li><li>Gestión de la seguridad basada en los <strong>riesgos</strong>.</li><li><strong>Prevención, detección, respuesta y conservación</strong>.</li><li>Existencia de <strong>líneas de defensa</strong>.</li><li><strong>Vigilancia continua</strong>.</li><li><strong>Reevaluación periódica</strong>.</li><li><strong>Diferenciación de responsabilidades</strong>.</li></ul><div class="truco">
+<strong class="t">🧠 Truco: la frase de Inés</strong>
+«<strong>I</strong>nés <strong>R</strong>evisa <strong>P</strong>uertas, <strong>L</strong>laves, <strong>V</strong>entanas, <strong>R</strong>ejas y <strong>D</strong>espachos»: <strong>I</strong>ntegral, <strong>R</strong>iesgos, <strong>P</strong>revención, <strong>L</strong>íneas de defensa, <strong>V</strong>igilancia, <strong>R</strong>eevaluación, <strong>D</strong>iferenciación.
+</div><h3>Los 15 requisitos mínimos <span class="badge">art. 12.6</span></h3><p>Organización · análisis y gestión de riesgos · gestión de personal · profesionalidad · control de accesos · protección de instalaciones · adquisición de productos y servicios · mínimo privilegio · integridad y actualización · información almacenada y en tránsito · interconexión · registro de actividad y código dañino · incidentes · continuidad · mejora continua.</p><div class="trampa"><strong>⚠ Trampa típica:</strong> <em>Mínimo privilegio</em> o <em>continuidad de la actividad</em> son <strong>requisitos mínimos</strong>, no principios básicos.</div><h3>Roles <span class="badge">arts. 11 y 13</span> <span class="badge fire">🔥 Muy preguntado</span></h3><div class="tabla-wrap"><table><thead><tr><th>Responsable</th><th>Hace</th></tr></thead><tbody><tr><td>de la <strong>Información</strong></td><td>Determina los requisitos de la información</td></tr><tr><td>del <strong>Servicio</strong></td><td>Determina los requisitos de los servicios</td></tr><tr><td>de la <strong>Seguridad</strong></td><td>Decide cómo satisfacerlos, supervisa y reporta</td></tr><tr><td>del <strong>Sistema</strong></td><td>Implementa la seguridad y supervisa la operación diaria</td></tr></tbody></table></div><div class="note">El responsable de <strong>seguridad</strong> debe ser <strong>distinto</strong> del responsable del <strong>sistema</strong>, sin dependencia jerárquica (salvo excepciones justificadas con medidas compensatorias). En servicios externalizados se designa un <strong>POC</strong> (punto de contacto).</div><div class="truco">
+<strong class="t">🧠 Truco: qué, cómo y hacer</strong>
+<strong>Información</strong> y <strong>Servicio</strong> dicen <em>qué</em> hace falta; <strong>Seguridad</strong> decide <em>cómo</em>; <strong>Sistema</strong> lo <em>hace</em>.
+</div>
+</section>
+<section id="categorias">
+<h2>10. ENS: categorías, medidas, auditoría e incidentes</h2>
+<h3>Dimensiones <span class="badge">Anexo I</span> <span class="badge fire">🔥 Muy preguntado</span></h3><div class="tabla-wrap"><table><thead><tr><th>Sigla</th><th>Dimensión</th><th>Garantiza</th></tr></thead><tbody><tr><td>C</td><td>Confidencialidad</td><td>Solo acceden los autorizados</td></tr><tr><td>I</td><td>Integridad</td><td>No hay alteraciones no autorizadas</td></tr><tr><td>T</td><td>Trazabilidad</td><td>Se sabe quién hizo qué y cuándo</td></tr><tr><td>A</td><td>Autenticidad</td><td>La identidad u origen es el que se dice</td></tr><tr><td>D</td><td>Disponibilidad</td><td>Accesible cuando se necesita</td></tr></tbody></table></div><div class="truco">
+<strong class="t">🧠 Truco: «CITAD»</strong>
+Piensa en «<strong>CITA D</strong>»: <strong>C</strong>-<strong>I</strong>-<strong>T</strong>-<strong>A</strong>-<strong>D</strong>. El «no repudio» y la «fiabilidad» <strong>no</strong> son dimensiones del ENS.
+</div><h3>Niveles y categorías</h3><div class="tabla-wrap"><table><thead><tr><th>Perjuicio</th><th>Nivel de la dimensión</th><th>Categoría del sistema</th><th>Conformidad</th></tr></thead><tbody><tr><td>Limitado</td><td>BAJO</td><td>BÁSICA</td><td>Autoevaluación → declaración</td></tr><tr><td>Grave</td><td>MEDIO</td><td>MEDIA</td><td>Auditoría → certificación</td></tr><tr><td>Muy grave</td><td>ALTO</td><td>ALTA</td><td>Auditoría → certificación</td></tr></tbody></table></div><ul><li>La categoría la marca la dimensión <strong>más alta</strong>.</li><li><strong>Valoran</strong> las dimensiones los responsables de la información o servicio; <strong>determina la categoría</strong> el responsable de seguridad (art. 41).</li><li>La categoría se reevalúa <strong>anualmente</strong> o ante cambios significativos.</li></ul><div class="truco">
+<strong class="t">🧠 Truco: «nivel masculino, categoría femenina»</strong>
+Niv<strong>el</strong> → BAJ<strong>O</strong>, MEDI<strong>O</strong>, ALT<strong>O</strong>. Categorí<strong>a</strong> → BÁSIC<strong>A</strong>, MEDI<strong>A</strong>, ALT<strong>A</strong>. Con esto descartas opciones falsas.
+</div><h3>Anexo II: 73 medidas en 3 marcos <span class="badge fire">🔥 Muy preguntado</span></h3><div class="tabla-wrap"><table><thead><tr><th>Marco</th><th>N.º</th><th>Subgrupos</th></tr></thead><tbody><tr><td><strong>org</strong> Organizativo</td><td>4</td><td>política, normativa, procedimientos, autorización</td></tr><tr><td><strong>op</strong> Operacional</td><td>33</td><td>pl, acc, exp, ext, nub, cont, mon</td></tr><tr><td><strong>mp</strong> Medidas de protección</td><td>36</td><td>if, per, eq, com, si, sw, info, s</td></tr></tbody></table></div><div class="truco">
+<strong class="t">🧠 Truco: «4-33-36 = 73»</strong>
+Organizar son <strong>4</strong> cosas; operar, <strong>33</strong>; proteger, <strong>36</strong>.
+</div><ul><li><strong>Declaración de Aplicabilidad:</strong> relación de medidas seleccionadas, firmada por el <strong>responsable de la seguridad</strong> (art. 28).</li><li><strong>Medidas compensatorias:</strong> sustituyen a las del Anexo II si protegen igual o mejor, justificadas documentalmente.</li><li><strong>Perfiles de cumplimiento específicos:</strong> conjuntos de medidas para entidades o sectores concretos, validados por el CCN (art. 30).</li><li><strong>CPSTIC:</strong> catálogo del CCN de productos y servicios de seguridad.</li></ul><h3>Auditoría e informe <span class="badge">arts. 31-32</span></h3><ul><li>Ordinaria <strong>al menos cada 2 años</strong> (ampliable 3 meses por fuerza mayor); extraordinaria ante modificaciones sustanciales.</li><li>En categoría ALTA el responsable del sistema puede <strong>suspender</strong> temporalmente la operación según las deficiencias.</li><li>Informe del estado de la seguridad: la información la recoge la <strong>Comisión Sectorial de Administración Electrónica</strong>; el CCN articula los procedimientos (herramienta <strong>INES</strong>).</li></ul><h3>Incidentes <span class="badge">art. 33</span> <span class="badge fire">🔥 Muy preguntado</span></h3><div class="tabla-wrap"><table><thead><tr><th>Quién sufre el incidente</th><th>Notifica a</th></tr></thead><tbody><tr><td>Entidad del sector público (impacto significativo)</td><td><strong>CCN-CERT</strong></td></tr><tr><td>Empresa privada que presta servicios al sector público</td><td><strong>INCIBE-CERT</strong> (que lo pone en conocimiento del CCN-CERT)</td></tr><tr><td>Operador con incidencia en la Defensa Nacional</td><td>Su CSIRT de referencia, que informa a <strong>ESPDEF-CERT</strong></td></tr></tbody></table></div><h3>Instrucciones Técnicas de Seguridad (obligatorias)</h3><ul><li>Informe del estado de la seguridad.</li><li>Conformidad con el ENS.</li><li>Auditoría de la seguridad.</li><li>Notificación de incidentes.</li></ul>
+</section>
+<section id="ccnstic">
+<h2>11. Guías CCN-STIC serie 800</h2>
+<p>Las elabora el <strong>Centro Criptológico Nacional (CCN)</strong>, adscrito al CNI. La <strong>serie 800</strong> es la del ENS y se usa en las auditorías de seguridad. Son <strong>guías</strong>; lo de obligado cumplimiento son las <strong>Instrucciones Técnicas de Seguridad</strong>. <span class="badge fire">🔥 Muy preguntado</span></p><div class="tabla-wrap"><table><thead><tr><th>CCN-STIC</th><th>Tema</th></tr></thead><tbody><tr><td><strong>800</strong></td><td>Glosario de términos</td></tr><tr><td><strong>801</strong></td><td>Responsabilidades y funciones</td></tr><tr><td><strong>802</strong></td><td>Auditoría</td></tr><tr><td><strong>803</strong></td><td>Valoración de los sistemas</td></tr><tr><td><strong>804</strong></td><td>Implantación de las medidas</td></tr><tr><td><strong>805</strong></td><td>Política de seguridad</td></tr><tr><td><strong>806</strong></td><td>Plan de adecuación</td></tr><tr><td><strong>807</strong></td><td>Criptología de empleo</td></tr><tr><td><strong>808</strong></td><td>Verificación del cumplimiento</td></tr><tr><td><strong>809</strong></td><td>Declaración y certificación de conformidad</td></tr><tr><td>812</td><td>Entornos y aplicaciones web</td></tr><tr><td>814</td><td>Correo electrónico</td></tr><tr><td>815</td><td>Métricas e indicadores</td></tr><tr><td>817</td><td>Gestión de ciberincidentes</td></tr><tr><td>824</td><td>Informe del estado de la seguridad</td></tr><tr><td>825</td><td>ENS e ISO 27001</td></tr><tr><td>883</td><td>Implantación en Entidades Locales</td></tr></tbody></table></div><div class="truco">
+<strong class="t">🧠 Truco: 800-809, el ciclo de un proyecto</strong>
+<strong>G</strong>losario, <strong>R</strong>oles, <strong>A</strong>uditoría, <strong>V</strong>aloración, <strong>I</strong>mplantación, <strong>P</strong>olítica, <strong>P</strong>lan, <strong>C</strong>ripto, <strong>V</strong>erificación, <strong>C</strong>onformidad. Anclas: <strong>804 = implantar</strong>, <strong>806 = plan</strong>, <strong>809 = certificado</strong>.
+</div><h3>Series de guías</h3><p>000 políticas · 100 procedimientos · 200 normas · 300 instrucciones técnicas · 400 guías generales · 500 entornos Windows · 600 otros entornos · <strong>800 ENS</strong>.</p><h3>Herramientas del CCN</h3><div class="tabla-wrap"><table><thead><tr><th>Herramienta</th><th>Función</th></tr></thead><tbody><tr><td><strong>PILAR</strong></td><td>Análisis y gestión de riesgos (metodología <strong>MAGERIT</strong>)</td></tr><tr><td><strong>INES</strong></td><td>Informe del estado de la seguridad</td></tr><tr><td><strong>LUCIA</strong></td><td>Gestión de ciberincidentes</td></tr><tr><td><strong>CLARA</strong></td><td>Verificación de configuraciones de seguridad</td></tr><tr><td><strong>AMPARO</strong></td><td>Apoyo a la implantación y conformidad ENS</td></tr><tr><td><strong>CARMEN</strong></td><td>Detección de amenazas avanzadas (APT)</td></tr><tr><td><strong>GLORIA</strong></td><td>Gestión y correlación de eventos</td></tr></tbody></table></div><div class="truco">
+<strong class="t">🧠 Truco: herramientas</strong>
+<strong>PILAR</strong> sostiene los riesgos · <strong>INES</strong> informa · <strong>LUCIA</strong> da luz a los incidentes · <strong>CLARA</strong> aclara si la configuración está bien.
+</div>
+</section>
+<section id="cifras">
+<h2>12. Chuleta de cifras y siglas</h2>
+<div class="tabla-wrap"><table><thead><tr><th>Cifra</th><th>Qué es</th></tr></thead><tbody><tr><td>2 años</td><td>Auditoría ordinaria ENS</td></tr><tr><td>3 / 5</td><td>Categorías / dimensiones ENS</td></tr><tr><td>5</td><td>Casos de firma obligatoria; años máximos de un apoderamiento</td></tr><tr><td>7</td><td>Principios básicos ENS</td></tr><tr><td>10 días</td><td>Cursar notificación; subsanar; rechazo electrónico (naturales)</td></tr><tr><td>12</td><td>NTI aprobadas</td></tr><tr><td>14 años</td><td>Edad que debe superar quien recoge una notificación en el domicilio</td></tr><tr><td>15</td><td>Requisitos mínimos ENS</td></tr><tr><td>24 meses</td><td>Adecuación al ENS 2022</td></tr><tr><td>41</td><td>Artículos del ENS</td></tr><tr><td>73</td><td>Medidas del Anexo II</td></tr><tr><td>200 ppp</td><td>Resolución mínima de digitalización</td></tr></tbody></table></div><div class="tabla-wrap"><table><thead><tr><th>Sigla</th><th>Significado</th></tr></thead><tbody><tr><td><strong>SARA</strong></td><td>Sistemas de Aplicaciones y Redes para las Administraciones</td></tr><tr><td><strong>SIR</strong></td><td>Sistema de Interconexión de Registros</td></tr><tr><td><strong>SIA</strong></td><td>Sistema de Información Administrativa (procedimientos)</td></tr><tr><td><strong>DIR3</strong></td><td>Directorio Común de Unidades Orgánicas y Oficinas</td></tr><tr><td><strong>CTT</strong></td><td>Centro de Transferencia de Tecnología</td></tr><tr><td><strong>CISE</strong></td><td>Centro de Interoperabilidad Semántica</td></tr><tr><td><strong>DEHú</strong></td><td>Dirección Electrónica Habilitada única</td></tr><tr><td><strong>CSV</strong></td><td>Código Seguro de Verificación</td></tr><tr><td><strong>SCSP</strong></td><td>Sustitución de Certificados en Soporte Papel</td></tr></tbody></table></div>
+</section>
+<section id="test">
+<h2>13. Preguntas tipo test</h2>
+<p>Contesta antes de abrir cada una. Las marcadas con 🔥 son las que veo más probables.</p><details><summary>1. 🔥 ¿Quién está obligado a relacionarse electrónicamente en todo caso?</summary><ol class="op"><li>Cualquier persona física mayor de edad</li><li>Una entidad sin personalidad jurídica</li><li>Todo trabajador autónomo</li><li>Cualquier persona con certificado digital</li></ol><p><strong>Respuesta: b) Una entidad sin personalidad jurídica.</strong> Art. 14.2 b). Regla PECRE.</p></details><details><summary>2. 🔥 Una notificación electrónica obligatoria se entiende rechazada si no se accede en…</summary><ol class="op"><li>10 días hábiles</li><li>5 días naturales</li><li>15 días naturales</li><li>10 días naturales</li></ol><p><strong>Respuesta: d) 10 días naturales.</strong> Art. 43.2 Ley 39/2015.</p></details><details><summary>3. 🔥 ¿Cuál NO es una dimensión de seguridad del ENS?</summary><ol class="op"><li>No repudio</li><li>Trazabilidad</li><li>Autenticidad</li><li>Disponibilidad</li></ol><p><strong>Respuesta: a) No repudio.</strong> Son C, I, T, A, D.</p></details><details><summary>4. 🔥 ¿Cada cuánto se hace, como mínimo, la auditoría ordinaria del ENS?</summary><ol class="op"><li>Cada año</li><li>Cada 3 años</li><li>Cada 2 años</li><li>Cada 4 años</li></ol><p><strong>Respuesta: c) Cada 2 años.</strong> Art. 31.1 RD 311/2022.</p></details><details><summary>5. 🔥 ¿Qué norma regula actualmente el ENS?</summary><ol class="op"><li>Real Decreto 3/2010</li><li>Real Decreto 4/2010</li><li>Real Decreto 203/2021</li><li>Real Decreto 311/2022</li></ol><p><strong>Respuesta: d) Real Decreto 311/2022.</strong> El RD 3/2010 está derogado.</p></details><details><summary>6. 🔥 Según el art. 4 del RD 4/2010, es un principio específico de la interoperabilidad:</summary><ol class="op"><li>La diferenciación de responsabilidades</li><li>El enfoque de soluciones multilaterales</li><li>El mínimo privilegio</li><li>La vigilancia continua</li></ol><p><strong>Respuesta: b) El enfoque de soluciones multilaterales.</strong> I-M-M: integral, multidimensional, multilateral.</p></details><details><summary>7. 🔥 Un sistema tiene Confidencialidad MEDIO, Disponibilidad ALTO y el resto BAJO. Su categoría es:</summary><ol class="op"><li>MEDIA</li><li>BÁSICA</li><li>ALTA</li><li>La media de los niveles</li></ol><p><strong>Respuesta: c) ALTA.</strong> Manda la dimensión más alta.</p></details><details><summary>8. 🔥 ¿Para cuál de estas actuaciones es obligatoria la firma?</summary><ol class="op"><li>Interponer un recurso</li><li>Consultar el estado de un expediente</li><li>Obtener información sobre un trámite</li><li>Solicitar cita en una oficina</li></ol><p><strong>Respuesta: a) Interponer un recurso.</strong> Art. 11.2.</p></details><details><summary>9. 🔥 ¿Qué se requiere a un sistema de categoría BÁSICA para declarar su conformidad?</summary><ol class="op"><li>Una auditoría de certificación obligatoria</li><li>Una autoevaluación</li><li>Un informe favorable de INCIBE</li><li>Nada</li></ol><p><strong>Respuesta: b) Una autoevaluación.</strong> Puede certificarse voluntariamente (art. 38).</p></details><details><summary>10. 🔥 ¿Quién determina la categoría de seguridad del sistema?</summary><ol class="op"><li>El responsable del sistema</li><li>El responsable de la información</li><li>El CCN</li><li>El responsable de la seguridad</li></ol><p><strong>Respuesta: d) El responsable de la seguridad.</strong> Art. 41.2.</p></details><details><summary>11. 🔥 ¿Cuántos principios básicos enumera el art. 5 del ENS?</summary><ol class="op"><li>7</li><li>5</li><li>6</li><li>15</li></ol><p><strong>Respuesta: a) 7.</strong> 15 son los requisitos mínimos.</p></details><details><summary>12. 🔥 ¿Cuál es un requisito mínimo (no un principio básico) del ENS?</summary><ol class="op"><li>Existencia de líneas de defensa</li><li>Vigilancia continua</li><li>Mínimo privilegio</li><li>Diferenciación de responsabilidades</li></ol><p><strong>Respuesta: c) Mínimo privilegio.</strong> Art. 12.6 h).</p></details><details><summary>13. 🔥 ¿Qué serie de guías CCN-STIC se dedica al ENS?</summary><ol class="op"><li>Serie 400</li><li>Serie 500</li><li>Serie 100</li><li>Serie 800</li></ol><p><strong>Respuesta: d) Serie 800.</strong> Disposición adicional segunda del RD 311/2022.</p></details><details><summary>14. ¿Qué guía CCN-STIC trata la implantación de las medidas del ENS?</summary><ol class="op"><li>CCN-STIC 801</li><li>CCN-STIC 804</li><li>CCN-STIC 806</li><li>CCN-STIC 817</li></ol><p><strong>Respuesta: b) CCN-STIC 804.</strong> La 806 es el plan de adecuación.</p></details><details><summary>15. 🔥 La dimensión de la interoperabilidad que permite interpretar automáticamente la información es la…</summary><ol class="op"><li>Técnica</li><li>Organizativa</li><li>Semántica</li><li>Temporal</li></ol><p><strong>Respuesta: c) Semántica.</strong> Anexo del ENI.</p></details><details><summary>16. 🔥 ¿Cuál es la red de comunicaciones de las Administraciones públicas españolas?</summary><ol class="op"><li>Red SARA</li><li>RedIRIS</li><li>Red TESTA</li><li>Internet2</li></ol><p><strong>Respuesta: a) Red SARA.</strong> Art. 13 ENI. TESTA es la red europea; RedIRIS, la académica.</p></details><details><summary>17. ¿Con qué organismo se sincroniza la hora oficial según el ENI?</summary><ol class="op"><li>Centro Criptológico Nacional</li><li>Real Instituto y Observatorio de la Armada</li><li>Instituto Geográfico Nacional</li><li>FNMT-RCM</li></ol><p><strong>Respuesta: b) Real Instituto y Observatorio de la Armada.</strong> Art. 15 ENI.</p></details><details><summary>18. 🔥 ¿Cómo se aprueban las Normas Técnicas de Interoperabilidad?</summary><ol class="op"><li>Por Ley ordinaria</li><li>Por Real Decreto-ley</li><li>Por Acuerdo del CCN</li><li>Por Resolución de Secretaría de Estado</li></ol><p><strong>Respuesta: d) Por Resolución de Secretaría de Estado.</strong> Disposición adicional primera del ENI.</p></details><details><summary>19. ¿Qué modelo de datos usa el intercambio de asientos registrales vigente?</summary><ol class="op"><li>SICRES 4.0</li><li>SCSP 3.0</li><li>SICRES 2.0</li><li>e-EMGDE</li></ol><p><strong>Respuesta: a) SICRES 4.0.</strong> Resolución de 22 de julio de 2021.</p></details><details><summary>20. 🔥 ¿Qué componentes forman un expediente electrónico según la NTI?</summary><ol class="op"><li>Solo documentos y firmas</li><li>Contenido, sello de tiempo y CSV</li><li>Documentos, índice, firma del índice y metadatos</li><li>Documentos y asiento registral</li></ol><p><strong>Respuesta: c) Documentos, índice, firma del índice y metadatos.</strong> Regla DIFM.</p></details><details><summary>21. Resolución mínima de digitalización según la NTI:</summary><ol class="op"><li>100 ppp</li><li>150 ppp</li><li>600 ppp</li><li>200 ppp</li></ol><p><strong>Respuesta: d) 200 ppp.</strong> NTI de Digitalización de documentos.</p></details><details><summary>22. 🔥 En una actuación administrativa automatizada puede usarse como firma:</summary><ol class="op"><li>Firma manuscrita digitalizada</li><li>Sello electrónico o Código Seguro de Verificación</li><li>Cl@ve del ciudadano</li><li>Certificado de representante</li></ol><p><strong>Respuesta: b) Sello electrónico o Código Seguro de Verificación.</strong> Art. 42 Ley 40/2015.</p></details><details><summary>23. Validez máxima de un poder inscrito en el registro de apoderamientos:</summary><ol class="op"><li>1 año</li><li>4 años</li><li>5 años</li><li>Indefinida</li></ol><p><strong>Respuesta: c) 5 años.</strong> Art. 6.6 Ley 39/2015.</p></details><details><summary>24. 🔥 Un documento se presenta en el registro electrónico un domingo. Se entiende presentado:</summary><ol class="op"><li>En la primera hora del primer día hábil siguiente</li><li>El mismo domingo, y el plazo corre desde entonces</li><li>El viernes anterior</li><li>No se admite</li></ol><p><strong>Respuesta: a) En la primera hora del primer día hábil siguiente.</strong> Art. 31 Ley 39/2015.</p></details><details><summary>25. ¿Qué ocurre si no se envía el aviso de puesta a disposición de la notificación?</summary><ol class="op"><li>La notificación es nula</li><li>La notificación sigue siendo válida</li><li>Se suspende el plazo</li><li>Debe notificarse en papel</li></ol><p><strong>Respuesta: b) La notificación sigue siendo válida.</strong> Art. 41.6.</p></details><details><summary>26. ¿Cuál de estas notificaciones NO puede hacerse electrónicamente?</summary><ol class="op"><li>La dirigida a una sociedad limitada</li><li>La de una resolución sancionadora</li><li>La dirigida a un colegiado</li><li>La que incluye un cheque como medio de pago</li></ol><p><strong>Respuesta: d) La que incluye un cheque como medio de pago.</strong> Art. 41.2.</p></details><details><summary>27. 🔥 Una empresa privada proveedora del sector público notifica un incidente ENS a:</summary><ol class="op"><li>INCIBE-CERT</li><li>ESPDEF-CERT</li><li>Solo a la AEPD</li><li>El Ministerio del Interior</li></ol><p><strong>Respuesta: a) INCIBE-CERT.</strong> Art. 33.7. Si hay datos personales, además se aplica el RGPD.</p></details><details><summary>28. ¿Qué documento recoge las medidas de seguridad seleccionadas?</summary><ol class="op"><li>Declaración de Conformidad</li><li>Plan de continuidad</li><li>Declaración de Aplicabilidad</li><li>Informe INES</li></ol><p><strong>Respuesta: c) Declaración de Aplicabilidad.</strong> Art. 28.2.</p></details><details><summary>29. ¿En cuántos marcos agrupa el Anexo II sus medidas?</summary><ol class="op"><li>2: técnicas y organizativas</li><li>4: físicas, lógicas, legales y organizativas</li><li>5, uno por dimensión</li><li>3: organizativo, operacional y de protección</li></ol><p><strong>Respuesta: d) 3: organizativo, operacional y de protección.</strong> org, op, mp.</p></details><details><summary>30. ¿Qué herramienta del CCN se usa para analizar riesgos?</summary><ol class="op"><li>LUCIA</li><li>PILAR</li><li>INES</li><li>CARMEN</li></ol><p><strong>Respuesta: b) PILAR.</strong> Basada en MAGERIT.</p></details>
+</section>
+<section id="articulos">
+<h2>14. Artículos que conviene saber de memoria</h2>
+<div class="articulo"><h3>Art. 11 Ley 39/2015</h3><ol><li>Con carácter general, para realizar cualquier actuación prevista en el procedimiento administrativo, será suficiente con que los interesados acrediten previamente su identidad a través de cualquiera de los medios de identificación previstos en esta Ley.</li><li>Las Administraciones Públicas sólo requerirán a los interesados el uso obligatorio de firma para:<ol class="letras"><li>Formular solicitudes.</li><li>Presentar declaraciones responsables o comunicaciones.</li><li>Interponer recursos.</li><li>Desistir de acciones.</li><li>Renunciar a derechos.</li></ol></li></ol></div><div class="articulo"><h3>Art. 14 Ley 39/2015 (apartados 1 y 2)</h3><ol><li>Las personas físicas podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, salvo que estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas. El medio elegido por la persona para comunicarse con las Administraciones Públicas podrá ser modificado por aquella en cualquier momento.</li><li>En todo caso, estarán obligados a relacionarse a través de medios electrónicos con las Administraciones Públicas para la realización de cualquier trámite de un procedimiento administrativo, al menos, los siguientes sujetos:<ol class="letras"><li>Las personas jurídicas.</li><li>Las entidades sin personalidad jurídica.</li><li>Quienes ejerzan una actividad profesional para la que se requiera colegiación obligatoria, para los trámites y actuaciones que realicen con las Administraciones Públicas en ejercicio de dicha actividad profesional. En todo caso, dentro de este colectivo se entenderán incluidos los notarios y registradores de la propiedad y mercantiles.</li><li>Quienes representen a un interesado que esté obligado a relacionarse electrónicamente con la Administración.</li><li>Los empleados de las Administraciones Públicas para los trámites y actuaciones que realicen con ellas por razón de su condición de empleado público, en la forma en que se determine reglamentariamente por cada Administración.</li></ol></li></ol></div><div class="articulo"><h3>Art. 17.1 Ley 39/2015</h3><p>Cada Administración deberá mantener un archivo electrónico único de los documentos electrónicos que correspondan a procedimientos finalizados, en los términos establecidos en la normativa reguladora aplicable.</p></div><div class="articulo"><h3>Art. 5 RD 311/2022 (principios básicos)</h3><p>En materia de seguridad de la información deberán tenerse en cuenta los siguientes principios básicos:</p><ol class="letras"><li>Seguridad como proceso integral.</li><li>Gestión de la seguridad basada en los riesgos.</li><li>Prevención, detección, respuesta y conservación.</li><li>Existencia de líneas de defensa.</li><li>Vigilancia continua.</li><li>Reevaluación periódica.</li><li>Diferenciación de responsabilidades.</li></ol></div><div class="articulo"><h3>Art. 40.2 RD 311/2022</h3><p>La determinación de la categoría de seguridad se efectuará en función de la valoración del impacto que tendría un incidente que afectase a la seguridad de la información o de los servicios con perjuicio para la disponibilidad, autenticidad, integridad, confidencialidad o trazabilidad, siguiendo el procedimiento descrito en el anexo I.</p></div><div class="articulo"><h3>Art. 4 RD 4/2010 (principios específicos)</h3><ol class="letras"><li>La interoperabilidad como cualidad integral.</li><li>Carácter multidimensional de la interoperabilidad.</li><li>Enfoque de soluciones multilaterales.</li></ol></div>
+</section>
+<footer>Administración electrónica: acceso, gestión de procedimientos, ENS, ENI, CCN-STIC y NTI</footer>
+</div>
+</body>
+</html>

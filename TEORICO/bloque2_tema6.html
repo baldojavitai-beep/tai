@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUNDAMENTOS DE INTELIGENCIA ARTIFICIAL · BI · OLTP Y OLAP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --card: #ffffff;
+  --text: #22252b;
+  --muted: #5d6470;
+  --accent: #8a1c2b;
+  --accent-soft: #f4e6e8;
+  --line: #e3e0d8;
+  --quote: #faf8f3;
+  --ok: #1f7a45;
+  --ok-soft: #e3f3ea;
+  --ko: #b3261e;
+  --ko-soft: #fbe7e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181b;
+    --card: #1f2125;
+    --text: #e8e6e1;
+    --muted: #a3a8b1;
+    --accent: #e08a97;
+    --accent-soft: #33252a;
+    --line: #34363c;
+    --quote: #25272c;
+    --ok: #6fd09a;
+    --ok-soft: #1c3226;
+    --ko: #f08a82;
+    --ko-soft: #3a2220;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", Tahoma, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+header.hero {
+  padding: 40px 0 24px;
+  border-bottom: 3px solid var(--accent);
+  margin-bottom: 24px;
+}
+.kicker {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: .85rem;
+}
+h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; }
+.sub { margin: 0; color: var(--muted); font-size: 1rem; }
+
+nav.toc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+nav.toc strong { display: block; margin-bottom: 8px; }
+nav.toc ol {
+  margin: 0; padding-left: 1.3em;
+  columns: 2 260px; column-gap: 32px;
+}
+nav.toc li { margin: 2px 0; break-inside: avoid; }
+a { color: var(--accent); text-underline-offset: 3px; }
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  scroll-margin-top: 12px;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+h3 { margin: 22px 0 6px; font-size: 1.15rem; }
+h3 small { display: block; font-weight: 400; color: var(--muted); font-size: .9rem; }
+p { margin: 8px 0; }
+ul { margin: 8px 0; padding-left: 1.3em; }
+li { margin: 6px 0; }
+.note {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: .85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.articulo {
+  background: var(--quote);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.articulo h3 { margin-top: 0; color: var(--accent); }
+.articulo ol { margin: 8px 0; padding-left: 1.5em; }
+.articulo ol.letras { list-style: lower-alpha; }
+.articulo li { margin: 8px 0; }
+.tabla-wrap { overflow-x: auto; margin: 12px 0; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--accent-soft); color: var(--accent); }
+footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 32px; }
+
+/* ---------- Test de práctica ---------- */
+.test-bar {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 12px 0 8px;
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+  font-size: 1rem;
+}
+.test-bar .cifra { font-weight: 700; }
+.test-bar .ok-t { color: var(--ok); }
+.test-bar .ko-t { color: var(--ko); }
+.test-bar button.reiniciar {
+  margin-left: auto;
+  font: inherit; font-size: .95rem;
+  background: var(--accent); color: #fff;
+  border: 0; border-radius: 8px; padding: 6px 14px; cursor: pointer;
+}
+@media (prefers-color-scheme: dark) { .test-bar button.reiniciar { color: #17181b; } }
+.preg {
+  background: var(--quote);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.preg .num { color: var(--accent); font-weight: 700; margin-right: 6px; }
+.preg .enun { margin: 0 0 10px; font-weight: 700; }
+.opciones { display: grid; gap: 8px; }
+button.op {
+  display: flex; gap: 10px; align-items: flex-start;
+  width: 100%; text-align: left;
+  font: inherit; font-size: 1rem; line-height: 1.5;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+button.op:hover:not(:disabled) { border-color: var(--accent); }
+button.op:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button.op .letra { font-weight: 700; color: var(--accent); min-width: 1.4em; }
+button.op:disabled { cursor: default; }
+button.op.correcta { background: var(--ok-soft); border-color: var(--ok); }
+button.op.incorrecta { background: var(--ko-soft); border-color: var(--ko); }
+.explica {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.preg.resuelta .explica { display: block; }
+.resultado-final {
+  display: none;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.resultado-final.visible { display: block; }
+
+@media (max-width: 600px) {
+  body { font-size: 1.05rem; }
+  section { padding: 16px; }
+  header.hero { padding-top: 24px; }
+}
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  section, nav.toc, .articulo, .preg { border-color: #ccc; break-inside: avoid; }
+  .test-bar { position: static; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Reglamento (UE) 2024/1689 · RGPD · Inteligencia de negocio · OLTP / OLAP</p>
+  <h1>FUNDAMENTOS DE INTELIGENCIA ARTIFICIAL, TECNOLOGÍAS ASOCIADAS Y ÁREAS DE APLICACIÓN. USO RESPONSABLE Y RIESGOS. INTELIGENCIA DE NEGOCIO Y CUADROS DE MANDO. OLTP Y OLAP</h1>
+  <p class="sub">Resumen de estudio, textos clave y test de práctica · Técnico Auxiliar de Informática (AGE)</p>
+</header>
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol>
+    <li><a href="#fundamentos">Fundamentos de la inteligencia artificial</a></li>
+    <li><a href="#ml">Aprendizaje automático (machine learning)</a></li>
+    <li><a href="#dl">Redes neuronales, deep learning e IA generativa</a></li>
+    <li><a href="#otras">Otras tecnologías asociadas</a></li>
+    <li><a href="#aplicaciones">Áreas de aplicación</a></li>
+    <li><a href="#etica">Uso responsable y ética de la IA</a></li>
+    <li><a href="#riesgos">Riesgos de la IA</a></li>
+    <li><a href="#normativa">Marco normativo: Reglamento europeo de IA</a></li>
+    <li><a href="#bi">Inteligencia de negocio (BI)</a></li>
+    <li><a href="#dw">Almacén de datos y modelo dimensional</a></li>
+    <li><a href="#cuadros">Cuadros de mando e indicadores</a></li>
+    <li><a href="#oltp-olap">OLTP y OLAP</a></li>
+    <li><a href="#cifras">Cifras y fechas clave</a></li>
+    <li><a href="#trampas">Trampas típicas de examen</a></li>
+    <li><a href="#textos">Textos y definiciones clave</a></li>
+    <li><a href="#test">Test de práctica (60 preguntas)</a></li>
+  </ol>
+</nav>
+
+<section id="fundamentos">
+  <h2>1. Fundamentos de la inteligencia artificial</h2>
+  <p>La <strong>inteligencia artificial (IA)</strong> es la disciplina que estudia cómo construir sistemas capaces de realizar tareas que, hechas por personas, requieren inteligencia: percibir, razonar, aprender, decidir, comunicarse o actuar sobre un entorno.</p>
+
+  <h3>Definición legal <small>art. 3.1 del Reglamento (UE) 2024/1689</small></h3>
+  <ul>
+    <li><strong>Sistema de IA:</strong> sistema basado en una máquina, diseñado para funcionar con distintos <strong>niveles de autonomía</strong>, que puede mostrar <strong>capacidad de adaptación</strong> tras el despliegue y que, para objetivos explícitos o implícitos, <strong>infiere</strong> de la información de entrada cómo generar resultados (<strong>predicciones, contenidos, recomendaciones o decisiones</strong>) que pueden influir en entornos físicos o virtuales.</li>
+    <li>La palabra clave es <strong>inferencia</strong>: lo que distingue a un sistema de IA del software tradicional, que ejecuta reglas fijadas por el programador.</li>
+  </ul>
+
+  <h3>Hitos históricos</h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Año</th><th>Hito</th></tr></thead>
+    <tbody>
+      <tr><td>1943</td><td>McCulloch y Pitts proponen el modelo matemático de la neurona artificial</td></tr>
+      <tr><td>1950</td><td><strong>Alan Turing</strong> publica «Computing Machinery and Intelligence» y plantea el <strong>test de Turing</strong> (juego de imitación)</td></tr>
+      <tr><td>1956</td><td><strong>Conferencia de Dartmouth</strong>: <strong>John McCarthy</strong> acuña el término «inteligencia artificial»</td></tr>
+      <tr><td>1958</td><td>Rosenblatt presenta el <strong>perceptrón</strong></td></tr>
+      <tr><td>Años 70 y finales de los 80</td><td>Los <strong>«inviernos de la IA»</strong>: caída de la inversión y del interés por expectativas incumplidas</td></tr>
+      <tr><td>Años 80</td><td>Auge de los <strong>sistemas expertos</strong></td></tr>
+      <tr><td>1997</td><td>Deep Blue (IBM) derrota a Kaspárov al ajedrez</td></tr>
+      <tr><td>2012</td><td>AlexNet gana ImageNet: despegue del <strong>aprendizaje profundo</strong> (deep learning)</td></tr>
+      <tr><td>2014</td><td>Goodfellow presenta las <strong>redes generativas adversarias (GAN)</strong></td></tr>
+      <tr><td>2017</td><td>Artículo «Attention Is All You Need»: arquitectura <strong>Transformer</strong></td></tr>
+      <tr><td>2022 en adelante</td><td>Popularización de la <strong>IA generativa</strong> y de los grandes modelos de lenguaje (LLM)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Tipos de IA según su alcance</h3>
+  <ul>
+    <li><strong>IA estrecha o débil (ANI):</strong> resuelve tareas concretas. <strong>Es la única que existe hoy</strong> (incluidos los LLM).</li>
+    <li><strong>IA general o fuerte (AGI):</strong> capacidad cognitiva comparable a la humana en cualquier tarea. Hipotética.</li>
+    <li><strong>Superinteligencia (ASI):</strong> supera ampliamente al ser humano. Hipotética.</li>
+  </ul>
+
+  <h3>Enfoques</h3>
+  <ul>
+    <li><strong>IA simbólica (clásica):</strong> representa el conocimiento con <strong>reglas, lógica y ontologías</strong>. Ejemplos: sistemas expertos, motores de reglas, búsqueda heurística.</li>
+    <li><strong>IA conexionista (subsimbólica):</strong> el conocimiento se codifica en los <strong>pesos de redes neuronales</strong> ajustados con datos.</li>
+    <li><strong>Enfoques híbridos (neurosimbólicos):</strong> combinan ambos.</li>
+  </ul>
+
+  <h3>Sistemas expertos</h3>
+  <ul>
+    <li><strong>Componentes:</strong> base de conocimiento (reglas y hechos), <strong>motor de inferencia</strong>, base de hechos o memoria de trabajo, módulo de explicación e interfaz de usuario.</li>
+    <li><strong>Encadenamiento hacia delante</strong> (forward chaining): parte de los hechos y llega a conclusiones (dirigido por datos). <strong>Encadenamiento hacia atrás</strong> (backward chaining): parte de una hipótesis y busca hechos que la confirmen (dirigido por objetivos).</li>
+  </ul>
+
+  <h3>Búsqueda y agentes</h3>
+  <ul>
+    <li><strong>Búsqueda no informada:</strong> en anchura, en profundidad. <strong>Búsqueda informada:</strong> usa heurísticas (<strong>A*</strong>, voraz).</li>
+    <li><strong>Juegos:</strong> algoritmo <strong>minimax</strong> con <strong>poda alfa-beta</strong>.</li>
+    <li><strong>Agente inteligente:</strong> entidad que percibe su entorno mediante sensores y actúa sobre él mediante actuadores para alcanzar objetivos. Se habla de sistemas <strong>multiagente</strong> cuando varios cooperan o compiten.</li>
+  </ul>
+  <div class="note"><strong>Para el examen:</strong> Turing (1950, test) ≠ McCarthy (1956, nombre «IA»). Toda la IA existente es <strong>débil o estrecha</strong>.</div>
+</section>
+
+<section id="ml">
+  <h2>2. Aprendizaje automático (machine learning)</h2>
+  <p>El <strong>aprendizaje automático</strong> es la rama de la IA en la que el sistema <strong>aprende patrones a partir de datos</strong> en lugar de ser programado con reglas explícitas.</p>
+
+  <h3>Paradigmas de aprendizaje</h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Tipo</th><th>Datos</th><th>Tareas y algoritmos típicos</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Supervisado</strong></td><td>Ejemplos con <strong>etiqueta</strong> (entrada + salida esperada)</td><td><strong>Clasificación</strong> (spam / no spam) y <strong>regresión</strong> (predecir un valor). Regresión lineal y logística, árboles de decisión, random forest, SVM, k-NN, redes neuronales</td></tr>
+      <tr><td><strong>No supervisado</strong></td><td>Datos <strong>sin etiquetar</strong></td><td><strong>Agrupamiento (clustering):</strong> k-means, jerárquico, DBSCAN. <strong>Reducción de dimensionalidad:</strong> PCA. Reglas de asociación (Apriori)</td></tr>
+      <tr><td><strong>Semisupervisado</strong></td><td>Pocos datos etiquetados y muchos sin etiquetar</td><td>Aprovecha ambos tipos</td></tr>
+      <tr><td><strong>Autosupervisado</strong></td><td>Las etiquetas se generan de los propios datos</td><td>Base del preentrenamiento de los LLM (predecir la siguiente palabra)</td></tr>
+      <tr><td><strong>Por refuerzo</strong></td><td>Un <strong>agente</strong> interactúa con un entorno y recibe <strong>recompensas</strong></td><td>Q-learning, políticas. Juegos, robótica, control</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Proceso de un proyecto de aprendizaje automático</h3>
+  <ul>
+    <li><strong>1.</strong> Definición del problema y recogida de datos.</li>
+    <li><strong>2.</strong> <strong>Preparación de datos:</strong> limpieza, tratamiento de nulos y atípicos, normalización, selección de características (<em>feature engineering</em>).</li>
+    <li><strong>3.</strong> <strong>División de los datos:</strong> entrenamiento (<em>train</em>), validación y prueba (<em>test</em>). Validación cruzada (<em>cross-validation</em>).</li>
+    <li><strong>4.</strong> Entrenamiento y ajuste de hiperparámetros.</li>
+    <li><strong>5.</strong> Evaluación con datos que el modelo no ha visto.</li>
+    <li><strong>6.</strong> Despliegue y monitorización (<strong>MLOps</strong>).</li>
+  </ul>
+  <p>Metodologías: <strong>CRISP-DM</strong> (comprensión del negocio, de los datos, preparación, modelado, evaluación y despliegue) y <strong>KDD</strong> (descubrimiento de conocimiento en bases de datos).</p>
+
+  <h3>Problemas frecuentes</h3>
+  <ul>
+    <li><strong>Sobreajuste (overfitting):</strong> error muy bajo en entrenamiento y alto con datos nuevos; el modelo «memoriza».</li>
+    <li><strong>Subajuste (underfitting):</strong> el modelo es demasiado simple y falla incluso en entrenamiento.</li>
+    <li><strong>Compromiso sesgo-varianza:</strong> sesgo alto → subajuste; varianza alta → sobreajuste.</li>
+    <li><strong>Desbalanceo de clases</strong> y <strong>fuga de datos</strong> (data leakage).</li>
+  </ul>
+
+  <h3>Métricas de clasificación <small>a partir de la matriz de confusión (VP, VN, FP, FN)</small></h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Métrica</th><th>Fórmula</th><th>Mide</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Exactitud</strong> (accuracy)</td><td>(VP + VN) / total</td><td>Proporción total de aciertos</td></tr>
+      <tr><td><strong>Precisión</strong> (precision)</td><td>VP / (VP + FP)</td><td>De lo que predice positivo, cuánto lo es</td></tr>
+      <tr><td><strong>Exhaustividad</strong> (recall, sensibilidad)</td><td>VP / (VP + FN)</td><td>De los positivos reales, cuántos detecta</td></tr>
+      <tr><td><strong>Especificidad</strong></td><td>VN / (VN + FP)</td><td>De los negativos reales, cuántos detecta</td></tr>
+      <tr><td><strong>F1</strong></td><td>2·P·R / (P + R)</td><td>Media armónica de precisión y exhaustividad</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>También: curva <strong>ROC</strong> y área bajo la curva (<strong>AUC</strong>). En regresión: error cuadrático medio (MSE), error absoluto medio (MAE), R².</p>
+</section>
+
+<section id="dl">
+  <h2>3. Redes neuronales, deep learning e IA generativa</h2>
+
+  <h3>Redes neuronales artificiales</h3>
+  <ul>
+    <li>Formadas por <strong>neuronas</strong> organizadas en capas: <strong>entrada, ocultas y salida</strong>. Cada conexión tiene un <strong>peso</strong>; cada neurona aplica una <strong>función de activación</strong> (sigmoide, tanh, <strong>ReLU</strong>, softmax en clasificación multiclase).</li>
+    <li><strong>Entrenamiento:</strong> se mide el error con una <strong>función de pérdida</strong> y se ajustan los pesos con <strong>descenso del gradiente</strong>, calculando los gradientes mediante <strong>retropropagación</strong> (backpropagation).</li>
+    <li>Conceptos: época, lote (<em>batch</em>), tasa de aprendizaje (<em>learning rate</em>), <em>dropout</em> y regularización (contra el sobreajuste).</li>
+    <li><strong>Aprendizaje profundo (deep learning):</strong> redes con <strong>muchas capas ocultas</strong>. Requiere grandes volúmenes de datos y hardware potente (<strong>GPU</strong>, TPU).</li>
+  </ul>
+
+  <h3>Arquitecturas principales</h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Arquitectura</th><th>Uso principal</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Perceptrón multicapa (MLP)</strong></td><td>Datos tabulares, clasificación y regresión generales</td></tr>
+      <tr><td><strong>Convolucional (CNN)</strong></td><td><strong>Imágenes</strong> y vídeo: reconocimiento, detección de objetos</td></tr>
+      <tr><td><strong>Recurrente (RNN, LSTM, GRU)</strong></td><td><strong>Secuencias</strong>: series temporales, texto (hoy superadas por los Transformers)</td></tr>
+      <tr><td><strong>Transformer</strong></td><td>Lenguaje natural y multimodal. Se basa en el mecanismo de <strong>autoatención</strong></td></tr>
+      <tr><td><strong>Autoencoder</strong></td><td>Compresión, detección de anomalías, reducción de dimensionalidad</td></tr>
+      <tr><td><strong>GAN</strong> (generador y discriminador)</td><td>Generación de imágenes sintéticas, <em>deepfakes</em></td></tr>
+      <tr><td><strong>Modelos de difusión</strong></td><td>Generación de imágenes a partir de texto</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>IA generativa y modelos de lenguaje</h3>
+  <ul>
+    <li><strong>IA generativa:</strong> crea contenido nuevo (texto, imagen, audio, código, vídeo) a partir de patrones aprendidos.</li>
+    <li><strong>LLM (Large Language Model):</strong> modelo de lenguaje de muchos parámetros, preentrenado con enormes corpus de texto. <strong>GPT</strong> = <em>Generative Pre-trained Transformer</em>.</li>
+    <li><strong>Token:</strong> unidad de texto (palabra o fragmento de palabra) que procesa el modelo.</li>
+    <li><strong>Ventana de contexto:</strong> cantidad máxima de tokens que el modelo puede considerar a la vez.</li>
+    <li><strong>Ingeniería de prompts</strong> (<em>prompt engineering</em>): diseñar instrucciones para orientar al modelo (zero-shot, few-shot, cadena de pensamiento).</li>
+    <li><strong>Fine-tuning (ajuste fino):</strong> reajustar un modelo preentrenado con datos específicos de una tarea.</li>
+    <li><strong>RLHF:</strong> aprendizaje por refuerzo con retroalimentación humana, para alinear el modelo con preferencias humanas.</li>
+    <li><strong>RAG (Retrieval-Augmented Generation):</strong> el sistema <strong>recupera documentos</strong> de una fuente externa y los incorpora al prompt para fundamentar la respuesta y reducir alucinaciones.</li>
+    <li><strong>Alucinación:</strong> contenido <strong>plausible pero falso</strong> o inventado.</li>
+    <li><strong>Modelo multimodal:</strong> procesa varios tipos de datos (texto, imagen, audio).</li>
+    <li><strong>Agentes de IA:</strong> sistemas basados en LLM que planifican y ejecutan acciones usando herramientas externas.</li>
+  </ul>
+  <div class="note"><strong>Para el examen:</strong> el aprendizaje profundo es un subconjunto del aprendizaje automático, y éste lo es de la IA: <strong>IA ⊃ ML ⊃ DL</strong>.</div>
+</section>
+
+<section id="otras">
+  <h2>4. Otras tecnologías asociadas</h2>
+  <ul>
+    <li><strong>Procesamiento del lenguaje natural (PLN/NLP):</strong> tokenización, lematización, análisis de sentimiento, reconocimiento de entidades (NER), traducción automática, resumen, chatbots.</li>
+    <li><strong>Visión por computador:</strong> clasificación de imágenes, detección de objetos, segmentación, reconocimiento facial y OCR.</li>
+    <li><strong>Reconocimiento y síntesis de voz.</strong></li>
+    <li><strong>Robótica</strong> y vehículos autónomos.</li>
+    <li><strong>Lógica difusa</strong> (Zadeh, 1965): grados de verdad entre 0 y 1 en lugar de verdadero/falso.</li>
+    <li><strong>Algoritmos genéticos y computación evolutiva:</strong> optimización inspirada en la selección natural (selección, cruce, mutación).</li>
+    <li><strong>Ontologías, web semántica y grafos de conocimiento</strong> (RDF, OWL).</li>
+    <li><strong>Big Data:</strong> las «V»: <strong>volumen, velocidad, variedad</strong>, y también veracidad y valor. Herramientas: Hadoop, Spark.</li>
+    <li><strong>Computación en la nube, GPU/TPU, edge AI</strong> (IA en el propio dispositivo) e <strong>IoT</strong>.</li>
+    <li><strong>MLOps y AutoML:</strong> automatización del ciclo de vida y de la creación de modelos.</li>
+    <li><strong>IA explicable (XAI):</strong> técnicas como <strong>LIME</strong> y <strong>SHAP</strong> para interpretar las decisiones de modelos opacos.</li>
+    <li><strong>Aprendizaje federado</strong> y <strong>privacidad diferencial:</strong> entrenar o analizar sin centralizar ni exponer datos personales.</li>
+    <li><strong>RPA</strong> (automatización robótica de procesos): automatiza tareas repetitivas basadas en reglas; <strong>no es IA</strong> por sí misma, aunque suele combinarse con ella.</li>
+  </ul>
+</section>
+
+<section id="aplicaciones">
+  <h2>5. Áreas de aplicación</h2>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Ámbito</th><th>Ejemplos</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Administración pública</strong></td><td>Chatbots y asistentes en sedes electrónicas, clasificación automática de documentos y registros, detección de fraude, planificación de recursos, traducción automática, análisis de datos para políticas públicas</td></tr>
+      <tr><td><strong>Sanidad</strong></td><td>Diagnóstico por imagen médica, descubrimiento de fármacos, triaje, medicina personalizada</td></tr>
+      <tr><td><strong>Industria</strong></td><td><strong>Mantenimiento predictivo</strong>, control de calidad con visión artificial, robótica</td></tr>
+      <tr><td><strong>Transporte y movilidad</strong></td><td>Vehículo autónomo, optimización de rutas, gestión del tráfico</td></tr>
+      <tr><td><strong>Finanzas y seguros</strong></td><td>Detección de fraude, scoring crediticio, trading algorítmico</td></tr>
+      <tr><td><strong>Ciberseguridad</strong></td><td>Detección de anomalías e intrusiones, análisis de malware, respuesta automatizada</td></tr>
+      <tr><td><strong>Educación</strong></td><td>Tutores adaptativos, evaluación automatizada</td></tr>
+      <tr><td><strong>Comercio y marketing</strong></td><td>Sistemas de recomendación, segmentación de clientes, previsión de demanda</td></tr>
+      <tr><td><strong>Agricultura y medio ambiente</strong></td><td>Agricultura de precisión, predicción meteorológica, gestión energética</td></tr>
+      <tr><td><strong>Justicia</strong></td><td>Análisis de jurisprudencia, anonimización de resoluciones (ámbito de alto riesgo si apoya la decisión judicial)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Estrategia y contexto en España</h3>
+  <ul>
+    <li><strong>Estrategia Nacional de Inteligencia Artificial (ENIA)</strong>, aprobada en 2020 y actualizada con la Estrategia de IA 2024.</li>
+    <li><strong>Carta de Derechos Digitales</strong> (2021): incluye los derechos ante la inteligencia artificial.</li>
+    <li><strong>Entorno controlado de pruebas (sandbox)</strong> de IA, regulado por el Real Decreto 817/2023.</li>
+    <li><strong>AESIA</strong>: Agencia Española de Supervisión de la Inteligencia Artificial (ver apartado 8).</li>
+  </ul>
+</section>
+
+<section id="etica">
+  <h2>6. Uso responsable y ética de la IA</h2>
+
+  <h3>Directrices éticas para una IA fiable <small>Grupo de Expertos de Alto Nivel de la Comisión Europea, 2019</small></h3>
+  <p>Una IA fiable debe ser <strong>lícita</strong> (respeta leyes y reglamentos), <strong>ética</strong> (respeta principios y valores) y <strong>robusta</strong> (técnica y socialmente). Define <strong>siete requisitos</strong>:</p>
+  <ul>
+    <li><strong>1. Acción y supervisión humanas.</strong></li>
+    <li><strong>2. Solidez técnica y seguridad.</strong></li>
+    <li><strong>3. Privacidad y gobernanza de los datos.</strong></li>
+    <li><strong>4. Transparencia</strong> (trazabilidad, explicabilidad, comunicación).</li>
+    <li><strong>5. Diversidad, no discriminación y equidad.</strong></li>
+    <li><strong>6. Bienestar social y ambiental.</strong></li>
+    <li><strong>7. Rendición de cuentas</strong> (auditabilidad).</li>
+  </ul>
+
+  <h3>Otros marcos de referencia</h3>
+  <ul>
+    <li><strong>Principios de la OCDE sobre IA</strong> (2019).</li>
+    <li><strong>Recomendación de la UNESCO sobre la ética de la IA</strong> (2021).</li>
+    <li><strong>Convenio Marco del Consejo de Europa sobre IA, derechos humanos, democracia y Estado de derecho</strong> (2024), primer tratado internacional vinculante en la materia.</li>
+    <li><strong>ISO/IEC 42001</strong> (sistema de gestión de IA), <strong>ISO/IEC 23894</strong> (gestión de riesgos de IA) y <strong>NIST AI Risk Management Framework</strong>.</li>
+  </ul>
+
+  <h3>Buenas prácticas de uso responsable</h3>
+  <ul>
+    <li><strong>Supervisión humana significativa</strong> (human-in-the-loop) en decisiones con impacto sobre las personas.</li>
+    <li><strong>Evaluar y documentar</strong> los datos, el modelo y sus límites; auditar sesgos.</li>
+    <li><strong>No introducir datos personales o confidenciales</strong> en servicios de IA externos sin garantías y base jurídica.</li>
+    <li><strong>Verificar siempre</strong> los resultados de la IA generativa antes de usarlos.</li>
+    <li><strong>Informar</strong> a las personas cuando interactúan con un sistema de IA o con contenido generado.</li>
+    <li>Cumplir <strong>RGPD y LOPDGDD</strong>: evaluación de impacto (EIPD), minimización, licitud, y el derecho del <strong>art. 22 RGPD</strong> a no ser objeto de decisiones basadas únicamente en tratamientos automatizados que produzcan efectos jurídicos.</li>
+    <li>En la Administración: cumplir el <strong>Esquema Nacional de Seguridad</strong> y el principio de transparencia algorítmica.</li>
+  </ul>
+</section>
+
+<section id="riesgos">
+  <h2>7. Riesgos de la IA</h2>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Riesgo</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Sesgos y discriminación</strong></td><td>Los modelos heredan los sesgos de los datos de entrenamiento y pueden discriminar por sexo, origen, edad, etc.</td></tr>
+      <tr><td><strong>Opacidad («caja negra»)</strong></td><td>Dificultad para explicar <strong>por qué</strong> el modelo produce un resultado concreto</td></tr>
+      <tr><td><strong>Alucinaciones</strong></td><td>Respuestas verosímiles pero falsas en IA generativa</td></tr>
+      <tr><td><strong>Privacidad</strong></td><td>Fuga de datos personales, reidentificación, uso de datos sin base legal, memorización de datos de entrenamiento</td></tr>
+      <tr><td><strong>Seguridad</strong></td><td><strong>Ataques adversarios</strong> (entradas manipuladas), <strong>envenenamiento de datos</strong> (data poisoning), <strong>inyección de prompts</strong>, extracción o inversión del modelo</td></tr>
+      <tr><td><strong>Desinformación y suplantación</strong></td><td><em>Deepfakes</em>, contenido sintético masivo, fraudes</td></tr>
+      <tr><td><strong>Propiedad intelectual</strong></td><td>Uso de obras protegidas para entrenar modelos; titularidad de lo generado</td></tr>
+      <tr><td><strong>Impacto laboral y social</strong></td><td>Automatización de tareas, brecha digital, dependencia tecnológica</td></tr>
+      <tr><td><strong>Impacto ambiental</strong></td><td>Elevado consumo de energía y agua del entrenamiento y la inferencia</td></tr>
+      <tr><td><strong>Concentración de poder</strong></td><td>Dependencia de pocos proveedores de modelos y de infraestructura</td></tr>
+      <tr><td><strong>Deriva del modelo</strong></td><td>El rendimiento se degrada con el tiempo al cambiar los datos del mundo real (data drift)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note"><strong>Para el examen:</strong> «envenenamiento de datos» afecta a los datos de <strong>entrenamiento</strong>; los ataques adversarios manipulan la <strong>entrada</strong> del modelo ya entrenado.</div>
+</section>
+
+<section id="normativa">
+  <h2>8. Marco normativo: Reglamento europeo de IA</h2>
+  <p><strong>Reglamento (UE) 2024/1689</strong> del Parlamento Europeo y del Consejo, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial (<strong>Reglamento de IA, RIA o «AI Act»</strong>). Es un <strong>reglamento</strong>: directamente aplicable en los Estados miembros sin transposición. Publicado en el DOUE el 12 de julio de 2024 y <strong>en vigor desde el 1 de agosto de 2024</strong>.</p>
+
+  <h3>Enfoque basado en el riesgo</h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Nivel</th><th>Tratamiento</th><th>Ejemplos</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Riesgo inaceptable</strong></td><td><strong>Prohibido</strong> <span class="badge">art. 5</span></td><td>Puntuación social, manipulación subliminal o engañosa, explotación de vulnerabilidades</td></tr>
+      <tr><td><strong>Alto riesgo</strong></td><td>Permitido con <strong>requisitos estrictos</strong> y evaluación de conformidad</td><td>IA en empleo, educación, servicios esenciales, justicia, migración</td></tr>
+      <tr><td><strong>Riesgo limitado</strong></td><td><strong>Obligaciones de transparencia</strong> <span class="badge">art. 50</span></td><td>Chatbots, contenido sintético, <em>deepfakes</em></td></tr>
+      <tr><td><strong>Riesgo mínimo</strong></td><td>Sin obligaciones específicas (códigos de conducta voluntarios)</td><td>Filtros antispam, videojuegos</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Prácticas prohibidas <small>art. 5 RIA, resumen</small></h3>
+  <ul>
+    <li>Técnicas <strong>subliminales, manipuladoras o engañosas</strong> que distorsionan el comportamiento causando perjuicio.</li>
+    <li><strong>Explotación de vulnerabilidades</strong> (edad, discapacidad, situación social o económica).</li>
+    <li><strong>Puntuación social</strong> que provoque trato perjudicial injustificado.</li>
+    <li>Evaluación del <strong>riesgo de cometer delitos</strong> basada únicamente en perfiles o rasgos de personalidad.</li>
+    <li><strong>Extracción no selectiva de imágenes faciales</strong> de internet o de cámaras para crear bases de datos de reconocimiento facial.</li>
+    <li><strong>Inferencia de emociones</strong> en el lugar de trabajo y en centros educativos (salvo razones médicas o de seguridad).</li>
+    <li><strong>Categorización biométrica</strong> para deducir raza, opiniones políticas, afiliación sindical, creencias o vida sexual.</li>
+    <li><strong>Identificación biométrica remota «en tiempo real»</strong> en espacios públicos con fines policiales, salvo excepciones tasadas.</li>
+  </ul>
+
+  <h3>Sistemas de alto riesgo</h3>
+  <ul>
+    <li><strong>Anexo I:</strong> IA que es componente de seguridad de productos regulados por legislación de armonización de la UE (maquinaria, juguetes, productos sanitarios, vehículos...).</li>
+    <li><strong>Anexo III:</strong> casos de uso en ocho áreas: <strong>biometría; infraestructuras críticas; educación y formación profesional; empleo y gestión de trabajadores; acceso a servicios esenciales y prestaciones públicas (incluido el crédito); aplicación de la ley; migración, asilo y control fronterizo; administración de justicia y procesos democráticos</strong>.</li>
+    <li><strong>Requisitos:</strong> sistema de <strong>gestión de riesgos</strong>; calidad y <strong>gobernanza de datos</strong>; <strong>documentación técnica</strong>; <strong>registro de eventos</strong> (logs); transparencia e instrucciones de uso; <strong>supervisión humana</strong>; <strong>precisión, solidez y ciberseguridad</strong>.</li>
+    <li><strong>Evaluación de conformidad</strong>, <strong>marcado CE</strong> y registro en la base de datos de la UE.</li>
+  </ul>
+
+  <h3>Agentes y modelos de uso general</h3>
+  <ul>
+    <li><strong>Proveedor:</strong> desarrolla el sistema o lo comercializa con su nombre. <strong>Responsable del despliegue</strong> (<em>deployer</em>): lo utiliza bajo su autoridad. También: importador, distribuidor y representante autorizado.</li>
+    <li><strong>Modelos de IA de uso general (GPAI):</strong> obligaciones de documentación, derechos de autor y resumen de los datos de entrenamiento. Se presumen con <strong>riesgo sistémico</strong> si la capacidad de cálculo de entrenamiento supera <strong>10<sup>25</sup> FLOP</strong>.</li>
+  </ul>
+
+  <h3>Sanciones <small>máximos</small></h3>
+  <ul>
+    <li><strong>35 millones de euros o el 7 %</strong> del volumen de negocios mundial: infracción de las prácticas prohibidas.</li>
+    <li><strong>15 millones de euros o el 3 %</strong>: incumplimiento de otras obligaciones (p. ej., sistemas de alto riesgo).</li>
+    <li><strong>7,5 millones de euros o el 1 %</strong>: información incorrecta o engañosa a las autoridades.</li>
+    <li>Para pymes se aplica el importe <strong>más bajo</strong> de los dos.</li>
+  </ul>
+
+  <h3>Calendario de aplicación <small>situación a diciembre de 2026</small></h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Fecha</th><th>Qué se aplica</th></tr></thead>
+    <tbody>
+      <tr><td>1 de agosto de 2024</td><td><strong>Entrada en vigor</strong></td></tr>
+      <tr><td>2 de febrero de 2025</td><td><strong>Prácticas prohibidas</strong> y alfabetización en IA (art. 4)</td></tr>
+      <tr><td>2 de agosto de 2025</td><td>Obligaciones de los <strong>modelos de uso general</strong> y gobernanza</td></tr>
+      <tr><td>2 de agosto de 2026</td><td><strong>Aplicación general</strong>, incluida la <strong>transparencia del art. 50</strong></td></tr>
+      <tr><td>2 de diciembre de 2027</td><td>Alto riesgo del <strong>Anexo III</strong> (antes, 2 de agosto de 2026)</td></tr>
+      <tr><td>2 de agosto de 2028</td><td>Alto riesgo del <strong>Anexo I</strong> (antes, 2 de agosto de 2027)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note"><strong>Importante:</strong> las dos últimas fechas se retrasaron con el llamado <strong>Ómnibus digital de IA</strong>, el <strong>Reglamento (UE) 2026/1744</strong>, aprobado por el Parlamento Europeo y el Consejo en junio de 2026 y publicado en el DOUE en julio de 2026. Muchos materiales y preguntas anteriores a esa reforma dan como fecha de alto riesgo el <strong>2 de agosto de 2026</strong> (Anexo III) y el <strong>2 de agosto de 2027</strong> (Anexo I). Si el examen se basa en el texto original, usa esas fechas; si se basa en el texto vigente, las nuevas.</div>
+
+  <h3>Gobernanza</h3>
+  <ul>
+    <li><strong>UE:</strong> <strong>Oficina Europea de IA</strong> (en la Comisión Europea), <strong>Comité Europeo de Inteligencia Artificial</strong>, grupo científico y foro consultivo.</li>
+    <li><strong>España:</strong> la <strong>AESIA</strong> (Agencia Española de Supervisión de la Inteligencia Artificial) es una agencia estatal con <strong>sede en A Coruña</strong>, creada por la Ley 22/2021 de Presupuestos para 2022 y con estatuto aprobado por el <strong>Real Decreto 729/2023</strong>. Es la autoridad de vigilancia del mercado para gran parte de los sistemas de alto riesgo y punto de contacto único.</li>
+    <li>El Consejo de Ministros remitió a las Cortes en mayo de 2026 el <strong>proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial</strong>, que adapta el Reglamento al ordenamiento español y fija el régimen sancionador. Comprueba en el BOE si ya ha sido aprobado.</li>
+    <li><strong>Espacios controlados de pruebas (sandboxes) regulatorios:</strong> el Reglamento obliga a cada Estado miembro a disponer de al menos uno.</li>
+  </ul>
+</section>
+
+<section id="bi">
+  <h2>9. Inteligencia de negocio (BI)</h2>
+  <p>La <strong>inteligencia de negocio (Business Intelligence)</strong> es el conjunto de estrategias, procesos y tecnologías que transforman <strong>datos en información y conocimiento</strong> para apoyar la <strong>toma de decisiones</strong> de la organización.</p>
+
+  <h3>Arquitectura típica de una solución BI</h3>
+  <ul>
+    <li><strong>1. Fuentes de datos:</strong> sistemas operacionales (OLTP), ficheros, APIs, web, sensores.</li>
+    <li><strong>2. Integración (ETL / ELT):</strong> <strong>E</strong>xtracción, <strong>T</strong>ransformación (limpieza, homogeneización, validación) y <strong>C</strong>arga. Se usa un área intermedia (<em>staging area</em>) y, a veces, un <strong>ODS</strong> (Operational Data Store).</li>
+    <li><strong>3. Almacenamiento:</strong> <strong>data warehouse</strong>, <strong>data marts</strong> o <strong>data lake</strong>.</li>
+    <li><strong>4. Capa analítica:</strong> motor <strong>OLAP</strong> / capa semántica.</li>
+    <li><strong>5. Explotación:</strong> informes, <strong>cuadros de mando</strong>, consultas ad hoc, minería de datos, analítica avanzada.</li>
+  </ul>
+  <div class="note"><strong>ETL vs ELT:</strong> en ETL la transformación se hace <strong>antes</strong> de cargar en el destino; en ELT los datos se cargan primero y se transforman <strong>dentro</strong> del destino (habitual en la nube y en data lakes).</div>
+
+  <h3>Tipos de analítica</h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Tipo</th><th>Pregunta que responde</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Descriptiva</strong></td><td>¿Qué ha pasado?</td></tr>
+      <tr><td><strong>Diagnóstica</strong></td><td>¿Por qué ha pasado?</td></tr>
+      <tr><td><strong>Predictiva</strong></td><td>¿Qué pasará?</td></tr>
+      <tr><td><strong>Prescriptiva</strong></td><td>¿Qué debería hacer?</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Calidad y gobierno del dato</h3>
+  <ul>
+    <li><strong>Dimensiones de calidad:</strong> exactitud, completitud, consistencia, unicidad, actualidad y validez.</li>
+    <li><strong>Gobierno del dato:</strong> políticas, roles y responsabilidades (marco <strong>DAMA-DMBOK</strong>).</li>
+    <li><strong>Metadatos:</strong> «datos sobre los datos» (origen, significado, linaje). <strong>MDM</strong> (gestión de datos maestros): una versión única de clientes, productos, etc.</li>
+  </ul>
+
+  <h3>Herramientas habituales</h3>
+  <ul>
+    <li>Comerciales: <strong>Microsoft Power BI, Tableau, Qlik Sense</strong>.</li>
+    <li>Código abierto: <strong>Apache Superset, Metabase, Pentaho, Grafana</strong>.</li>
+    <li>Tendencia: <strong>BI de autoservicio</strong> (self-service BI), que permite a usuarios de negocio crear sus propios análisis sin depender de TI.</li>
+  </ul>
+</section>
+
+<section id="dw">
+  <h2>10. Almacén de datos y modelo dimensional</h2>
+
+  <h3>Data warehouse <small>definición de Bill Inmon</small></h3>
+  <p>Colección de datos <strong>orientada a temas, integrada, no volátil y variante en el tiempo</strong>, que apoya la toma de decisiones.</p>
+  <ul>
+    <li><strong>Orientado a temas:</strong> organizado por áreas de negocio (ventas, clientes), no por aplicaciones.</li>
+    <li><strong>Integrado:</strong> unifica datos de varias fuentes con formatos y códigos coherentes.</li>
+    <li><strong>No volátil:</strong> los datos se cargan y se consultan; no se modifican ni se borran con la operativa diaria.</li>
+    <li><strong>Variante en el tiempo (histórico):</strong> conserva la evolución temporal.</li>
+  </ul>
+  <ul>
+    <li><strong>Data mart:</strong> subconjunto del almacén orientado a un departamento o área.</li>
+    <li><strong>Data lake:</strong> repositorio de datos <strong>en bruto</strong> (estructurados, semiestructurados y no estructurados), con esquema aplicado <strong>en la lectura</strong> (<em>schema-on-read</em>). El data warehouse aplica el esquema <strong>en la escritura</strong> (schema-on-write).</li>
+    <li><strong>Data lakehouse:</strong> combina flexibilidad del lake y gestión del warehouse.</li>
+  </ul>
+
+  <h3>Enfoques de construcción</h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Autor</th><th>Enfoque</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Inmon</strong> (descendente, <em>top-down</em>)</td><td>Primero un <strong>almacén corporativo normalizado</strong>; después se derivan los data marts</td></tr>
+      <tr><td><strong>Kimball</strong> (ascendente, <em>bottom-up</em>)</td><td>Se construyen <strong>data marts dimensionales</strong> por proceso de negocio que se integran mediante dimensiones conformadas</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Modelo dimensional</h3>
+  <ul>
+    <li><strong>Tabla de hechos:</strong> contiene las <strong>medidas</strong> numéricas de un proceso de negocio (importe, unidades) y claves externas a las dimensiones. Es la tabla central y la más voluminosa.</li>
+    <li><strong>Tablas de dimensión:</strong> describen el contexto (quién, qué, dónde, cuándo): cliente, producto, tiempo, geografía. Tienen <strong>atributos</strong> y <strong>jerarquías</strong> (día → mes → trimestre → año).</li>
+    <li><strong>Granularidad:</strong> nivel de detalle de la tabla de hechos. Se define <strong>antes</strong> de elegir dimensiones y medidas.</li>
+    <li><strong>Medidas:</strong> aditivas (se suman por todas las dimensiones), semiaditivas (no por tiempo, como saldos) y no aditivas (ratios).</li>
+    <li><strong>Clave subrogada:</strong> clave artificial de la dimensión, independiente de la clave del sistema origen.</li>
+  </ul>
+
+  <h3>Esquemas</h3>
+  <ul>
+    <li><strong>Estrella (star):</strong> una tabla de hechos rodeada de <strong>dimensiones desnormalizadas</strong>. Menos joins, consultas rápidas.</li>
+    <li><strong>Copo de nieve (snowflake):</strong> las dimensiones se <strong>normalizan</strong> en varias tablas relacionadas. Menos redundancia, más joins.</li>
+    <li><strong>Constelación de hechos (galaxia):</strong> varias tablas de hechos que comparten dimensiones.</li>
+  </ul>
+
+  <h3>Dimensiones de cambio lento (SCD)</h3>
+  <ul>
+    <li><strong>Tipo 1:</strong> <strong>sobrescribe</strong> el valor anterior (sin historial).</li>
+    <li><strong>Tipo 2:</strong> <strong>nuevo registro</strong> con el valor nuevo y fechas de vigencia (conserva todo el historial).</li>
+    <li><strong>Tipo 3:</strong> añade una <strong>columna</strong> con el valor anterior (historial limitado).</li>
+  </ul>
+</section>
+
+<section id="cuadros">
+  <h2>11. Cuadros de mando e indicadores</h2>
+  <p>Un <strong>cuadro de mando (dashboard)</strong> es una representación visual, en una sola pantalla, de los <strong>indicadores clave</strong> necesarios para supervisar el estado de la organización o de un proceso y actuar con rapidez.</p>
+
+  <h3>Indicadores</h3>
+  <ul>
+    <li><strong>KPI (Key Performance Indicator):</strong> indicador clave que mide el grado de <strong>cumplimiento de un objetivo</strong>.</li>
+    <li>Un buen indicador es <strong>SMART</strong>: específico, medible, alcanzable, relevante y con plazo definido.</li>
+    <li><strong>Adelantados (leading)</strong> anticipan resultados; <strong>retrasados (lagging)</strong> los miden una vez producidos.</li>
+    <li><strong>KRI:</strong> indicadores clave de riesgo.</li>
+    <li>Se comparan con una <strong>meta u objetivo</strong> y se representan con <strong>semáforos</strong> (verde, ámbar, rojo), tendencias y alertas.</li>
+  </ul>
+
+  <h3>Tipos de cuadros de mando</h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Tipo</th><th>Usuario</th><th>Contenido</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Estratégico</strong></td><td>Alta dirección</td><td>Visión global y a largo plazo; indicadores de objetivos estratégicos</td></tr>
+      <tr><td><strong>Táctico</strong></td><td>Mandos intermedios</td><td>Seguimiento de proyectos y departamentos a medio plazo</td></tr>
+      <tr><td><strong>Operativo</strong></td><td>Responsables de procesos</td><td>Actividad diaria, alta frecuencia de actualización, casi en tiempo real</td></tr>
+      <tr><td><strong>Analítico</strong></td><td>Analistas</td><td>Exploración detallada, filtros y segmentación</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Cuadro de Mando Integral (Balanced Scorecard)</h3>
+  <p>Modelo de gestión estratégica de <strong>Robert Kaplan y David Norton</strong> (1992). Traduce la estrategia en objetivos e indicadores equilibrados en <strong>cuatro perspectivas</strong>:</p>
+  <ul>
+    <li><strong>Financiera.</strong></li>
+    <li><strong>Del cliente.</strong></li>
+    <li><strong>De procesos internos.</strong></li>
+    <li><strong>De aprendizaje y crecimiento</strong> (personas, innovación, sistemas).</li>
+  </ul>
+  <p>Se articula con un <strong>mapa estratégico</strong> de relaciones causa-efecto entre objetivos. No es un dashboard técnico, sino una <strong>metodología de gestión</strong>; el dashboard es su soporte visual.</p>
+
+  <h3>Funcionalidades de exploración</h3>
+  <ul>
+    <li><strong>Drill-down:</strong> bajar de un dato agregado a su detalle. <strong>Roll-up:</strong> el camino inverso.</li>
+    <li><strong>Drill-through:</strong> saltar del dato agregado a los registros de origen.</li>
+    <li><strong>Filtros, segmentación y alertas.</strong></li>
+  </ul>
+
+  <h3>Buenas prácticas de diseño</h3>
+  <ul>
+    <li><strong>Pocos indicadores</strong>, los realmente críticos, visibles en una sola pantalla.</li>
+    <li>Jerarquía visual: lo más importante arriba y a la izquierda; coherencia de colores y formatos.</li>
+    <li>Elegir el gráfico según el mensaje: <strong>líneas</strong> para tendencias, <strong>barras</strong> para comparar, <strong>dispersión</strong> para correlaciones, <strong>mapas</strong> para datos geográficos.</li>
+    <li>Evitar <strong>efectos 3D</strong>, decoración innecesaria y exceso de gráficos circulares.</li>
+    <li>Usar el color con significado (alertas) y pensar en la accesibilidad (daltonismo).</li>
+  </ul>
+</section>
+
+<section id="oltp-olap">
+  <h2>12. OLTP y OLAP</h2>
+
+  <h3>Comparativa</h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Aspecto</th><th>OLTP (Online Transaction Processing)</th><th>OLAP (Online Analytical Processing)</th></tr></thead>
+    <tbody>
+      <tr><td>Finalidad</td><td>Operativa diaria del negocio</td><td>Análisis y apoyo a la decisión</td></tr>
+      <tr><td>Operaciones</td><td>INSERT, UPDATE, DELETE y consultas simples</td><td>Consultas de <strong>lectura</strong> complejas y agregaciones</td></tr>
+      <tr><td>Transacciones</td><td>Muchas, <strong>cortas</strong> y concurrentes</td><td>Pocas consultas, largas y pesadas</td></tr>
+      <tr><td>Datos</td><td><strong>Actuales</strong>, detallados</td><td><strong>Históricos</strong>, resumidos y consolidados</td></tr>
+      <tr><td>Modelo</td><td><strong>Normalizado</strong> (hasta 3FN), modelo entidad-relación</td><td><strong>Desnormalizado</strong>, dimensional (estrella, copo de nieve)</td></tr>
+      <tr><td>Usuarios</td><td>Muchos: empleados, clientes, aplicaciones</td><td>Pocos: analistas y directivos</td></tr>
+      <tr><td>Volumen</td><td>Gigabytes</td><td>Terabytes y más</td></tr>
+      <tr><td>Rendimiento</td><td>Milisegundos; se mide en <strong>transacciones por segundo</strong></td><td>Segundos o minutos; se mide en tiempo de respuesta de consultas</td></tr>
+      <tr><td>Integridad</td><td>Crítica: propiedades <strong>ACID</strong></td><td>Los datos se cargan por lotes (ETL) y no se modifican</td></tr>
+      <tr><td>Ejemplos</td><td>Banca, TPV, reservas, registro electrónico, sede electrónica</td><td>Almacén de datos, cuadros de mando, análisis de ventas</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Propiedades ACID</h3>
+  <ul>
+    <li><strong>Atomicidad:</strong> la transacción se ejecuta completa o no se ejecuta.</li>
+    <li><strong>Consistencia:</strong> lleva la base de datos de un estado válido a otro válido.</li>
+    <li><strong>Aislamiento (Isolation):</strong> las transacciones concurrentes no interfieren entre sí.</li>
+    <li><strong>Durabilidad:</strong> una vez confirmada (<em>commit</em>), la transacción persiste aunque haya fallos.</li>
+  </ul>
+
+  <h3>El cubo OLAP</h3>
+  <ul>
+    <li><strong>Cubo:</strong> estructura multidimensional que organiza <strong>medidas</strong> (hechos numéricos) según varias <strong>dimensiones</strong> con sus <strong>jerarquías</strong>. Aunque se llame cubo, puede tener más de tres dimensiones (hipercubo).</li>
+    <li>El término OLAP fue acuñado por <strong>E. F. Codd</strong> en 1993 (con sus «12 reglas»). Más tarde se resumió en la prueba <strong>FASMI</strong> (análisis rápido de información multidimensional compartida).</li>
+  </ul>
+
+  <h3>Operaciones OLAP</h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Operación</th><th>Qué hace</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Roll-up</strong> (consolidación)</td><td>Sube de nivel en la jerarquía agregando datos (mes → año)</td></tr>
+      <tr><td><strong>Drill-down</strong></td><td>Baja a un nivel de mayor detalle (año → mes)</td></tr>
+      <tr><td><strong>Slice</strong> (corte)</td><td>Fija <strong>un valor</strong> en una dimensión y obtiene un subcubo (p. ej., solo el año 2025)</td></tr>
+      <tr><td><strong>Dice</strong> (dado)</td><td>Selecciona un <strong>subcubo</strong> fijando valores o rangos en <strong>varias dimensiones</strong></td></tr>
+      <tr><td><strong>Pivot</strong> (rotación)</td><td>Gira los ejes para cambiar la perspectiva (filas ↔ columnas)</td></tr>
+      <tr><td><strong>Drill-across</strong></td><td>Consulta varias tablas de hechos que comparten dimensiones</td></tr>
+      <tr><td><strong>Drill-through</strong></td><td>Accede a los datos de detalle del origen</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Arquitecturas OLAP</h3>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Tipo</th><th>Almacenamiento</th><th>Características</th></tr></thead>
+    <tbody>
+      <tr><td><strong>MOLAP</strong></td><td>Estructuras <strong>multidimensionales propias</strong> (cubos precalculados)</td><td>Consultas muy rápidas; limitado en volumen y con carga de cubos</td></tr>
+      <tr><td><strong>ROLAP</strong></td><td>Base de datos <strong>relacional</strong> (esquema estrella); las agregaciones se calculan con SQL</td><td>Gran escalabilidad; consultas más lentas</td></tr>
+      <tr><td><strong>HOLAP</strong></td><td><strong>Híbrido</strong>: agregaciones en cubo y detalle en relacional</td><td>Equilibrio entre velocidad y volumen</td></tr>
+      <tr><td><strong>DOLAP / WOLAP</strong></td><td>Cubo en el escritorio / acceso vía web</td><td>Variantes por el modo de explotación</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Lenguajes y tecnologías</h3>
+  <ul>
+    <li><strong>MDX</strong> (Multidimensional Expressions): lenguaje de consulta para cubos multidimensionales. <strong>XMLA</strong>: protocolo de acceso a datos OLAP.</li>
+    <li><strong>SQL</strong> con extensiones analíticas: <code>GROUP BY</code> con <code>ROLLUP</code>, <code>CUBE</code> y <code>GROUPING SETS</code>; funciones de ventana.</li>
+    <li><strong>Bases columnares y en memoria</strong>: aceleran la analítica. <strong>HTAP</strong>: sistemas que combinan procesamiento transaccional y analítico sobre los mismos datos.</li>
+  </ul>
+  <div class="note"><strong>Regla mnemotécnica:</strong> OLTP = <em>escribir muchas filas pequeñas, ahora</em>; OLAP = <em>leer muchas filas de golpe, para entender el pasado</em>.</div>
+</section>
+
+<section id="cifras">
+  <h2>13. Cifras y fechas clave</h2>
+  <div class="tabla-wrap">
+  <table>
+    <thead><tr><th>Concepto</th><th>Dato</th></tr></thead>
+    <tbody>
+      <tr><td>Test de Turing</td><td>1950</td></tr>
+      <tr><td>Conferencia de Dartmouth (término «IA»)</td><td>1956, John McCarthy</td></tr>
+      <tr><td>Arquitectura Transformer</td><td>2017</td></tr>
+      <tr><td>Requisitos de la IA fiable (Grupo de Expertos, 2019)</td><td>7</td></tr>
+      <tr><td>Niveles de riesgo del Reglamento de IA</td><td>4 (inaceptable, alto, limitado, mínimo)</td></tr>
+      <tr><td>Reglamento de IA</td><td>Reglamento (UE) 2024/1689; en vigor 1-8-2024</td></tr>
+      <tr><td>Prohibiciones y alfabetización en IA</td><td>2 de febrero de 2025</td></tr>
+      <tr><td>Modelos de uso general (GPAI)</td><td>2 de agosto de 2025</td></tr>
+      <tr><td>Aplicación general y transparencia (art. 50)</td><td>2 de agosto de 2026</td></tr>
+      <tr><td>Alto riesgo Anexo III / Anexo I (tras el Ómnibus, Reg. 2026/1744)</td><td>2-12-2027 / 2-8-2028</td></tr>
+      <tr><td>Multa máxima por prácticas prohibidas</td><td>35 M€ o 7 %</td></tr>
+      <tr><td>Multa máxima por otras obligaciones</td><td>15 M€ o 3 %</td></tr>
+      <tr><td>Multa máxima por información incorrecta</td><td>7,5 M€ o 1 %</td></tr>
+      <tr><td>Riesgo sistémico en modelos de uso general</td><td>&gt; 10<sup>25</sup> FLOP</td></tr>
+      <tr><td>Áreas de alto riesgo del Anexo III</td><td>8</td></tr>
+      <tr><td>AESIA</td><td>RD 729/2023; sede en A Coruña</td></tr>
+      <tr><td>Características del data warehouse (Inmon)</td><td>4: orientado a temas, integrado, no volátil, variante en el tiempo</td></tr>
+      <tr><td>Perspectivas del Cuadro de Mando Integral</td><td>4 (financiera, cliente, procesos internos, aprendizaje y crecimiento)</td></tr>
+      <tr><td>Propiedades ACID</td><td>4</td></tr>
+      <tr><td>Tipos de SCD habituales</td><td>1 (sobrescribe), 2 (nuevo registro), 3 (nueva columna)</td></tr>
+      <tr><td>Reglas de Codd para OLAP</td><td>12 (1993)</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="trampas">
+  <h2>14. Trampas típicas de examen</h2>
+  <ul>
+    <li><strong>Turing</strong> propone el test (1950); <strong>McCarthy</strong> bautiza la disciplina (1956).</li>
+    <li>La IA que existe hoy es <strong>débil o estrecha</strong>; la <strong>general</strong> y la <strong>superinteligencia</strong> son hipotéticas.</li>
+    <li><strong>IA ⊃ aprendizaje automático ⊃ aprendizaje profundo.</strong> No al revés.</li>
+    <li><strong>Supervisado = con etiquetas</strong> (clasificación y regresión); <strong>no supervisado = sin etiquetas</strong> (clustering, PCA); <strong>refuerzo = recompensas</strong>.</li>
+    <li><strong>Precisión</strong> (VP / (VP + FP)) no es lo mismo que <strong>exhaustividad</strong> (VP / (VP + FN)) ni que <strong>exactitud</strong>.</li>
+    <li><strong>Sobreajuste:</strong> bien en entrenamiento y mal con datos nuevos. <strong>Subajuste:</strong> mal en ambos.</li>
+    <li>La <strong>alucinación</strong> es contenido plausible pero falso; <strong>RAG</strong> sirve para reducirla fundamentando la respuesta en documentos.</li>
+    <li>El <strong>Reglamento de IA</strong> se basa en el <strong>riesgo</strong> del uso, no en la tecnología. Es un <strong>reglamento</strong> (no una directiva).</li>
+    <li><strong>Prohibido</strong> ≠ <strong>alto riesgo</strong> ≠ <strong>transparencia</strong>: no confundir niveles. Un chatbot es, por regla general, riesgo limitado (transparencia).</li>
+    <li>La selección de personal es <strong>alto riesgo</strong> (Anexo III), no prohibida. La inferencia de emociones en el trabajo <strong>sí está prohibida</strong>.</li>
+    <li>La <strong>AESIA</strong> tiene sede en <strong>A Coruña</strong>; no confundir con la <strong>AEPD</strong> (protección de datos).</li>
+    <li>Fechas del Reglamento: comprueba si la pregunta se refiere al <strong>texto original</strong> o al modificado por el <strong>Ómnibus</strong>.</li>
+    <li><strong>ETL:</strong> extracción, transformación y <strong>carga</strong>. Un <strong>data lake</strong> guarda datos en bruto; el <strong>data warehouse</strong>, datos estructurados y modelados.</li>
+    <li>La <strong>tabla de hechos</strong> guarda las medidas; las <strong>dimensiones</strong>, el contexto. <strong>Estrella</strong> = desnormalizado; <strong>copo de nieve</strong> = normalizado.</li>
+    <li><strong>Inmon</strong> = descendente y normalizado; <strong>Kimball</strong> = ascendente y dimensional.</li>
+    <li><strong>Slice</strong> fija un valor en <strong>una</strong> dimensión; <strong>dice</strong> selecciona en <strong>varias</strong>. <strong>Pivot</strong> solo gira la vista.</li>
+    <li><strong>Roll-up</strong> agrega (sube); <strong>drill-down</strong> detalla (baja).</li>
+    <li><strong>MOLAP</strong> = cubos propios; <strong>ROLAP</strong> = relacional; <strong>HOLAP</strong> = mezcla.</li>
+    <li><strong>OLTP:</strong> normalizado, muchas transacciones cortas, datos actuales. <strong>OLAP:</strong> desnormalizado, consultas de lectura complejas, datos históricos.</li>
+    <li>El <strong>Cuadro de Mando Integral</strong> tiene <strong>cuatro</strong> perspectivas; la tecnológica <strong>no</strong> es una de ellas.</li>
+    <li>Los resultados de la IA generativa <strong>no son vinculantes</strong> por sí mismos: la responsabilidad de verificarlos es de la persona usuaria.</li>
+  </ul>
+  <div class="note">Antes del examen, contrasta las fechas y los importes del Reglamento de IA con la <strong>versión consolidada en EUR-Lex</strong> y con el temario oficial de la convocatoria: la norma ha sido modificada en 2026 y la ley española de gobernanza de la IA estaba en tramitación.</div>
+</section>
+
+<section id="textos">
+  <h2>15. Textos y definiciones clave</h2>
+
+  <div class="articulo">
+    <h3>Art. 3.1 Reglamento (UE) 2024/1689: «sistema de IA»</h3>
+    <p>Un sistema basado en una máquina que está diseñado para funcionar con distintos niveles de autonomía y que puede mostrar capacidad de adaptación tras el despliegue, y que, para objetivos explícitos o implícitos, infiere de la información de entrada que recibe la manera de generar resultados de salida, como predicciones, contenidos, recomendaciones o decisiones, que pueden influir en entornos físicos o virtuales.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Art. 22.1 RGPD: decisiones individuales automatizadas</h3>
+    <p>Todo interesado tendrá derecho a no ser objeto de una decisión basada únicamente en el tratamiento automatizado, incluida la elaboración de perfiles, que produzca efectos jurídicos en él o le afecte significativamente de modo similar.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Definición de data warehouse (Inmon)</h3>
+    <p>Una colección de datos orientada a temas, integrada, no volátil y variante en el tiempo, que apoya el proceso de toma de decisiones de la dirección.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Propiedades ACID de una transacción</h3>
+    <ol>
+      <li><strong>Atomicidad:</strong> todas las operaciones de la transacción se completan o ninguna.</li>
+      <li><strong>Consistencia:</strong> la transacción deja la base de datos en un estado válido.</li>
+      <li><strong>Aislamiento:</strong> el resultado es equivalente a ejecutar las transacciones de forma secuencial.</li>
+      <li><strong>Durabilidad:</strong> los cambios confirmados no se pierden.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Directrices éticas para una IA fiable: siete requisitos</h3>
+    <ol>
+      <li>Acción y supervisión humanas.</li>
+      <li>Solidez técnica y seguridad.</li>
+      <li>Privacidad y gobernanza de datos.</li>
+      <li>Transparencia.</li>
+      <li>Diversidad, no discriminación y equidad.</li>
+      <li>Bienestar social y ambiental.</li>
+      <li>Rendición de cuentas.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="test">
+  <h2>16. Test de práctica (60 preguntas)</h2>
+  <p>Cuatro opciones por pregunta y una sola correcta. Pulsa una opción para ver la corrección y la explicación. La posición de la respuesta correcta se reparte al azar y por igual entre A, B, C y D cada vez que cargas la página o pulsas «Reiniciar».</p>
+  <div class="test-bar" role="status" aria-live="polite">
+    <span>Respondidas: <span class="cifra" id="n-resp">0</span>/<span id="n-total">0</span></span>
+    <span class="ok-t">Aciertos: <span class="cifra" id="n-ok">0</span></span>
+    <span class="ko-t">Fallos: <span class="cifra" id="n-ko">0</span></span>
+    <button class="reiniciar" id="btn-reiniciar" type="button">Reiniciar</button>
+  </div>
+  <p class="resultado-final" id="resultado-final"></p>
+  <noscript><p class="note">El test necesita JavaScript activado.</p></noscript>
+  <div id="test-contenedor"></div>
+</section>
+
+<footer>Fundamentos de IA · Uso responsable y riesgos · Inteligencia de negocio · OLTP y OLAP</footer>
+</div>
+
+<script id="datos" type="application/json">
+{
+"bloques": [
+  "Fundamentos de la inteligencia artificial",
+  "Aprendizaje automático y tecnologías asociadas",
+  "Áreas de aplicación",
+  "Uso responsable, riesgos y normativa",
+  "Inteligencia de negocio, almacenes de datos y cuadros de mando",
+  "OLTP y OLAP"
+],
+"preguntas": [
+  {"b":0,"q":"¿Quién propuso el término «inteligencia artificial» para el seminario de Dartmouth de 1956?","ok":"John McCarthy","ko":["Alan Turing","Herbert Simon","Norbert Wiener"],"e":"El término lo propuso John McCarthy. Alan Turing publicó en 1950 el artículo en el que plantea el test de Turing."},
+  {"b":0,"q":"El test de Turing, planteado en 1950, tiene como finalidad:","ok":"Evaluar si una máquina imita la conversación humana","ko":["Medir la capacidad de cálculo de un microprocesador","Verificar que un programa finaliza en tiempo finito","Clasificar los problemas según su complejidad temporal"],"e":"El juego de imitación comprueba si un interrogador puede distinguir a una máquina de una persona a través de una conversación."},
+  {"b":0,"q":"Un sistema que solo juega al ajedrez, aunque lo haga mejor que cualquier persona, es un ejemplo de:","ok":"IA estrecha o débil","ko":["IA general (AGI)","Superinteligencia artificial","IA fuerte con conciencia propia"],"e":"Resuelve una tarea concreta: es IA estrecha (débil). Toda la IA existente actualmente es de este tipo."},
+  {"b":0,"q":"Señale cuál NO es un componente de un sistema experto clásico:","ok":"Capas convolucionales","ko":["Base de conocimiento","Motor de inferencia","Módulo de explicación"],"e":"Las capas convolucionales son propias de las redes neuronales CNN. Un sistema experto se compone de base de conocimiento, motor de inferencia, módulo de explicación e interfaz."},
+  {"b":0,"q":"La IA simbólica, también llamada clásica, se basa principalmente en:","ok":"Representar el conocimiento con reglas y lógica formal","ko":["Aprender patrones a partir de grandes volúmenes de datos","Optimizar pesos sinápticos mediante retropropagación","Predecir la siguiente palabra con modelos estadísticos"],"e":"La IA simbólica codifica el conocimiento de forma explícita mediante reglas, lógica y ontologías. Las otras opciones describen enfoques basados en datos (conexionistas)."},
+  {"b":0,"q":"Según el Reglamento (UE) 2024/1689, un «sistema de IA» infiere de la información de entrada cómo generar resultados como:","ok":"Predicciones, contenidos, recomendaciones o decisiones","ko":["Exclusivamente decisiones automatizadas sobre personas","Únicamente clasificaciones sobre datos estructurados","Solo respuestas en lenguaje natural a preguntas humanas"],"e":"El art. 3.1 menciona predicciones, contenidos, recomendaciones o decisiones que pueden influir en entornos físicos o virtuales."},
+  {"b":0,"q":"¿Qué arquitectura, presentada en 2017 en el artículo «Attention Is All You Need», sustenta los grandes modelos de lenguaje actuales?","ok":"Transformers con autoatención","ko":["Redes convolucionales (CNN)","Redes adversarias generativas","Mapas autoorganizados (SOM)"],"e":"La arquitectura Transformer, basada en el mecanismo de autoatención, es la base de los LLM. Las GAN son de 2014."},
+  {"b":0,"q":"Los llamados «inviernos de la IA» fueron periodos caracterizados por:","ok":"Caída de la inversión por expectativas incumplidas","ko":["Un fuerte aumento de la financiación en investigación","El abandono definitivo de los sistemas basados en reglas","La prohibición legal de investigar con redes neuronales"],"e":"Tras expectativas exageradas que no se cumplieron, disminuyeron la financiación y el interés en la IA."},
+
+  {"b":1,"q":"En el aprendizaje supervisado, el conjunto de entrenamiento está formado por:","ok":"Ejemplos de entrada con su salida esperada","ko":["Datos de entrada sin ninguna etiqueta asociada","Recompensas obtenidas al interactuar con un entorno","Agrupaciones descubiertas automáticamente por el algoritmo"],"e":"El aprendizaje supervisado emplea datos etiquetados: cada entrada va acompañada de la salida correcta."},
+  {"b":1,"q":"El algoritmo k-means es un ejemplo de aprendizaje:","ok":"No supervisado, de agrupamiento o clustering","ko":["Supervisado orientado a regresión lineal","Por refuerzo basado en recompensas y castigos","Semisupervisado con etiquetas parciales"],"e":"k-means agrupa datos sin etiquetar en k grupos según su similitud: aprendizaje no supervisado."},
+  {"b":1,"q":"¿Qué paradigma busca que un agente aprenda maximizando una recompensa acumulada?","ok":"Aprendizaje por refuerzo","ko":["Aprendizaje no supervisado","Reducción de dimensionalidad","Aprendizaje supervisado clásico"],"e":"En el aprendizaje por refuerzo el agente interactúa con un entorno y aprende una política que maximiza la recompensa a largo plazo."},
+  {"b":1,"q":"Un modelo con error muy bajo en entrenamiento pero elevado con datos nuevos presenta:","ok":"Sobreajuste (overfitting)","ko":["Subajuste (underfitting)","Desvanecimiento del gradiente","Sesgo de selección en el test"],"e":"El modelo ha memorizado los datos de entrenamiento y no generaliza. En el subajuste el error es alto también en entrenamiento."},
+  {"b":1,"q":"En un clasificador, la precisión (precision) se calcula como:","ok":"VP / (VP + FP)","ko":["VP / (VP + FN)","(VP + VN) / total","VN / (VN + FP)"],"e":"VP / (VP + FN) es la exhaustividad (recall); (VP + VN) / total es la exactitud; VN / (VN + FP) es la especificidad."},
+  {"b":1,"q":"¿Qué algoritmo ajusta los pesos de una red neuronal propagando el error hacia las capas anteriores?","ok":"Retropropagación (backpropagation)","ko":["Búsqueda A* con heurística admisible","Poda alfa-beta sobre el árbol de juego","Encadenamiento hacia delante de reglas"],"e":"La retropropagación calcula los gradientes del error capa por capa, y el descenso del gradiente actualiza los pesos."},
+  {"b":1,"q":"¿Qué tipo de red neuronal es especialmente adecuada para el reconocimiento de imágenes?","ok":"Redes convolucionales (CNN)","ko":["Perceptrón simple de una capa","Red de Hopfield asociativa","Máquina de Boltzmann restringida"],"e":"Las CNN aplican filtros convolucionales que detectan patrones locales en imágenes."},
+  {"b":1,"q":"En el ámbito de los LLM, se denomina «alucinación» a:","ok":"La generación de contenido plausible pero falso","ko":["La caída del rendimiento por falta de memoria RAM","El ajuste excesivo a los datos de entrenamiento","La duplicación involuntaria de los parámetros del modelo"],"e":"Una alucinación es una respuesta verosímil pero incorrecta o inventada. Es un riesgo propio de la IA generativa."},
+  {"b":1,"q":"La técnica RAG (Retrieval-Augmented Generation) consiste en:","ok":"Recuperar documentos externos para fundamentar la respuesta","ko":["Reentrenar completamente el modelo con cada consulta nueva","Comprimir el modelo para ejecutarlo en dispositivos móviles","Generar datos sintéticos para ampliar el conjunto de test"],"e":"RAG busca información en una fuente externa y la incorpora al prompt, lo que reduce las alucinaciones y permite usar datos actualizados."},
+  {"b":1,"q":"¿Qué es un token en el procesamiento de lenguaje natural con LLM?","ok":"Fragmento de texto que el modelo procesa como unidad","ko":["Credencial de autenticación para acceder a la API","Parámetro numérico que se ajusta durante el entrenamiento","Frase completa que el modelo almacena en su memoria"],"e":"Un token es una palabra o parte de una palabra. La ventana de contexto se mide en tokens."},
+  {"b":1,"q":"El «fine-tuning» de un modelo preentrenado consiste en:","ok":"Reajustarlo con datos propios de una tarea concreta","ko":["Eliminar capas internas para reducir el consumo energético","Cambiar su licencia para permitir un uso comercial","Verificar manualmente cada una de sus respuestas"],"e":"El ajuste fino continúa el entrenamiento de un modelo ya preentrenado con un conjunto de datos específico."},
+  {"b":1,"q":"Las siglas CRISP-DM se refieren a:","ok":"Metodología estándar de proyectos de minería de datos","ko":["Lenguaje de consulta para almacenes de datos relacionales","Protocolo de cifrado de datos en tránsito entre servidores","Formato estándar de intercambio de modelos de IA"],"e":"CRISP-DM (Cross-Industry Standard Process for Data Mining) define fases: comprensión del negocio, de los datos, preparación, modelado, evaluación y despliegue."},
+
+  {"b":2,"q":"El mantenimiento predictivo en la industria mediante IA se basa en:","ok":"Anticipar fallos de máquinas analizando datos de sensores","ko":["Sustituir las revisiones legales por informes automáticos","Planificar las vacaciones del personal según la demanda","Reducir el consumo eléctrico apagando los equipos sin uso"],"e":"Se entrenan modelos con datos históricos de sensores para predecir averías antes de que ocurran."},
+  {"b":2,"q":"¿Cuál es un ejemplo de aplicación de la visión por computador?","ok":"Detección de defectos en una cadena de producción","ko":["Traducción automática de documentos administrativos","Recomendación de películas según el historial de usuario","Transcripción de reuniones a partir de grabaciones de voz"],"e":"La visión por computador analiza imágenes y vídeo. Las otras opciones son PLN, sistemas de recomendación y reconocimiento de voz."},
+  {"b":2,"q":"Los asistentes conversacionales (chatbots) de una sede electrónica emplean principalmente:","ok":"Técnicas de procesamiento del lenguaje natural","ko":["Criptografía asimétrica de clave pública","Virtualización de servidores y contenedores","Balanceo de carga entre servidores web"],"e":"Interpretar y generar texto en lenguaje humano es el campo del procesamiento del lenguaje natural (PLN)."},
+
+  {"b":3,"q":"Según las Directrices éticas para una IA fiable (2019), una IA fiable debe ser:","ok":"Lícita, ética y técnicamente robusta","ko":["Rápida, económica y fácilmente escalable","Abierta, gratuita y auditable por terceros","Autónoma, opaca y de alta capacidad predictiva"],"e":"Las tres componentes son licitud, ética y robustez, técnica y social."},
+  {"b":3,"q":"¿Cuál NO es uno de los siete requisitos de la IA fiable del Grupo de Expertos de Alto Nivel?","ok":"Rentabilidad económica del sistema","ko":["Solidez técnica y seguridad","Privacidad y gobernanza de datos","Bienestar social y ambiental"],"e":"Los siete requisitos son: acción y supervisión humanas; solidez técnica y seguridad; privacidad y gobernanza de datos; transparencia; diversidad, no discriminación y equidad; bienestar social y ambiental; rendición de cuentas."},
+  {"b":3,"q":"El Reglamento (UE) 2024/1689 sigue un enfoque basado en:","ok":"El nivel de riesgo del sistema de IA","ko":["La tecnología empleada por el proveedor","El tamaño de la empresa desarrolladora","El país de origen del algoritmo"],"e":"Clasifica los sistemas por riesgo: inaceptable (prohibido), alto, limitado (transparencia) y mínimo."},
+  {"b":3,"q":"Según el Reglamento de IA, ¿cuál de estas prácticas está prohibida (riesgo inaceptable)?","ok":"Puntuación social de personas por su comportamiento","ko":["Uso de chatbots en la atención al cliente","Filtros antispam basados en aprendizaje automático","Sistemas de recomendación de contenidos en plataformas"],"e":"La puntuación social que provoca un trato perjudicial injustificado está prohibida (art. 5). Los chatbots solo tienen obligaciones de transparencia; el antispam es de riesgo mínimo."},
+  {"b":3,"q":"Los sistemas de IA destinados a la selección de personal y evaluación de candidatos se clasifican, según el Reglamento, como:","ok":"Sistemas de alto riesgo del Anexo III","ko":["Sistemas de riesgo mínimo sin obligaciones","Prácticas prohibidas en cualquier circunstancia","Sistemas de riesgo limitado, solo transparencia"],"e":"El empleo y la gestión de trabajadores es una de las ocho áreas del Anexo III. Lo que sí se prohíbe es inferir emociones en el trabajo."},
+  {"b":3,"q":"Las obligaciones de transparencia del art. 50 del Reglamento de IA (por ejemplo, informar de que se interactúa con un chatbot) forman parte de la aplicación general del Reglamento desde:","ok":"El 2 de agosto de 2026","ko":["El 2 de febrero de 2025","El 2 de agosto de 2025","El 2 de diciembre de 2027"],"e":"Febrero de 2025: prohibiciones. Agosto de 2025: modelos de uso general. Agosto de 2026: aplicación general y transparencia. Diciembre de 2027: alto riesgo del Anexo III tras el Ómnibus."},
+  {"b":3,"q":"Tras el Reglamento (UE) 2026/1744 (Ómnibus digital de IA), las obligaciones de los sistemas de alto riesgo del Anexo III se aplican desde:","ok":"El 2 de diciembre de 2027","ko":["El 2 de agosto de 2026","El 2 de agosto de 2028","El 1 de agosto de 2024"],"e":"El Ómnibus aplazó el Anexo III al 2-12-2027 (la fecha original era 2-8-2026) y el Anexo I al 2-8-2028. El 1-8-2024 es la fecha de entrada en vigor."},
+  {"b":3,"q":"La sanción máxima por incumplir las prohibiciones del art. 5 del Reglamento de IA puede alcanzar:","ok":"35 millones de euros o el 7 % de la facturación mundial","ko":["10 millones de euros o el 2 % de la facturación mundial","20 millones de euros o el 4 % de la facturación mundial","15 millones de euros o el 3 % de la facturación mundial"],"e":"35 M€ o 7 % para prácticas prohibidas; 15 M€ o 3 % para otras obligaciones; 7,5 M€ o 1 % para información incorrecta."},
+  {"b":3,"q":"El artículo 22 del RGPD reconoce al interesado el derecho a:","ok":"No ser objeto de decisiones basadas solo en tratamiento automatizado","ko":["Obtener la portabilidad de sus datos entre distintos responsables","Solicitar la limitación del tratamiento durante un tiempo indefinido","Oponerse a cualquier tratamiento de datos realizado por la Administración"],"e":"El art. 22 protege frente a decisiones basadas únicamente en tratamientos automatizados, incluida la elaboración de perfiles, que produzcan efectos jurídicos o similares. La portabilidad está en el art. 20."},
+  {"b":3,"q":"El ataque que consiste en manipular los datos de entrenamiento para alterar el comportamiento futuro de un modelo se denomina:","ok":"Envenenamiento de datos (data poisoning)","ko":["Inyección SQL sobre la base de datos","Desbordamiento de búfer en el servidor","Suplantación de identidad mediante phishing"],"e":"En el data poisoning el atacante contamina los datos de entrenamiento. Los ataques adversarios, en cambio, manipulan la entrada de un modelo ya entrenado."},
+  {"b":3,"q":"La «caja negra» en los modelos de IA alude a la dificultad de:","ok":"Explicar por qué el modelo produce un resultado concreto","ko":["Almacenar grandes volúmenes de datos de entrenamiento","Instalar el modelo en servidores con poca capacidad","Garantizar la disponibilidad del servicio las 24 horas"],"e":"Es un problema de opacidad y explicabilidad. La IA explicable (XAI) busca mitigarlo con técnicas como LIME o SHAP."},
+  {"b":3,"q":"En España, ¿qué organismo, creado por el RD 729/2023 y con sede en A Coruña, supervisa la inteligencia artificial?","ok":"La AESIA","ko":["La AEPD","El CCN-CERT","La CNMC"],"e":"La Agencia Española de Supervisión de la Inteligencia Artificial (AESIA) es la autoridad de vigilancia del Reglamento de IA para gran parte de los sistemas. La AEPD supervisa la protección de datos."},
+
+  {"b":4,"q":"Un almacén de datos (data warehouse), según Inmon, es una colección de datos orientada a temas, integrada, no volátil y:","ok":"Variable en el tiempo (histórica)","ko":["Transaccional en tiempo real","Normalizada en cuarta forma normal","Distribuida entre sistemas fuente"],"e":"Las cuatro características de Inmon son: orientado a temas, integrado, no volátil y variante en el tiempo."},
+  {"b":4,"q":"En un proceso ETL, las siglas corresponden a:","ok":"Extracción, transformación y carga","ko":["Evaluación, transmisión y localización","Exportación, traducción y limpieza","Enrutamiento, tratamiento y logística"],"e":"ETL: Extract, Transform, Load. En ELT la transformación se hace después de cargar los datos."},
+  {"b":4,"q":"En el modelo dimensional, la tabla central que almacena las medidas numéricas de un proceso de negocio se denomina:","ok":"Tabla de hechos","ko":["Tabla de dimensión","Tabla de referencia","Tabla de relación"],"e":"La tabla de hechos guarda las medidas y las claves externas hacia las dimensiones, que aportan el contexto."},
+  {"b":4,"q":"Un esquema en estrella (star schema) se caracteriza porque:","ok":"Las dimensiones desnormalizadas rodean a una tabla de hechos","ko":["Las dimensiones se normalizan en múltiples tablas jerárquicas","Existen varias tablas de hechos sin dimensiones compartidas","Todas las tablas se relacionan mediante claves externas circulares"],"e":"El esquema en estrella tiene una tabla de hechos central y dimensiones desnormalizadas. La normalización de dimensiones corresponde al copo de nieve."},
+  {"b":4,"q":"En un esquema en copo de nieve (snowflake), respecto al esquema en estrella:","ok":"Las dimensiones se normalizan en tablas relacionadas","ko":["Se elimina por completo la tabla de hechos central","Todas las medidas se almacenan en las dimensiones","Se prohíben las jerarquías dentro de las dimensiones"],"e":"El copo de nieve reduce redundancia normalizando las dimensiones, a costa de más uniones (joins)."},
+  {"b":4,"q":"Los enfoques de construcción de un almacén de datos de Inmon y Kimball se diferencian en que Kimball propone:","ok":"Construir data marts dimensionales y integrarlos de forma ascendente","ko":["Crear primero un almacén corporativo normalizado y derivar los marts","Eliminar la capa de integración y consultar directamente las fuentes","Almacenar solo datos agregados sin ningún detalle histórico"],"e":"Kimball es ascendente (bottom-up) y dimensional. Inmon es descendente: primero el almacén corporativo normalizado."},
+  {"b":4,"q":"¿Qué tipo de analítica responde a la pregunta «¿qué debería hacer?»","ok":"Analítica prescriptiva","ko":["Analítica descriptiva","Analítica diagnóstica","Analítica predictiva"],"e":"Descriptiva: qué pasó. Diagnóstica: por qué pasó. Predictiva: qué pasará. Prescriptiva: qué hacer."},
+  {"b":4,"q":"Un data lake se diferencia de un data warehouse en que el primero:","ok":"Almacena datos en bruto, sin esquema previo definido","ko":["Solo admite datos estructurados y normalizados","Exige modelar las dimensiones antes de cargar datos","Se limita a datos agregados de ventas anuales"],"e":"El data lake guarda datos de cualquier tipo tal cual llegan y aplica el esquema en la lectura (schema-on-read)."},
+  {"b":4,"q":"Una dimensión de variación lenta (SCD) de tipo 2 gestiona los cambios:","ok":"Conservando el histórico con un nuevo registro","ko":["Sobrescribiendo el valor anterior sin guardar historial","Añadiendo una columna con el valor anterior","Eliminando el registro y creando un nuevo hecho"],"e":"Tipo 1: sobrescribe. Tipo 2: nuevo registro con fechas de vigencia. Tipo 3: columna adicional con el valor anterior."},
+  {"b":4,"q":"En un modelo dimensional, la dimensión Tiempo con niveles día, mes, trimestre y año es un ejemplo de:","ok":"Jerarquía definida dentro de una dimensión","ko":["Tabla de hechos de granularidad mensual","Medida calculada a partir de varias fuentes","Clave subrogada de la tabla de hechos"],"e":"Una jerarquía organiza los atributos de una dimensión en niveles de agregación, lo que permite operaciones de roll-up y drill-down."},
+  {"b":4,"q":"El Cuadro de Mando Integral (Balanced Scorecard) de Kaplan y Norton incluye cuatro perspectivas. ¿Cuál NO forma parte de ellas?","ok":"Perspectiva tecnológica","ko":["Perspectiva financiera","Perspectiva del cliente","Perspectiva de procesos internos"],"e":"Las cuatro perspectivas son: financiera, cliente, procesos internos y aprendizaje y crecimiento."},
+  {"b":4,"q":"En un cuadro de mando, la capacidad de pasar de un dato agregado a su detalle se denomina:","ok":"Drill-down o desglose","ko":["Roll-up o consolidación","Slice o corte de cubo","Pivot o rotación de ejes"],"e":"Drill-down baja a un nivel más detallado; roll-up hace lo contrario; slice fija un valor de una dimensión; pivot rota la vista."},
+  {"b":4,"q":"Un KPI (Key Performance Indicator) es:","ok":"Indicador clave del grado de cumplimiento de un objetivo","ko":["Un protocolo de intercambio de datos entre sistemas","Un tipo de cubo multidimensional de datos agregados","Un lenguaje de definición de esquemas dimensionales"],"e":"Un KPI mide el rendimiento respecto a un objetivo. Debe ser específico, medible, alcanzable, relevante y con plazo (SMART)."},
+  {"b":4,"q":"Un cuadro de mando de nivel operativo se caracteriza por:","ok":"Mostrar indicadores de actividad diaria casi en tiempo real","ko":["Definir la estrategia corporativa a varios años vista","Evaluar los resultados anuales del conjunto de la organización","Analizar tendencias históricas de varios ejercicios cerrados"],"e":"El cuadro operativo se actualiza con alta frecuencia para supervisar procesos del día a día. El estratégico se orienta a la alta dirección y al largo plazo."},
+  {"b":4,"q":"En la visualización de un cuadro de mando, ¿qué práctica se considera recomendable?","ok":"Limitar el número de indicadores y destacar los críticos","ko":["Incluir el máximo de gráficos para no ocultar información","Utilizar efectos 3D para mejorar la legibilidad","Cambiar los colores de cada indicador de forma aleatoria"],"e":"Un buen dashboard muestra pocos indicadores, con jerarquía visual y colores con significado. Los efectos 3D y la saturación dificultan la lectura."},
+
+  {"b":5,"q":"¿Cuál de las siguientes características corresponde a un sistema OLTP?","ok":"Gran número de transacciones cortas de lectura y escritura","ko":["Consultas complejas sobre grandes volúmenes históricos","Datos desnormalizados orientados al análisis multidimensional","Pocos usuarios, normalmente analistas y directivos"],"e":"OLTP gestiona la operativa diaria: muchas transacciones breves y concurrentes. Las otras opciones describen OLAP."},
+  {"b":5,"q":"Señale la afirmación correcta sobre los sistemas OLAP:","ok":"Se optimizan para consultas analíticas sobre datos históricos","ko":["Priorizan la inserción concurrente de miles de transacciones","Mantienen únicamente los datos actuales y operativos","Se diseñan siempre con un modelo en tercera forma normal"],"e":"OLAP está orientado a lectura y análisis de datos históricos, habitualmente con modelo dimensional desnormalizado."},
+  {"b":5,"q":"Las siglas ACID, propias de las transacciones en bases de datos OLTP, significan:","ok":"Atomicidad, consistencia, aislamiento y durabilidad","ko":["Almacenamiento, concurrencia, integridad y disponibilidad","Autenticación, confidencialidad, integridad y disponibilidad","Atomicidad, concurrencia, indexación y durabilidad"],"e":"ACID: Atomicity, Consistency, Isolation, Durability. Confidencialidad, integridad y disponibilidad son las dimensiones de seguridad."},
+  {"b":5,"q":"Una base de datos OLTP suele diseñarse con un modelo:","ok":"Normalizado, normalmente en tercera forma normal","ko":["Desnormalizado, con tablas de hechos y dimensiones","Multidimensional, con cubos de datos precalculados","Jerárquico, sin relaciones entre las entidades"],"e":"OLTP se normaliza para evitar redundancias y asegurar la integridad en las escrituras. El modelo dimensional es propio de OLAP."},
+  {"b":5,"q":"En un cubo OLAP, la operación que fija un único valor de una dimensión y obtiene un subcubo se denomina:","ok":"Slice (corte)","ko":["Dice (dado)","Pivot (rotación)","Roll-up (consolidación)"],"e":"Slice fija un valor en una dimensión. Dice selecciona valores o rangos en varias dimensiones."},
+  {"b":5,"q":"La operación OLAP «dice» consiste en:","ok":"Seleccionar un subcubo fijando varias dimensiones","ko":["Rotar los ejes del cubo para cambiar la vista","Subir de nivel en una jerarquía agregando datos","Bajar al nivel de máximo detalle de la dimensión"],"e":"Dice extrae un subcubo restringiendo varias dimensiones a la vez. Rotar ejes es pivot; subir es roll-up; bajar es drill-down."},
+  {"b":5,"q":"Un servidor OLAP que almacena los datos en estructuras multidimensionales propias y precalcula agregaciones es de tipo:","ok":"MOLAP","ko":["ROLAP","HOLAP","DOLAP"],"e":"MOLAP usa cubos multidimensionales propios; ROLAP, tablas relacionales; HOLAP, un híbrido de ambos."},
+  {"b":5,"q":"El lenguaje de consulta diseñado para acceder a datos de cubos multidimensionales (OLAP) es:","ok":"MDX (Multidimensional Expressions)","ko":["XQuery (consulta de documentos XML)","SPARQL (consulta de grafos RDF)","PL/SQL (procedimientos almacenados)"],"e":"MDX es el lenguaje estándar de facto para cubos OLAP. XQuery consulta XML y SPARQL consulta grafos RDF."},
+  {"b":5,"q":"El rendimiento de una carga de trabajo OLTP se mide habitualmente en:","ok":"Transacciones procesadas por segundo","ko":["Tiempo de refresco de los cubos","Número de dimensiones del modelo","Volumen de histórico agregado"],"e":"En OLTP importa el número de transacciones por segundo y el tiempo de respuesta en milisegundos."},
+  {"b":5,"q":"La operación OLAP de «roll-up» consiste en:","ok":"Agregar datos subiendo de nivel en una jerarquía","ko":["Descender al detalle más fino de una dimensión","Fijar un valor concreto en una de las dimensiones","Intercambiar las filas por las columnas del informe"],"e":"Roll-up consolida (por ejemplo, de mes a año). Su operación inversa es drill-down."}
+]
+}
+</script>
+
+<script>
+(function () {
+  var datos = JSON.parse(document.getElementById('datos').textContent);
+  var bloques = datos.bloques;
+  var preguntas = datos.preguntas;
+  var cont = document.getElementById('test-contenedor');
+  var nResp = document.getElementById('n-resp');
+  var nOk = document.getElementById('n-ok');
+  var nKo = document.getElementById('n-ko');
+  var nTotal = document.getElementById('n-total');
+  var final = document.getElementById('resultado-final');
+  var letras = ['A', 'B', 'C', 'D'];
+  var resp = 0, ok = 0, ko = 0;
+
+  function mezclar(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // Posiciones de la correcta: repartidas por igual entre A, B, C y D, en orden aleatorio
+  function posicionesEquilibradas(n) {
+    var p = [];
+    for (var i = 0; i < n; i++) p.push(i % 4);
+    return mezclar(p);
+  }
+
+  function actualizar() {
+    nResp.textContent = resp;
+    nOk.textContent = ok;
+    nKo.textContent = ko;
+    if (resp === preguntas.length) {
+      var nota = (ok / preguntas.length * 10).toFixed(1).replace('.', ',');
+      final.textContent = 'Resultado final: ' + ok + ' aciertos de ' + preguntas.length + ' (' + nota + ' sobre 10)';
+      final.classList.add('visible');
+    } else {
+      final.classList.remove('visible');
+    }
+  }
+
+  function construir() {
+    cont.innerHTML = '';
+    resp = 0; ok = 0; ko = 0;
+    nTotal.textContent = preguntas.length;
+    var pos = posicionesEquilibradas(preguntas.length);
+    var bloqueActual = -1;
+
+    preguntas.forEach(function (p, idx) {
+      if (p.b !== bloqueActual) {
+        bloqueActual = p.b;
+        var h = document.createElement('h3');
+        h.textContent = bloques[p.b];
+        cont.appendChild(h);
+      }
+      var opciones = mezclar(p.ko.slice());
+      opciones.splice(pos[idx], 0, p.ok);
+
+      var caja = document.createElement('div');
+      caja.className = 'preg';
+
+      var enun = document.createElement('p');
+      enun.className = 'enun';
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = (idx + 1) + '.';
+      enun.appendChild(num);
+      enun.appendChild(document.createTextNode(p.q));
+      caja.appendChild(enun);
+
+      var lista = document.createElement('div');
+      lista.className = 'opciones';
+      var botones = [];
+      opciones.forEach(function (texto, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'op';
+        var l = document.createElement('span');
+        l.className = 'letra';
+        l.textContent = letras[i] + ')';
+        var t = document.createElement('span');
+        t.textContent = texto;
+        b.appendChild(l);
+        b.appendChild(t);
+        b.addEventListener('click', function () {
+          botones.forEach(function (x) { x.disabled = true; });
+          var acierto = (i === pos[idx]);
+          botones[pos[idx]].classList.add('correcta');
+          if (!acierto) b.classList.add('incorrecta');
+          caja.classList.add('resuelta');
+          resp++;
+          if (acierto) ok++; else ko++;
+          actualizar();
+        });
+        botones.push(b);
+        lista.appendChild(b);
+      });
+      caja.appendChild(lista);
+
+      var ex = document.createElement('div');
+      ex.className = 'explica';
+      var s = document.createElement('strong');
+      s.textContent = 'Respuesta correcta: ' + letras[pos[idx]] + '. ';
+      ex.appendChild(s);
+      ex.appendChild(document.createTextNode(p.e));
+      caja.appendChild(ex);
+
+      cont.appendChild(caja);
+    });
+    actualizar();
+  }
+
+  document.getElementById('btn-reiniciar').addEventListener('click', function () {
+    construir();
+    document.getElementById('test').scrollIntoView();
+  });
+
+  construir();
+})();
+</script>
+</body>
+</html>

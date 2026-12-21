@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACCESO ELECTRÓNICO, SEDES, IDENTIFICACIÓN Y SERVICIOS COMUNES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --card: #ffffff;
+  --text: #22252b;
+  --muted: #5d6470;
+  --accent: #8a1c2b;
+  --accent-soft: #f4e6e8;
+  --line: #e3e0d8;
+  --quote: #faf8f3;
+  --tip: #1f6b45;
+  --tip-soft: #e4f2ea;
+  --warn: #8a5a00;
+  --warn-soft: #fbf0d9;
+  --fun: #2a4f8f;
+  --fun-soft: #e6edf8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181b;
+    --card: #1f2125;
+    --text: #e8e6e1;
+    --muted: #a3a8b1;
+    --accent: #e08a97;
+    --accent-soft: #33252a;
+    --line: #34363c;
+    --quote: #25272c;
+    --tip: #7fd1a4;
+    --tip-soft: #1d2e25;
+    --warn: #f0c36a;
+    --warn-soft: #332a17;
+    --fun: #8fb4f0;
+    --fun-soft: #1d2638;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", Tahoma, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+header.hero {
+  padding: 40px 0 24px;
+  border-bottom: 3px solid var(--accent);
+  margin-bottom: 24px;
+}
+.kicker {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: .85rem;
+}
+h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; }
+.sub { margin: 0; color: var(--muted); font-size: 1rem; }
+
+nav.toc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+nav.toc strong { display: block; margin-bottom: 8px; }
+nav.toc ol {
+  margin: 0; padding-left: 1.3em;
+  columns: 2 260px; column-gap: 32px;
+}
+nav.toc li { margin: 2px 0; break-inside: avoid; }
+a { color: var(--accent); text-underline-offset: 3px; }
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  scroll-margin-top: 12px;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+h3 { margin: 22px 0 6px; font-size: 1.15rem; }
+h3 small { display: block; font-weight: 400; color: var(--muted); font-size: .9rem; }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 1.3em; }
+li { margin: 6px 0; }
+.note {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.truco {
+  background: var(--tip-soft);
+  border-left: 4px solid var(--tip);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.truco::before { content: "💡 Truco: "; font-weight: 700; color: var(--tip); }
+.trampa {
+  background: var(--warn-soft);
+  border-left: 4px solid var(--warn);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.trampa::before { content: "⚠️ Trampa típica: "; font-weight: 700; color: var(--warn); }
+.analogia {
+  background: var(--fun-soft);
+  border-left: 4px solid var(--fun);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+.analogia::before { content: "🎭 Imagínatelo: "; font-weight: 700; color: var(--fun); }
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: .85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.articulo {
+  background: var(--quote);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.articulo h3 { margin-top: 0; color: var(--accent); }
+.tabla { width: 100%; overflow-x: auto; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); color: var(--accent); }
+td strong { white-space: nowrap; }
+details {
+  background: var(--quote);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 10px 0;
+}
+summary { cursor: pointer; font-weight: 700; }
+details[open] summary { margin-bottom: 6px; }
+details .resp { color: var(--tip); font-weight: 700; }
+details .tr { display: block; margin-top: 6px; color: var(--tip); }
+footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 32px; }
+
+@media (max-width: 600px) {
+  body { font-size: 1.05rem; }
+  section { padding: 16px; }
+  header.hero { padding-top: 24px; }
+  th, td { padding: 6px 8px; font-size: .95rem; }
+}
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  section, nav.toc, .articulo, details { border-color: #ccc; break-inside: avoid; }
+  details { display: block; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Ley 39/2015 · Ley 40/2015 · RD 203/2021 · RD 1125/2024 · eIDAS</p>
+  <h1>ACCESO ELECTRÓNICO A LAS ADMINISTRACIONES: SEDES, IDENTIFICACIÓN Y SERVICIOS COMUNES</h1>
+  <p class="sub">Resumen de estudio orientado al test · Técnico Auxiliar de Informática (AGE) · Actualizado a diciembre de 2026</p>
+</header>
+
+<nav class="toc" aria-label="Índice">
+  <strong>Índice</strong>
+  <ol>
+    <li><a href="#estrategia">Cómo atacar este tema en el test</a></li>
+    <li><a href="#normas">Marco normativo: quién regula qué</a></li>
+    <li><a href="#porteros">Los tres porteros: portal, sede y PAGe</a></li>
+    <li><a href="#sedes">Sedes electrónicas (art. 38 Ley 40/2015)</a></li>
+    <li><a href="#canales">Canales, asistencia y derecho/obligación de relacionarse</a></li>
+    <li><a href="#ciudadano">Identificación y firma del ciudadano</a></li>
+    <li><a href="#admon">Identificación y firma de la Administración</a></li>
+    <li><a href="#clave">Cl@ve, certificados y eIDAS</a></li>
+    <li><a href="#registros">Apoderamientos, registros y notificaciones</a></li>
+    <li><a href="#infra">Infraestructuras y servicios comunes</a></li>
+    <li><a href="#gobernanza">Gobernanza TIC: CETIC, AEAD y servicios transversales</a></li>
+    <li><a href="#cifras">Chuleta de cifras</a></li>
+    <li><a href="#test">Preguntas tipo test con truco</a></li>
+  </ol>
+</nav>
+
+<section id="estrategia">
+  <h2>0. Cómo atacar este tema en el test</h2>
+  <ul>
+    <li><strong>Tres preguntas lo ordenan todo:</strong> ① <em>¿Quién se identifica?</em> El ciudadano (Ley 39/2015, arts. 9-12) o la Administración (Ley 40/2015, arts. 38-46). ② <em>¿Por dónde se entra?</em> Portal, sede, PAGe y canales. ③ <em>¿Con qué se trabaja por debajo?</em> Cl@ve, @firma, Red SARA, registros, DEHú y la gobernanza TIC.</li>
+    <li><strong>Los cuatro tipos de pregunta que caen:</strong> definiciones literales (sede, portal, actuación automatizada), «cuál NO es…» (principios, sistemas admitidos), cifras (5 años, 10 días naturales, 24 horas) y siglas (CSV, REA, PID, DIR3…).</li>
+    <li><strong>Para un TAI</strong> se pregunta con cariño la parte técnica: <em>sello electrónico</em> vs <em>CSV</em> vs <em>certificado de sitio web</em>, Cl@ve, @firma, Red SARA y la Agencia (AEAD). Dedícale tiempo.</li>
+    <li><strong>Penalización:</strong> comprueba en tu convocatoria cuánto resta un error. Si descartas al menos una opción, suele compensar contestar.</li>
+  </ul>
+  <div class="trampa">Los preparadores reciclan preguntas viejas. Lo que ha cambiado y debes tener actualizado: <strong>Ley 11/2007</strong> y <strong>RD 1671/2009</strong> (derogados; hoy manda el <strong>RD 203/2021</strong>) · <strong>RD 806/2014</strong> (derogado por el <strong>RD 1125/2024</strong>) · servicios «compartidos» → <strong>«transversales»</strong> · <strong>SGAD</strong> → <strong>Agencia Estatal de Administración Digital (AEAD)</strong> · <strong>subsedes</strong> → <strong>sedes electrónicas asociadas</strong> · eIDAS → <strong>eIDAS 2</strong> (cartera europea de identidad digital).</div>
+</section>
+
+<section id="normas">
+  <h2>1. Marco normativo: quién regula qué</h2>
+  <div class="tabla"><table>
+    <tr><th>Norma</th><th>Qué debes quedarte</th></tr>
+    <tr><td><strong>Ley 39/2015</strong> (LPACAP)</td><td>Lado del <strong>ciudadano</strong>: representación y registros de apoderamientos (arts. 5-6), identificación y firma (<strong>9-11</strong>), asistencia (<strong>12</strong>), derechos (13), obligación de relacionarse electrónicamente (<strong>14</strong>), registros (16), documentos y copias (26-28), notificaciones (41-43).</td></tr>
+    <tr><td><strong>Ley 40/2015</strong> (LRJSP)</td><td>Lado de la <strong>Administración</strong>: funcionamiento electrónico del sector público (<strong>arts. 38-46 bis</strong>): sede, portal, sello, CSV, firma del personal, archivo. Además, relaciones electrónicas entre Administraciones (<strong>arts. 155-158</strong>): transmisión de datos, ENI/ENS, reutilización de aplicaciones.</td></tr>
+    <tr><td><strong>RD 203/2021</strong> (30 marzo; en vigor <strong>2-4-2021</strong>)</td><td>Reglamento de actuación y funcionamiento del sector público por medios electrónicos. <strong>Desarrolla ambas leyes</strong> y deroga el RD 1671/2009. Regula portales, PAGe, Carpeta Ciudadana, sedes y sedes asociadas, actuación automatizada, identificación y firma, registros, notificaciones, expediente y archivo electrónico.</td></tr>
+    <tr><td><strong>RD 4/2010</strong> (ENI) · <strong>RD 311/2022</strong> (ENS)</td><td>Esquemas Nacionales de Interoperabilidad y de Seguridad. Las normas técnicas de interoperabilidad se aprueban por el Ministerio a propuesta de la Comisión Sectorial de Administración Electrónica y se publican por Resolución de la Secretaría de Estado de Función Pública (reforma del RD 1125/2024).</td></tr>
+    <tr><td><strong>Reglamento (UE) 910/2014</strong> (eIDAS) y <strong>2024/1183</strong> (eIDAS 2) · <strong>Ley 6/2020</strong></td><td>Identificación electrónica y servicios electrónicos de confianza (firma, sello, sello de tiempo, autenticación de sitios web…). eIDAS 2 introduce la <strong>cartera europea de identidad digital</strong>.</td></tr>
+    <tr><td><strong>RD 1125/2024</strong> · <strong>RD 1118/2024</strong></td><td>Gobernanza TIC de la Administración del Estado (CETIC, CMAD, servicios transversales) y Estatuto de la <strong>AEAD</strong>.</td></tr>
+    <tr><td><strong>Orden PCM/1382/2021</strong></td><td>Regula el Registro Electrónico General de la AGE.</td></tr>
+    <tr><td><strong>RD 1112/2018</strong></td><td>Accesibilidad de sitios web y aplicaciones móviles del sector público.</td></tr>
+  </table></div>
+  <div class="truco">Regla del espejo: <strong>Ley 39 = el ciudadano</strong> (se identifica, firma, apodera) y <strong>Ley 40 = la Administración</strong> (sede, sello, CSV). Y el <strong>203 los une</strong>: «203, el que pega las dos leyes».</div>
+</section>
+
+<section id="porteros">
+  <h2>2. Los tres porteros: portal, sede y PAGe</h2>
+  <div class="analogia"><strong>Portal</strong> = el escaparate (miras e infórmate). <strong>Sede</strong> = la ventanilla con sello oficial (aquí se tramita y lo que haces tiene validez jurídica). <strong>PAGe</strong> = el centro comercial con directorio (entras por una puerta y llegas a todas las tiendas).</div>
+
+  <div class="tabla"><table>
+    <tr><th>Concepto</th><th>Qué es</th><th>Base</th></tr>
+    <tr><td><strong>Portal de internet</strong></td><td>Punto de acceso electrónico cuya titularidad corresponde a una Administración, organismo público o entidad de Derecho público, que permite el acceso a través de internet a la <strong>información publicada</strong> y, en su caso, a la <strong>sede</strong> correspondiente.</td><td><span class="badge">art. 39 Ley 40/2015</span> <span class="badge">arts. 5-6 RD 203/2021</span></td></tr>
+    <tr><td><strong>Sede electrónica</strong></td><td><strong>Dirección electrónica</strong>, disponible para los ciudadanos a través de redes de telecomunicaciones, cuya <strong>titularidad</strong> corresponde a una Administración Pública o a varias.</td><td><span class="badge">art. 38 Ley 40/2015</span> <span class="badge">arts. 9-12 RD 203/2021</span></td></tr>
+    <tr><td><strong>Sede electrónica asociada</strong></td><td>Sede creada por razones técnicas u organizativas, vinculada a una sede principal. Tiene la consideración de <strong>sede electrónica a todos los efectos</strong>.</td><td><span class="badge">arts. 9-10 RD 203/2021</span></td></tr>
+    <tr><td><strong>PAGe</strong> (Punto de Acceso General electrónico)</td><td>Facilita el acceso a los servicios, trámites e información de los órganos y organismos. Cuenta con <strong>sede electrónica propia</strong>, a la que se asocian las demás sedes. En la AGE es <strong>administracion.gob.es</strong>.</td><td><span class="badge">art. 7 RD 203/2021</span> <span class="badge">art. 13 a) Ley 39/2015</span></td></tr>
+    <tr><td><strong>Carpeta Ciudadana</strong></td><td>Espacio personal del ciudadano en el PAGe del sector público estatal: consulta de expedientes y acceso a notificaciones, entre otros.</td><td><span class="badge">art. 8 RD 203/2021</span> <span class="badge">art. 59</span> (adhesión)</td></tr>
+  </table></div>
+  <div class="truco">¿Solo <strong>informa</strong>? → portal. ¿<strong>Tramita</strong> y vincula jurídicamente? → sede. ¿<strong>Reúne</strong> el acceso a todo? → PAGe. Y la frase clave: «portal = <em>punto de acceso</em>; sede = <em>dirección electrónica con titular</em>».</div>
+  <div class="trampa">En el <strong>art. 13 a)</strong> de la Ley 39/2015 el derecho es a comunicarse con las Administraciones «a través de un <strong>Punto de Acceso General electrónico</strong>», no a través de una sede. Te cambiarán una por otro.</div>
+</section>
+
+<section id="sedes">
+  <h2>3. Sedes electrónicas</h2>
+
+  <div class="articulo">
+    <h3>Art. 38 Ley 40/2015: los 6 apartados</h3>
+    <div class="tabla"><table>
+      <tr><th>Apdo.</th><th>Contenido</th><th>Palabra clave</th></tr>
+      <tr><td><strong>1</strong></td><td>Concepto: dirección electrónica con <strong>titularidad</strong> de una o varias Administraciones.</td><td>Titularidad</td></tr>
+      <tr><td><strong>2</strong></td><td>El titular responde de la <strong>integridad, veracidad y actualización</strong> de la información y los servicios.</td><td>Responsabilidad</td></tr>
+      <tr><td><strong>3</strong></td><td>Cada Administración determina las condiciones y los instrumentos de creación, con sujeción a <strong>9 principios</strong>. Debe garantizarse la identificación del órgano titular y los medios para formular sugerencias y quejas.</td><td>Creación y principios</td></tr>
+      <tr><td><strong>4</strong></td><td>Sistemas que permitan <strong>comunicaciones seguras</strong> cuando sean necesarias.</td><td>Seguridad</td></tr>
+      <tr><td><strong>5</strong></td><td>Informaciones, servicios y transacciones respetarán la <strong>accesibilidad</strong> y los <strong>estándares abiertos</strong> (y los de uso generalizado por los ciudadanos).</td><td>Accesibilidad</td></tr>
+      <tr><td><strong>6</strong></td><td>Se identifican con <strong>certificados reconocidos o cualificados de autenticación de sitio web</strong> (o equivalentes).</td><td>Certificado de sitio web</td></tr>
+    </table></div>
+  </div>
+
+  <h3>Los 9 principios del art. 38.3 <small>transparencia, publicidad, responsabilidad, calidad, seguridad, disponibilidad, accesibilidad, neutralidad e interoperabilidad</small></h3>
+  <div class="truco">Tres bloques de tres. <strong>T-P-R</strong> (Transparencia, Publicidad, Responsabilidad) = lo que <em>prometes</em>. <strong>C-S-D</strong> (Calidad, Seguridad, Disponibilidad) = lo que <em>garantizas</em>. <strong>A-N-I</strong> (Accesibilidad, Neutralidad, Interoperabilidad) = lo que <em>construyes</em>. Si te dicen «eficiencia», «eficacia», «economía» o «confidencialidad»: <strong>no están</strong>.</div>
+  <div class="truco">Responsabilidad del titular: <strong>I-V-A</strong>: Integridad, Veracidad, Actualización. «El titular de la sede paga el <strong>IVA</strong> de lo que publica» 😄.</div>
+
+  <h3>Lo que añade el RD 203/2021</h3>
+  <ul>
+    <li><strong>Sede asociada</strong> <span class="badge">arts. 9-10</span>: nace por razones técnicas u organizativas, depende de una sede principal y tiene la consideración de sede a todos los efectos. En la AGE, la sede asociada a la del PAGe se crea por <strong>orden de la persona titular del Ministerio</strong>.</li>
+    <li><strong>Adhesión</strong> <span class="badge">art. 58</span>: los organismos y entidades vinculados o dependientes pueden adherirse a una sede (o sede asociada) sin modificar su instrumento de creación.</li>
+    <li><strong>DA 6.ª</strong>: las sedes existentes en la AGE a la entrada en vigor pasan a ser sedes asociadas de la sede del PAGe, y las <strong>subsedes electrónicas pasan a ser sedes electrónicas asociadas</strong>.</li>
+    <li><strong>Contenido y servicios mínimos</strong> <span class="badge">art. 11</span>, entre otros: identificación del titular y del órgano gestor, catálogo de servicios y procedimientos, relación de sistemas de identificación y firma admitidos, acceso al registro electrónico, <strong>fecha y hora oficial</strong>, <strong>calendario de días inhábiles</strong>, verificación de documentos con <strong>CSV</strong>, medios para quejas y sugerencias, y directorio de oficinas de asistencia.</li>
+    <li><strong>Responsabilidad</strong> <span class="badge">art. 12</span> y <strong>identificación</strong> <span class="badge">art. 18</span>: mediante certificado cualificado de autenticación de sitio web.</li>
+    <li>Disponibilidad: la sede está al servicio del ciudadano de forma <strong>gratuita y permanente</strong>.</li>
+  </ul>
+  <div class="trampa">No mezcles: <strong>la sede se identifica con certificado de sitio web</strong>; <strong>los documentos de la Administración se firman con sello electrónico o CSV</strong>; <strong>el empleado firma con su firma de personal</strong>. Tres cosas, tres herramientas (lo verás en la sección 6).</div>
+</section>
+
+<section id="canales">
+  <h2>4. Canales de acceso, asistencia y derecho/obligación de relacionarse</h2>
+
+  <h3>Canales y asistencia <small>art. 12 Ley 39/2015 · art. 4 RD 203/2021</small></h3>
+  <ul>
+    <li><span class="badge">art. 12.1</span> Las Administraciones garantizarán que los interesados puedan relacionarse con ellas por medios electrónicos, poniendo a su disposición los <strong>canales de acceso</strong> y los sistemas y aplicaciones necesarios.</li>
+    <li><span class="badge">art. 4 RD 203/2021</span> Canales de asistencia: <strong>presencial</strong> (oficinas), <strong>portales y sedes</strong>, <strong>redes sociales</strong>, <strong>teléfono</strong>, <strong>correo electrónico</strong> y cualquier otro que se determine.</li>
+    <li><span class="badge">art. 12.2</span> Asistencia a los interesados <strong>no obligados</strong> (los no incluidos en el art. 14.2 y 14.3) que lo soliciten, sobre todo en: <strong>identificación y firma electrónica</strong>, <strong>presentación de solicitudes en el registro electrónico general</strong> y <strong>obtención de copias auténticas</strong>.</li>
+    <li><strong>Funcionario habilitado</strong>: si el interesado no tiene medios electrónicos, un funcionario puede identificarlo o firmar por él con su sistema de firma. Exige que el interesado <strong>se identifique ante el funcionario</strong> y dé su <strong>consentimiento expreso</strong>, del que quedará constancia. Existe un <strong>registro de funcionarios habilitados</strong> <span class="badge">art. 12.3</span> (en la AGE, <strong>Habilit@</strong>).</li>
+    <li>El teléfono de atención de la AGE es el <strong>060</strong> y las oficinas de asistencia en materia de registros (<strong>OAMR</strong>) atienden presencialmente.</li>
+  </ul>
+
+  <h3>Derechos de las personas en sus relaciones con las AAPP <small>art. 13</small></h3>
+  <ul>
+    <li><strong>a)</strong> Comunicarse con las Administraciones a través de un <strong>Punto de Acceso General electrónico</strong>.</li>
+    <li><strong>b)</strong> Ser <strong>asistidos</strong> en el uso de medios electrónicos.</li>
+    <li>Y siguen: lenguas oficiales, acceso a la información pública, trato respetuoso, exigir responsabilidades, <strong>obtener y utilizar los medios de identificación y firma</strong> y protección de datos personales y seguridad de los datos.</li>
+  </ul>
+  <div class="truco">Las dos primeras letras: <strong>a) Acceso (PAG)</strong> y <strong>b) Ayuda (asistencia)</strong>.</div>
+
+  <h3>Derecho y obligación de relacionarse electrónicamente <small>art. 14</small></h3>
+  <ul>
+    <li><span class="badge">art. 14.1</span> Las <strong>personas físicas</strong> pueden <strong>elegir en todo momento</strong> si se comunican por medios electrónicos o no, y cambiar de medio cuando quieran (salvo que estén obligadas).</li>
+    <li><span class="badge">art. 14.2</span> <strong>Obligados</strong>: ① personas jurídicas, ② entidades sin personalidad jurídica, ③ quienes ejerzan una actividad profesional con <strong>colegiación obligatoria</strong> (trámites en ejercicio; entre ellos notarios y registradores), ④ <strong>representantes</strong> de un obligado y ⑤ <strong>empleados públicos</strong> (trámites por razón de su condición de empleado público).</li>
+    <li><span class="badge">art. 14.3</span> Reglamentariamente se puede obligar a ciertos colectivos de personas físicas que, por capacidad económica, técnica o dedicación profesional, tengan acceso acreditado a los medios.</li>
+  </ul>
+  <div class="truco">Regla del ciudadano de a pie: <strong>solo la persona física «normal» es libre</strong>. Empresas, colegiados, sus representantes y los funcionarios (en su condición) están obligados. Mnemotecnia: <strong>J-E-C-R-E</strong> = Jurídicas, Entidades sin personalidad, Colegiados, Representantes, Empleados públicos.</div>
+</section>
+
+<section id="ciudadano">
+  <h2>5. Identificación y firma del ciudadano</h2>
+  <div class="analogia">Identificarse es <em>«soy Ana»</em> (enseñar el DNI en la puerta). Firmar es <em>«quiero esto, y lo asumo»</em> (poner la rúbrica en el contrato). Por eso hay <strong>dos artículos</strong> casi gemelos: el 9 (identificación) y el 10 (firma).</div>
+
+  <div class="tabla"><table>
+    <tr><th>Art. 9.2 · <strong>Identificación</strong></th><th>Art. 10.2 · <strong>Firma</strong></th></tr>
+    <tr><td><strong>a)</strong> Certificados electrónicos <strong>cualificados de firma</strong> electrónica, de prestadores de la «Lista de confianza».</td><td><strong>a)</strong> Firma electrónica <strong>cualificada y avanzada</strong> basada en certificados cualificados de firma.</td></tr>
+    <tr><td><strong>b)</strong> Certificados electrónicos <strong>cualificados de sello</strong> electrónico, de prestadores de la «Lista de confianza».</td><td><strong>b)</strong> <strong>Sello electrónico</strong> cualificado y avanzado basado en certificados cualificados de sello.</td></tr>
+    <tr><td><strong>c)</strong> <strong>Clave concertada</strong> y cualquier otro sistema que las AAPP consideren válido (con registro previo como usuario).</td><td><strong>c)</strong> Cualquier otro sistema que las AAPP consideren válido (clave concertada…).</td></tr>
+  </table></div>
+  <div class="truco">En los dos artículos el esquema es <strong>«a) firma · b) sello · c) clave concertada u otro»</strong>. Los apartados <strong>a)</strong> y <strong>b)</strong> exigen <strong>Lista de confianza de prestadores</strong> (certificados <em>cualificados</em>); el <strong>c)</strong> es el cajón de sastre (aquí cae <strong>Cl@ve</strong>).</div>
+
+  <h3>Otras reglas del art. 9</h3>
+  <ul>
+    <li>Las Administraciones están obligadas a <strong>verificar la identidad</strong> de los interesados comprobando nombre y apellidos o denominación/razón social en el <strong>DNI</strong> o documento equivalente <span class="badge">art. 9.1</span>.</li>
+    <li>Si la <strong>AGE acepta</strong> un sistema de identificación, ese sistema sirve para acreditar la identidad <strong>ante todas las Administraciones</strong>, salvo prueba en contrario.</li>
+    <li>Cuando la normativa lo disponga, las Administraciones pueden admitir un sistema de identificación como sistema de firma si acredita la autenticidad de la voluntad y el consentimiento del interesado.</li>
+  </ul>
+
+  <h3>Clave concertada: el sistema vigilado <small>RDL 14/2019 · art. 28 RD 203/2021</small></h3>
+  <ul>
+    <li>Los sistemas del apartado <strong>c)</strong> requieren <strong>autorización previa de la Administración General del Estado</strong> (la concede la <strong>Secretaría General de Administración Digital</strong>; sus funciones las asume hoy la AEAD).</li>
+    <li>Solo puede <strong>denegarse por motivos de seguridad pública</strong>, previo <strong>informe vinculante de la Secretaría de Estado de Seguridad</strong> (Interior).</li>
+    <li>Plazo máximo para emitirla: <strong>3 meses</strong>; transcurrido sin resolución expresa, se entiende <strong>autorizado</strong> el sistema (contrástalo en el art. 9.2 c).</li>
+    <li>Si el sistema se refiere a <strong>toda la AGE</strong>: <strong>Acuerdo del Consejo de Ministros</strong>. Si es para un ministerio u organismo por razón de la materia: lo crea ese órgano, previa autorización.</li>
+    <li><strong>DA 6.ª Ley 39/2015</strong>: los sistemas basados en <strong>tecnología de registro distribuido</strong> (blockchain) y la identidad soberana <strong>no son admisibles</strong> en las relaciones con las Administraciones, salvo que el Estado los regule en el marco del Derecho de la UE.</li>
+  </ul>
+  <div class="truco">Clave concertada = <strong>seguridad pública</strong> → opina <strong>Interior</strong> y su informe <strong>vincula</strong>. Blockchain = <strong>prohibido</strong> (en la DA 6.ª). «La cadena de bloques no tiene la llave de la sede.»</div>
+
+  <h3>Uso de la firma en el procedimiento <small>art. 11</small></h3>
+  <ul>
+    <li><span class="badge">art. 11.1</span> Para cualquier actuación basta, con carácter general, con acreditar la identidad por alguno de los medios de identificación.</li>
+    <li><span class="badge">art. 11.2</span> <strong>Solo se exige firma</strong> para cinco cosas: <strong>① formular solicitudes, ② presentar declaraciones responsables o comunicaciones, ③ interponer recursos, ④ desistir de acciones, ⑤ renunciar a derechos</strong>.</li>
+  </ul>
+  <div class="truco">Fírmalo si <strong>SOLICITAS, DECLARAS, RECURRES, DESISTES o RENUNCIAS</strong>. Y las mismas cinco acciones, cuando se hacen <em>en nombre de otro</em>, exigen acreditar la representación (art. 5.3). Si la acción es <strong>consultar</strong>, <strong>recoger copia</strong> o <strong>acceder al expediente</strong>: no hace falta firma, basta identificarse.</div>
+</section>
+
+<section id="admon">
+  <h2>6. Identificación y firma de la Administración (arts. 40-46 bis Ley 40/2015)</h2>
+  <div class="analogia">Un <strong>Sello</strong> (40) se subió a un <strong>Autómata</strong> (41) que escupía un <strong>Código</strong> (42) para que la <strong>Persona</strong> (43) entrara en un recinto <strong>Cerrado</strong> (44) y <strong>Asegurara</strong> (45) el <strong>Archivo</strong> (46) <strong>dentro de la UE</strong> (46 bis). 😅</div>
+
+  <div class="tabla"><table>
+    <tr><th>Art.</th><th>Contenido</th><th>Lo que cae</th></tr>
+    <tr><td><strong>40</strong></td><td><strong>Sistemas de identificación de las AAPP</strong>: el <strong>sello electrónico</strong>, basado en un certificado reconocido o cualificado que incluye el <strong>NIF</strong> y la <strong>denominación</strong> (y, en su caso, la identidad del titular en sellos de órganos). La relación de sellos de cada Administración debe ser <strong>pública y accesible por medios electrónicos</strong>.</td><td>NIF + denominación; lista pública</td></tr>
+    <tr><td><strong>41</strong></td><td><strong>Actuación administrativa automatizada</strong>: cualquier acto o actuación realizada <strong>íntegramente a través de medios electrónicos</strong> por una Administración en un procedimiento, <strong>sin intervención directa de un empleado público</strong>.</td><td>Sin empleado público</td></tr>
+    <tr><td><strong>42</strong></td><td><strong>Sistemas de firma para la actuación automatizada</strong>: ① <strong>sello electrónico</strong> y ② <strong>Código Seguro de Verificación (CSV)</strong>, que permite comprobar la integridad del documento <strong>accediendo a la sede</strong>.</td><td>Solo dos: sello y CSV</td></tr>
+    <tr><td><strong>43</strong></td><td><strong>Firma electrónica del personal</strong>: cada Administración determina los sistemas, que pueden identificar de forma conjunta al titular del puesto o cargo y a la Administración u órgano. Por razones de <strong>seguridad pública</strong> pueden referirse solo al <strong>número de identificación profesional (NIP)</strong>.</td><td>Seguridad pública → NIP</td></tr>
+    <tr><td><strong>44</strong></td><td><strong>Intercambio electrónico de datos en entornos cerrados de comunicación</strong> (la Red SARA es un ejemplo): los documentos transmitidos son válidos a efectos de autenticación e identificación de emisores y receptores.</td><td>Entornos cerrados</td></tr>
+    <tr><td><strong>45</strong></td><td>Aseguramiento e interoperabilidad de la firma electrónica.</td><td>Política de firma</td></tr>
+    <tr><td><strong>46</strong></td><td><strong>Archivo electrónico de documentos</strong>: todos los documentos de las actuaciones administrativas se almacenan por medios electrónicos salvo que no sea posible; con medidas de seguridad conforme al ENS.</td><td>ENS</td></tr>
+    <tr><td><strong>46 bis</strong></td><td>Los sistemas de información de <strong>censo electoral, padrones, datos fiscales y usuarios del sistema nacional de salud</strong>, y sus tratamientos, deben ubicarse y prestarse <strong>dentro del territorio de la UE</strong>.</td><td>Dentro de la UE</td></tr>
+  </table></div>
+
+  <div class="truco">Las 3 herramientas: <strong>Sede = certificado de sitio web</strong> · <strong>Documento automático = sello o CSV</strong> · <strong>Empleado = su firma (o el NIP)</strong>. Y para el CSV: <strong>C</strong>ódigo <strong>S</strong>eguro de <strong>V</strong>erificación: se verifica <em>en la sede</em>, que es donde «vive» la Administración.</div>
+  <div class="trampa">Te darán «el art. 42 recoge el sello, el CSV y la firma del empleado». Falso: la firma del empleado es el art. <strong>43</strong>. El 42 es <strong>solo sello + CSV</strong>.</div>
+</section>
+
+<section id="clave">
+  <h2>7. Cl@ve, certificados y eIDAS</h2>
+
+  <h3>Cl@ve <small>Acuerdo de Consejo de Ministros 2014 · Resolución de 14-12-2015 (prescripciones técnicas)</small></h3>
+  <ul>
+    <li><strong>Sistema común de identificación, autenticación y firma electrónica</strong> del Sector Público Administrativo Estatal, basado en el uso de <strong>claves concertadas</strong>. Requiere <strong>registro previo</strong>.</li>
+    <li><strong>Dos niveles de registro</strong>: <strong>básico</strong> (p. ej. videoidentificación con la app, vale solo para algunos servicios) y <strong>avanzado</strong> (con certificado/DNIe por internet o de forma presencial en una oficina de registro).</li>
+    <li><strong>Modalidades de uso</strong>:
+      <ul>
+        <li><strong>Cl@ve PIN</strong> (ocasional): contraseña de <strong>un solo uso</strong>, para quien accede de vez en cuando.</li>
+        <li><strong>Cl@ve permanente</strong>: contraseña de validez duradera (no ilimitada), para usuarios habituales; puede reforzarse con un código de un solo uso (OTP) enviado al móvil.</li>
+        <li><strong>Cl@ve móvil</strong>: se autoriza mediante <strong>notificación en el móvil</strong>, sin contraseña.</li>
+        <li><strong>Cl@ve Firma</strong>: firma con <strong>certificados centralizados</strong> custodiados por la Administración. Pide: registro de <strong>nivel avanzado</strong>, activar la <strong>Cl@ve permanente</strong> y crear el certificado de firma.</li>
+      </ul>
+    </li>
+    <li>Cl@ve integra también los certificados electrónicos y el DNIe (vía @firma) y conecta con el <strong>nodo eIDAS</strong> para la identificación transfronteriza.</li>
+  </ul>
+  <div class="truco">Cl@ve PIN = <strong>P</strong>asa y se <strong>I</strong>nutiliza (<strong>N</strong>o repetible). Permanente = <strong>P</strong>erdura (habituales). Móvil = el <strong>móvil</strong> te pide permiso. Firma = para <strong>firmar</strong> (certificado en la nube).</div>
+  <div class="trampa">«Cl@ve es un certificado electrónico». Falso: Cl@ve es <strong>clave concertada</strong> (art. 9.2 <strong>c</strong>), mientras que el certificado cualificado es el art. 9.2 <strong>a</strong>. Pero ojo: Cl@ve <em>admite</em> certificados y DNIe como una de las formas de entrar.</div>
+
+  <h3>Firma electrónica: tres niveles <small>Reglamento eIDAS · Ley 6/2020</small></h3>
+  <div class="tabla"><table>
+    <tr><th>Nivel</th><th>Qué es</th></tr>
+    <tr><td><strong>Firma electrónica</strong> (simple)</td><td>Datos en formato electrónico asociados a otros datos electrónicos que el firmante usa para firmar.</td></tr>
+    <tr><td><strong>Avanzada</strong></td><td>Vinculada <strong>de manera única al firmante</strong>, permite identificarlo, se crea con datos que el firmante controla en exclusiva y permite detectar cambios posteriores.</td></tr>
+    <tr><td><strong>Cualificada</strong></td><td>Firma avanzada creada mediante un <strong>dispositivo cualificado</strong> y basada en un <strong>certificado cualificado</strong>. Tiene <strong>efecto jurídico equivalente a la firma manuscrita</strong> (eIDAS, art. 25.2).</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Firma</strong> = de <strong>personas físicas</strong>. <strong>Sello</strong> = de <strong>personas jurídicas</strong> (y Administraciones). <strong>Certificado de autenticación de sitio web</strong> = para sedes y web.</li>
+    <li>Servicios de confianza: firma, sello, <strong>sello de tiempo</strong>, entrega electrónica certificada y autenticación de sitios web. Los prestadores cualificados figuran en la <strong>Lista de confianza</strong>.</li>
+    <li><strong>Niveles de seguridad de la identificación electrónica</strong> (eIDAS): <strong>bajo, sustancial y alto</strong>.</li>
+  </ul>
+
+  <h3>eIDAS 2 y la cartera europea de identidad digital</h3>
+  <ul>
+    <li><strong>Reglamento (UE) 2024/1183</strong> (en vigor desde el <strong>20-5-2024</strong>), que modifica el Reglamento 910/2014.</li>
+    <li>Cada Estado miembro debe ofrecer al menos una <strong>cartera europea de identidad digital</strong> (EUDI Wallet), <strong>gratuita y voluntaria</strong>, antes del <strong>24 de diciembre de 2026</strong>.</li>
+  </ul>
+  <div class="truco">Navidad con cartera: <strong>24 de diciembre de 2026</strong> 🎄. Es noticia reciente, por eso te la pueden colar en el test. No sustituye al DNI ni a Cl@ve de golpe: es otra vía de identificación.</div>
+</section>
+
+<section id="registros">
+  <h2>8. Apoderamientos, registros y notificaciones</h2>
+
+  <h3>Representación y registros de apoderamientos <small>arts. 5-6 Ley 39/2015</small></h3>
+  <ul>
+    <li><span class="badge">art. 5.3</span> Para <strong>solicitar, declarar, recurrir, desistir y renunciar</strong> en nombre de otro hay que acreditar la representación (documento fehaciente, comparecencia personal o electrónica, o inscripción en el registro).</li>
+    <li><span class="badge">art. 6</span> La AGE, las CCAA y las EELL tienen un <strong>registro electrónico general de apoderamientos</strong> (en la AGE, <strong>Apoder@</strong>), donde se inscriben apoderamientos <em>apud acta</em>. Consta también el <strong>bastanteo</strong> del poder.</li>
+    <li>Tres tipos de poder: <strong>general</strong> (cualquier actuación ante cualquier Administración), <strong>para una Administración u organismo concreto</strong> y <strong>para trámites específicos</strong>.</li>
+    <li><strong>Validez máxima de 5 años</strong> desde la inscripción, revocable o prorrogable por el poderdante en cualquier momento (cada prórroga, otros 5 años como máximo).</li>
+  </ul>
+  <div class="truco">REA = <strong>5</strong> años: <em>cinco dedos de la mano que da el poder</em> ✋. Y las cinco acciones del art. 11.2 (firma) son las mismas del art. 5.3 (poder).</div>
+
+  <h3>Registros electrónicos <small>arts. 16 y 31 Ley 39/2015</small></h3>
+  <ul>
+    <li>Cada Administración dispone de un <strong>Registro Electrónico General</strong> (la AGE, el REG-AGE, regulado por la Orden PCM/1382/2021). Los registros de todas las Administraciones deben ser <strong>plenamente interoperables</strong>.</li>
+    <li>Los documentos presentados <strong>presencialmente</strong> se <strong>digitalizan</strong> en la <strong>oficina de asistencia en materia de registros</strong> y se devuelven los originales al interesado (salvo excepciones).</li>
+    <li>Los registros electrónicos permiten presentar documentos <strong>todos los días del año, las 24 horas</strong>, y se rigen por la <strong>fecha y hora oficial de la sede</strong>. Una presentación en <strong>día inhábil</strong> se entiende hecha en la <strong>primera hora del primer día hábil siguiente</strong>.</li>
+    <li>Soluciones comunes: <strong>SIR</strong> (Sistema de Interconexión de Registros: conecta registros), <strong>ORVE</strong> (oficina de registro virtual para las oficinas de asistencia), <strong>GEISER</strong> (gestión integrada de servicios de registro) y <strong>REC</strong> (registro electrónico común).</li>
+  </ul>
+  <div class="truco">SIR <strong>interconecta</strong> los registros, ORVE es la <strong>oficina virtual</strong> y GEISER es la <strong>gestión</strong> del registro. Orden de la «cadena»: <em>presento en la oficina (ORVE) → se gestiona (GEISER) → viaja por la interconexión (SIR)</em>.</div>
+
+  <h3>Notificaciones electrónicas <small>arts. 41-43 Ley 39/2015</small></h3>
+  <ul>
+    <li>Se practican <strong>preferentemente por medios electrónicos</strong> y, en todo caso, cuando el interesado esté obligado a recibirlas así.</li>
+    <li>Se practican por <strong>comparecencia en la sede</strong> de la Administración u organismo, a través de la <strong>Dirección Electrónica Habilitada única (DEHú)</strong> o mediante <strong>ambos sistemas</strong> <span class="badge">art. 43.1</span>.</li>
+    <li>Se entiende <strong>rechazada</strong> cuando han transcurrido <strong>10 días naturales</strong> desde la puesta a disposición sin acceder al contenido <span class="badge">art. 43.2</span> (si es obligatoria o elegida por el interesado).</li>
+    <li>La <strong>DEHú</strong> es el punto único de notificaciones y comunicaciones de todas las Administraciones; el ciudadano accede mediante la <strong>Carpeta Ciudadana</strong> del PAG. <strong>Notific@</strong> es el servicio con el que las Administraciones emiten las notificaciones.</li>
+  </ul>
+  <div class="truco">«<strong>Diez días naturales</strong>»: el reloj de la sede <strong>no descansa en fin de semana</strong>. Ni hábiles ni «dos semanas»: <strong>10 naturales</strong>.</div>
+</section>
+
+<section id="infra">
+  <h2>9. Infraestructuras y servicios comunes de administración electrónica</h2>
+  <p>La <strong>Red SARA</strong> (Sistemas de Aplicaciones y Redes para las Administraciones) es la red de comunicaciones que interconecta las Administraciones (AGE, CCAA y EELL) y con las instituciones europeas. Sobre ella cuelga el catálogo de servicios comunes, que gestiona la <strong>AEAD</strong>. El <strong>Portal de Administración Electrónica (PAe)</strong> y el <strong>Centro de Transferencia de Tecnología (CTT)</strong> ofrecen información y aplicaciones reutilizables.</p>
+
+  <div class="tabla"><table>
+    <tr><th>Servicio</th><th>Para qué sirve</th><th>Truco</th></tr>
+    <tr><td><strong>Red SARA</strong></td><td>Red de comunicaciones entre Administraciones.</td><td>«<strong>SARA conecta</strong>» a todas.</td></tr>
+    <tr><td><strong>PAG</strong> (administracion.gob.es)</td><td>Punto de Acceso General.</td><td>La <strong>puerta de entrada</strong>.</td></tr>
+    <tr><td><strong>060</strong></td><td>Atención telefónica de las Administraciones.</td><td>«Cero-seis-cero» = el <strong>teléfono</strong>.</td></tr>
+    <tr><td><strong>Carpeta Ciudadana</strong></td><td>Tus expedientes, notificaciones y datos en un solo sitio.</td><td>Tu <strong>carpeta</strong> personal.</td></tr>
+    <tr><td><strong>Cl@ve</strong></td><td>Identificación, autenticación y firma con claves concertadas.</td><td>La <strong>llave</strong>.</td></tr>
+    <tr><td><strong>@firma</strong></td><td>Plataforma de validación de firmas y certificados.</td><td>El <strong>notario</strong> que comprueba firmas.</td></tr>
+    <tr><td><strong>AutoFirma</strong> · <strong>FIRe</strong></td><td>AutoFirma: aplicación para firmar en tu equipo. FIRe: firma con certificados centralizados.</td><td>Auto = <strong>local</strong>; FIRe = <strong>nube</strong>.</td></tr>
+    <tr><td><strong>Valide</strong> · <strong>TS@</strong></td><td>Valide: validar documentos firmados. TS@: servicio de <strong>sello de tiempo</strong>.</td><td>TS@ = <strong>T</strong>iempo + <strong>S</strong>ello.</td></tr>
+    <tr><td><strong>Port@firmas</strong></td><td>Circuito de firma de documentos dentro de la organización.</td><td>El <strong>portafolios</strong> de firmas.</td></tr>
+    <tr><td><strong>Apoder@</strong> (REA)</td><td>Registro electrónico de apoderamientos.</td><td><strong>Apoder</strong>ar.</td></tr>
+    <tr><td><strong>Habilit@</strong> (RFH)</td><td>Registro de funcionarios habilitados.</td><td><strong>Habilit</strong>ar a un funcionario.</td></tr>
+    <tr><td><strong>SIR · ORVE · GEISER · REC</strong></td><td>Interconexión, oficina virtual, gestión y registro común.</td><td>Los <strong>registros</strong> (sección 8).</td></tr>
+    <tr><td><strong>DEHú · Notific@</strong></td><td>Notificaciones electrónicas: recibir (DEHú) y emitir (Notific@).</td><td><strong>DEHú</strong> = «De Hoy»: te llega hoy.</td></tr>
+    <tr><td><strong>INSIDE · Archive</strong></td><td>INSIDE: gestión de documentos y expedientes electrónicos. Archive: archivo electrónico definitivo.</td><td><strong>IN</strong>side = lo que está <strong>dentro</strong> del expediente; <strong>Arch</strong>ive = archivo final.</td></tr>
+    <tr><td><strong>PID</strong> (Plataforma de Intermediación de Datos)</td><td>Intercambio de datos entre Administraciones: el ciudadano no tiene que aportar documentos que ya tiene la Administración (art. 28 Ley 39/2015).</td><td>Documentos: «<strong>ya me los pasas tú</strong>».</td></tr>
+    <tr><td><strong>DIR3</strong> · <strong>SIA</strong></td><td>DIR3: directorio común de unidades orgánicas y oficinas. SIA: sistema de información administrativa (inventario de procedimientos y servicios).</td><td><strong>DIR</strong>ectorio · <strong>SIA</strong> = «<strong>S</strong>ervicios <strong>I</strong>nventariados <strong>A</strong>dministrativos».</td></tr>
+    <tr><td><strong>FACe</strong></td><td>Punto General de Entrada de Facturas Electrónicas.</td><td><strong>FACe</strong> = <strong>Fac</strong>tura.</td></tr>
+    <tr><td><strong>CTT</strong> (Centro de Transferencia de Tecnología)</td><td>Directorio de aplicaciones para su <strong>reutilización</strong> entre Administraciones (arts. 157-158 Ley 40/2015).</td><td><strong>No reinventes la rueda</strong>: consulta el CTT antes de desarrollar.</td></tr>
+  </table></div>
+  <div class="truco">Si te piden «<strong>identifica</strong>»: Cl@ve. «<strong>Valida firmas</strong>»: @firma. «<strong>Sella en el tiempo</strong>»: TS@. «<strong>Apodera</strong>»: Apoder@. «<strong>Habilita</strong>»: Habilit@. «<strong>Notifica</strong>»: DEHú/Notific@. «<strong>Factura</strong>»: FACe. La <strong>@</strong> es una «<strong>a</strong>»: lo que acaba en <strong>@</strong> es <strong>aplicación común</strong>.</div>
+  <div class="note">Antes de adquirir, desarrollar o mantener una aplicación, las Administraciones deben consultar el directorio general de aplicaciones de la AGE por si existe una solución reutilizable (<strong>art. 157 Ley 40/2015</strong>).</div>
+</section>
+
+<section id="gobernanza">
+  <h2>10. Gobernanza TIC: CETIC, AEAD y servicios transversales</h2>
+  <p><strong>Real Decreto 1125/2024, de 5 de noviembre</strong>, regula la organización y los instrumentos operativos para la Administración Digital de la Administración del Estado (AGE y sus organismos y entidades de Derecho público). Tiene <strong>14 artículos y 5 capítulos</strong> y <strong>deroga el RD 806/2014</strong>. El <strong>RD 1118/2024</strong> aprueba el Estatuto de la <strong>AEAD</strong>.</p>
+
+  <div class="tabla"><table>
+    <tr><th>Órgano</th><th>Qué hace</th><th>Truco</th></tr>
+    <tr><td><strong>CETIC</strong> <span class="badge">art. 3</span></td><td>Comisión de Estrategia sobre TIC: <strong>órgano superior</strong>. La preside el titular del Ministerio para la Transformación Digital y de la Función Pública. Fija líneas estratégicas, aprueba la propuesta de Estrategia TIC, <strong>declara transversales</strong> medios y servicios comunes (a propuesta del Consejo Rector de la Agencia) y declara proyectos de interés prioritario. Se reúne al menos <strong>trimestralmente</strong> y eleva un <strong>informe anual</strong> al Consejo de Ministros.</td><td>El <strong>cerebro</strong>: estrategia.</td></tr>
+    <tr><td><strong>AEAD</strong> <span class="badge">art. 4</span></td><td>Agencia Estatal de Administración Digital: entidad de Derecho público que <strong>sustituye a la SGAD</strong> (constituida el <strong>21-2-2025</strong>). Adscrita al Ministerio a través de la Secretaría de Estado de Función Pública. Coordina funcionalmente las unidades TIC y elabora el <strong>Catálogo de Medios y Servicios Comunes</strong>.</td><td>El <strong>músculo</strong>: ejecuta y presta.</td></tr>
+    <tr><td><strong>CMAD</strong> <span class="badge">art. 5</span></td><td>Comisión Ministerial de Administración Digital: <strong>una en cada ministerio</strong>, presidida por el subsecretario.</td><td>El <strong>delegado</strong> de cada ministerio.</td></tr>
+    <tr><td><strong>CDTIC</strong> <span class="badge">art. 6</span></td><td>Comité de Dirección de las TIC: órgano de apoyo, <strong>presidido por el director de la Agencia</strong>; coordina la Agencia con el resto de la Administración del Estado.</td><td>El <strong>comité de directores</strong> TIC.</td></tr>
+    <tr><td><strong>Unidades TIC</strong> <span class="badge">art. 7</span></td><td>Proveen sectorialmente medios y servicios TIC (soporte, desarrollo, consultoría, seguridad, atención al usuario…).</td><td>Los <strong>informáticos</strong>: ¡tú! 😉</td></tr>
+  </table></div>
+
+  <h3>Medios y servicios comunes y transversales <small>art. 9 RD 1125/2024</small></h3>
+  <ul>
+    <li>Determinados medios o servicios comunes digitales se declaran <strong>transversales</strong> (antes «compartidos») por la CETIC, a propuesta del <strong>Consejo Rector de la Agencia</strong>, cuando responden a necesidades de un número significativo de unidades.</li>
+    <li>Su uso es <strong>obligatorio y sustitutivo</strong> respecto a los medios y servicios particulares de cada unidad.</li>
+    <li>La Agencia elabora el <strong>Catálogo de Medios y Servicios Comunes</strong> y se encarga de su desarrollo, implantación y gestión (salvo los del Ministerio de Hacienda, la AEAT, la Seguridad Social u otros que la CETIC atribuya).</li>
+    <li><strong>Los medios ya declarados «compartidos» pasan a llamarse «transversales»</strong> (DA 1.ª).</li>
+    <li><strong>Quedan fuera</strong> de la propuesta (DA 2.ª): sistema tributario y aduanero, Seguridad Social, defensa, procesos electorales, crisis, seguridad pública y del Estado, órganos colegiados del Gobierno, información clasificada y sistemas del Sistema Nacional de Salud.</li>
+  </ul>
+  <h3>Contratación TIC <small>arts. 13-14</small></h3>
+  <p>La Agencia emite informe técnico preceptivo sobre la memoria y el pliego de determinadas contrataciones informáticas, en <strong>5 días hábiles</strong>, ampliables a un máximo de <strong>15 días hábiles</strong>.</p>
+  <div class="truco">«<strong>CETIC piensa, AEAD hace, CMAD vigila en casa</strong>.» Transversal = <strong>Te lo Impones</strong>: <strong>obligatorio y sustitutivo</strong>. Informe técnico: <strong>5 + 10 = 15</strong>.</div>
+</section>
+
+<section id="cifras">
+  <h2>11. Chuleta de cifras (repaso de último día)</h2>
+  <div class="tabla"><table>
+    <tr><th>Dato</th><th>Cifra</th></tr>
+    <tr><td>Ley 39/2015 y Ley 40/2015</td><td>1 de octubre de 2015</td></tr>
+    <tr><td>Ley 40/2015: funcionamiento electrónico · relaciones entre AAPP</td><td>Arts. 38-46 bis · Arts. 155-158</td></tr>
+    <tr><td>Art. 38: apartados · principios</td><td>6 apartados · 9 principios</td></tr>
+    <tr><td>Art. 9.2 · art. 10.2 Ley 39/2015</td><td>3 sistemas de identificación · 3 de firma</td></tr>
+    <tr><td>Art. 11.2 (firma obligatoria)</td><td>5 actuaciones: solicitar, declarar, recurrir, desistir, renunciar</td></tr>
+    <tr><td>Art. 14.2 (obligados)</td><td>5 colectivos</td></tr>
+    <tr><td>Notificación electrónica rechazada</td><td>10 días naturales</td></tr>
+    <tr><td>Apoderamiento inscrito en REA</td><td>5 años máximo</td></tr>
+    <tr><td>Registro electrónico</td><td>24 h · 365 días; inhábil → primera hora del siguiente hábil</td></tr>
+    <tr><td>Autorización de clave concertada</td><td>3 meses · solo denegable por seguridad pública (informe vinculante de Interior)</td></tr>
+    <tr><td>RD 203/2021</td><td>30-3-2021 · BOE 31-3-2021 · en vigor 2-4-2021</td></tr>
+    <tr><td>Cl@ve</td><td>2 niveles de registro · 3 usos (PIN, permanente, móvil) + firma</td></tr>
+    <tr><td>Niveles eIDAS</td><td>Bajo · sustancial · alto</td></tr>
+    <tr><td>eIDAS 2</td><td>Reglamento (UE) 2024/1183 · en vigor 20-5-2024 · cartera antes del 24-12-2026</td></tr>
+    <tr><td>RD 1125/2024</td><td>5-11-2024 · 14 artículos · 5 capítulos · deroga el RD 806/2014</td></tr>
+    <tr><td>RD 1118/2024 (Estatuto AEAD)</td><td>5-11-2024 · AEAD constituida el 21-2-2025</td></tr>
+    <tr><td>CETIC</td><td>Reunión al menos trimestral · informe anual</td></tr>
+    <tr><td>Informe técnico TIC de la Agencia</td><td>5 días hábiles (hasta 15)</td></tr>
+  </table></div>
+</section>
+
+<section id="test">
+  <h2>12. Preguntas tipo test con truco (pulsa para ver la respuesta)</h2>
+
+  <details><summary>1. Según el art. 38 de la Ley 40/2015, la sede electrónica es:</summary>
+  a) <span class="resp">Aquella dirección electrónica, disponible para los ciudadanos a través de redes de telecomunicaciones, cuya titularidad corresponde a una Administración Pública o a varias</span> · b) El punto de acceso electrónico que permite el acceso a la información publicada · c) La oficina de asistencia en materia de registros · d) El sistema común de identificación electrónica.<br>
+  <span class="resp">Correcta: a).</span> La b) es el <strong>portal</strong> (art. 39).
+  <span class="tr">💡 Sede = «dirección con titular»; portal = «punto de acceso».</span></details>
+
+  <details><summary>2. ¿Cuál de las siguientes definiciones corresponde a un portal de internet?</summary>
+  a) Dirección electrónica con titularidad de una Administración · b) <span class="resp">Punto de acceso electrónico que permite el acceso a través de internet a la información publicada y, en su caso, a la sede</span> · c) Registro de apoderamientos · d) Sistema de firma automatizada.<br>
+  <span class="resp">Correcta: b)</span> (art. 39 Ley 40/2015).
+  <span class="tr">💡 Portal = escaparate: se mira; sede = ventanilla: se tramita.</span></details>
+
+  <details><summary>3. ¿Cuál NO es un principio del art. 38.3 Ley 40/2015 para la creación de sedes?</summary>
+  a) Neutralidad · b) Disponibilidad · c) <span class="resp">Eficiencia</span> · d) Interoperabilidad.<br>
+  <span class="resp">Correcta: c).</span>
+  <span class="tr">💡 Tres bloques de tres: T-P-R · C-S-D · A-N-I. «Eficiencia» no está.</span></details>
+
+  <details><summary>4. El establecimiento de una sede electrónica conlleva la responsabilidad del titular respecto de:</summary>
+  a) <span class="resp">La integridad, veracidad y actualización de la información y los servicios</span> · b) La confidencialidad, disponibilidad y autenticidad · c) La eficacia y la eficiencia · d) La neutralidad y la accesibilidad.<br>
+  <span class="resp">Correcta: a)</span> (art. 38.2).
+  <span class="tr">💡 I-V-A: «el titular paga el IVA».</span></details>
+
+  <details><summary>5. Las sedes electrónicas se identifican y garantizan comunicaciones seguras mediante:</summary>
+  a) Sello electrónico de órgano · b) <span class="resp">Certificados cualificados de autenticación de sitio web</span> · c) Código seguro de verificación · d) Cl@ve permanente.<br>
+  <span class="resp">Correcta: b)</span> (art. 38.6 Ley 40/2015; art. 18 RD 203/2021).
+  <span class="tr">💡 Sede = sitio web → certificado de sitio web.</span></details>
+
+  <details><summary>6. Según la disposición adicional sexta del RD 203/2021, las subsedes electrónicas existentes pasan a ser:</summary>
+  a) <span class="resp">Sedes electrónicas asociadas</span> · b) Portales de internet · c) Sedes principales · d) Quedan suprimidas.<br>
+  <span class="resp">Correcta: a).</span>
+  <span class="tr">💡 Las «sub» se suben de categoría y pasan a ser «asociadas».</span></details>
+
+  <details><summary>7. ¿Cuál NO es un sistema de identificación admitido por el art. 9.2 de la Ley 39/2015?</summary>
+  a) Certificados cualificados de firma electrónica · b) Certificados cualificados de sello electrónico · c) Sistemas de clave concertada · d) <span class="resp">Sistemas basados en tecnología de registro distribuido (blockchain)</span>.<br>
+  <span class="resp">Correcta: d)</span> (DA 6.ª Ley 39/2015: no son admisibles, salvo regulación estatal en el marco del Derecho de la UE).
+  <span class="tr">💡 Esquema a) firma · b) sello · c) clave concertada. Blockchain: prohibido.</span></details>
+
+  <details><summary>8. ¿Para cuál de estas actuaciones NO exige la Ley 39/2015 el uso obligatorio de firma?</summary>
+  a) Formular solicitudes · b) Presentar declaraciones responsables · c) Renunciar a derechos · d) <span class="resp">Consultar el estado del expediente</span>.<br>
+  <span class="resp">Correcta: d)</span> (art. 11.2).
+  <span class="tr">💡 Firma si SOLICITAS, DECLARAS, RECURRES, DESISTES o RENUNCIAS.</span></details>
+
+  <details><summary>9. ¿Quién NO está obligado a relacionarse electrónicamente con las Administraciones según el art. 14.2?</summary>
+  a) Las personas jurídicas · b) Los notarios y registradores en el ejercicio de su actividad · c) Los empleados públicos por razón de su condición · d) <span class="resp">Las personas físicas que actúan a título particular</span>.<br>
+  <span class="resp">Correcta: d)</span> (art. 14.1: pueden elegir).
+  <span class="tr">💡 J-E-C-R-E: solo el ciudadano de a pie es libre.</span></details>
+
+  <details><summary>10. La validez máxima de un apoderamiento inscrito en el registro electrónico de apoderamientos es de:</summary>
+  a) 2 años · b) 3 años · c) <span class="resp">5 años</span> · d) 10 años.<br>
+  <span class="resp">Correcta: c)</span> (art. 6.4 Ley 39/2015).
+  <span class="tr">💡 Cinco dedos de la mano que da el poder.</span></details>
+
+  <details><summary>11. Una notificación electrónica obligatoria se entiende rechazada cuando transcurren, desde su puesta a disposición sin acceder a ella:</summary>
+  a) 5 días hábiles · b) <span class="resp">10 días naturales</span> · c) 10 días hábiles · d) 15 días naturales.<br>
+  <span class="resp">Correcta: b)</span> (art. 43.2).
+  <span class="tr">💡 La sede no descansa: diez naturales.</span></details>
+
+  <details><summary>12. La autorización de nuevos sistemas de clave concertada solo puede denegarse por motivos de:</summary>
+  a) <span class="resp">Seguridad pública, previo informe vinculante de la Secretaría de Estado de Seguridad</span> · b) Interés económico · c) Falta de interoperabilidad, previo informe del CCN · d) Razones técnicas del Ministerio de Hacienda.<br>
+  <span class="resp">Correcta: a)</span> (art. 9.2 c) Ley 39/2015, tras el RDL 14/2019).
+  <span class="tr">💡 Clave = seguridad pública → opina Interior, y su informe vincula.</span></details>
+
+  <details><summary>13. ¿Qué sistema de firma para la actuación automatizada permite comprobar la integridad del documento accediendo a la sede electrónica?</summary>
+  a) Sello electrónico de órgano · b) <span class="resp">Código seguro de verificación (CSV)</span> · c) Firma del personal · d) Cl@ve firma.<br>
+  <span class="resp">Correcta: b)</span> (art. 42 Ley 40/2015: solo sello y CSV).
+  <span class="tr">💡 Dos sistemas en el 42: sello y CSV. La firma del empleado es el 43.</span></details>
+
+  <details><summary>14. Se entiende por actuación administrativa automatizada:</summary>
+  a) <span class="resp">Cualquier acto realizado íntegramente por medios electrónicos en un procedimiento, sin intervención directa de un empleado público</span> · b) La firma de un empleado público con su certificado · c) La que se hace mediante CSV con intervención de un empleado · d) La notificación en DEHú.<br>
+  <span class="resp">Correcta: a)</span> (art. 41 Ley 40/2015).
+  <span class="tr">💡 Autómata = sin persona.</span></details>
+
+  <details><summary>15. Por razones de seguridad pública, los sistemas de firma electrónica del personal podrán referirse solo a:</summary>
+  a) Nombre y apellidos · b) NIF · c) <span class="resp">Número de identificación profesional</span> · d) Código del órgano.<br>
+  <span class="resp">Correcta: c)</span> (art. 43 Ley 40/2015).
+  <span class="tr">💡 Policías y espías no firman con su nombre: firman con su NIP.</span></details>
+
+  <details><summary>16. Según el art. 46 bis de la Ley 40/2015, los sistemas de información del censo electoral, padrones y datos de usuarios del sistema nacional de salud deben ubicarse:</summary>
+  a) En territorio español · b) <span class="resp">Dentro del territorio de la Unión Europea</span> · c) En el Espacio Económico Europeo con decisión de adecuación · d) En cualquier país, con cláusulas contractuales.<br>
+  <span class="resp">Correcta: b).</span>
+  <span class="tr">💡 46 bis = «bis» de «Bruselas»: dentro de la UE.</span></details>
+
+  <details><summary>17. Cl@ve es:</summary>
+  a) Una red de comunicaciones entre Administraciones · b) <span class="resp">Un sistema común de identificación, autenticación y firma electrónica del Sector Público Administrativo Estatal basado en claves concertadas</span> · c) El registro electrónico de apoderamientos · d) El punto único de notificaciones.<br>
+  <span class="resp">Correcta: b).</span> La a) es SARA; la c) Apoder@; la d) DEHú.
+  <span class="tr">💡 Cl@ve = la llave (clave concertada).</span></details>
+
+  <details><summary>18. ¿Qué modalidad de Cl@ve utiliza una contraseña de un solo uso, orientada a quien accede ocasionalmente?</summary>
+  a) Cl@ve permanente · b) Cl@ve móvil · c) <span class="resp">Cl@ve PIN</span> · d) Cl@ve firma.<br>
+  <span class="resp">Correcta: c).</span>
+  <span class="tr">💡 PIN = Pasa y se Inutiliza (un solo uso).</span></details>
+
+  <details><summary>19. Para utilizar Cl@ve firma (certificado centralizado) es necesario:</summary>
+  a) Registro de nivel básico y Cl@ve PIN · b) <span class="resp">Registro de nivel avanzado, activar la Cl@ve permanente y crear el certificado de firma</span> · c) Solo el DNI electrónico · d) Haber hecho videoidentificación con la app.<br>
+  <span class="resp">Correcta: b).</span>
+  <span class="tr">💡 Firma en la nube = avanzado + permanente + certificado: tres requisitos.</span></details>
+
+  <details><summary>20. Según eIDAS, una firma electrónica cualificada tiene un efecto jurídico:</summary>
+  a) Inferior a la avanzada · b) <span class="resp">Equivalente al de una firma manuscrita</span> · c) Solo válido para personas jurídicas · d) Limitado al ámbito nacional.<br>
+  <span class="resp">Correcta: b)</span> (art. 25.2 Reglamento 910/2014).
+  <span class="tr">💡 Cualificada = como la de bolígrafo. Sello = para personas jurídicas.</span></details>
+
+  <details><summary>21. El Reglamento eIDAS 2 (UE 2024/1183) obliga a los Estados miembros a ofrecer una cartera europea de identidad digital antes de:</summary>
+  a) 1 de enero de 2026 · b) 20 de mayo de 2026 · c) <span class="resp">24 de diciembre de 2026</span> · d) 31 de diciembre de 2027.<br>
+  <span class="resp">Correcta: c).</span>
+  <span class="tr">💡 Navidad con cartera 🎄: 24-12-2026.</span></details>
+
+  <details><summary>22. Un documento presentado en el registro electrónico en un día inhábil se entiende presentado:</summary>
+  a) El día inhábil a las 24:00 · b) <span class="resp">En la primera hora del primer día hábil siguiente</span> · c) Al final del siguiente día hábil · d) Es inadmisible.<br>
+  <span class="resp">Correcta: b)</span> (art. 31 Ley 39/2015).
+  <span class="tr">💡 El domingo no existe: lunes a primera hora.</span></details>
+
+  <details><summary>23. Los documentos presentados presencialmente ante las Administraciones deben ser digitalizados por:</summary>
+  a) <span class="resp">La oficina de asistencia en materia de registros en la que se presentan</span> · b) El interesado · c) El órgano instructor al final del procedimiento · d) La AEAD.<br>
+  <span class="resp">Correcta: a)</span> (art. 16.5 Ley 39/2015), devolviendo los originales al interesado.
+  <span class="tr">💡 Quien lo recibe, lo digitaliza (OAMR).</span></details>
+
+  <details><summary>24. La Red SARA es:</summary>
+  a) <span class="resp">La red de comunicaciones que interconecta las Administraciones Públicas</span> · b) El sistema de identificación común · c) El registro de funcionarios habilitados · d) El portal de transparencia.<br>
+  <span class="resp">Correcta: a).</span>
+  <span class="tr">💡 SARA conecta a todas.</span></details>
+
+  <details><summary>25. El uso de los medios y servicios declarados transversales según el RD 1125/2024 es:</summary>
+  a) Voluntario · b) Obligatorio solo para ministerios · c) <span class="resp">Obligatorio y sustitutivo respecto a los medios y servicios particulares</span> · d) Recomendado y complementario.<br>
+  <span class="resp">Correcta: c)</span> (art. 9.2).
+  <span class="tr">💡 Transversal = Te lo Impones: obligatorio y sustituye al tuyo.</span></details>
+
+  <details><summary>26. El Real Decreto 1125/2024 deroga:</summary>
+  a) <span class="resp">El Real Decreto 806/2014</span> · b) El RD 203/2021 · c) El RD 4/2010 · d) El RD 311/2022.<br>
+  <span class="resp">Correcta: a).</span> Además, los medios «compartidos» pasan a llamarse «transversales» y la AEAD sustituye a la SGAD.
+  <span class="tr">💡 Lo viejo (806/2014) se va y lo nuevo (1125/2024) entra: sustituye, no complementa.</span></details>
+
+  <details><summary>27. ¿Quién preside la Comisión de Estrategia sobre TIC (CETIC)?</summary>
+  a) El director de la AEAD · b) <span class="resp">El titular del Ministerio para la Transformación Digital y de la Función Pública</span> · c) El subsecretario de cada ministerio · d) El Presidente del Gobierno.<br>
+  <span class="resp">Correcta: b)</span> (art. 3.2). Al director de la AEAD le corresponde presidir el CDTIC.
+  <span class="tr">💡 CETIC = Ministro al mando; CDTIC = director de la Agencia al mando.</span></details>
+
+  <details><summary>28. El informe técnico preceptivo de la Agencia sobre la memoria y el pliego de contrataciones TIC se emite en un plazo máximo de:</summary>
+  a) 3 días hábiles · b) <span class="resp">5 días hábiles, ampliable hasta 15</span> · c) 10 días naturales · d) 1 mes.<br>
+  <span class="resp">Correcta: b)</span> (art. 14.4 RD 1125/2024).
+  <span class="tr">💡 5 + 10 = 15.</span></details>
+
+  <details><summary>29. Para que un funcionario habilitado actúe en nombre de un interesado que no dispone de medios electrónicos es necesario que:</summary>
+  a) El interesado presente un poder notarial · b) El funcionario lo autorice el jefe de la unidad · c) <span class="resp">El interesado se identifique ante el funcionario y dé su consentimiento expreso, del que quedará constancia</span> · d) Se inscriba antes el apoderamiento en el REA.<br>
+  <span class="resp">Correcta: c)</span> (art. 12.2 Ley 39/2015).
+  <span class="tr">💡 Funcionario habilitado = presencia + consentimiento expreso + constancia.</span></details>
+</section>
+
+<footer>Acceso electrónico · Sedes · Identificación · Servicios comunes — Resumen orientado al test. Contrasta siempre los datos con el BOE vigente en la fecha de tu convocatoria.</footer>
+</div>
+</body>
+</html>
