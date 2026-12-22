@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TEMA 1 PARTE 3: LA CORONA. FUNCIONES CONSTITUCIONALES DEL REY</title>
+<title>TEMA 1: LA CONSTITUCIÓN ESPAÑOLA DE 1978 (Derechos Fundamentales y La Corona)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -64,13 +64,33 @@ nav.toc {
   padding: 16px 20px;
   margin-bottom: 24px;
 }
-nav.toc strong { display: block; margin-bottom: 8px; }
+nav.toc strong { display: block; margin-bottom: 8px; color: var(--accent); }
+nav.toc .toc-group { margin-bottom: 12px; }
+nav.toc .toc-group:last-child { margin-bottom: 0; }
 nav.toc ol {
-  margin: 0; padding-left: 1.3em;
+  margin: 4px 0 0; padding-left: 1.3em;
   columns: 2 260px; column-gap: 32px;
 }
 nav.toc li { margin: 2px 0; break-inside: avoid; }
 a { color: var(--accent); text-underline-offset: 3px; }
+
+.part-banner {
+  background: var(--accent);
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: 10px;
+  margin: 36px 0 20px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  font-size: 1.15rem;
+}
+@media (prefers-color-scheme: dark) {
+  .part-banner {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+}
 
 section {
   background: var(--card);
@@ -108,6 +128,26 @@ li { margin: 6px 0; }
   font-weight: 700;
   white-space: nowrap;
 }
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
 .articulo {
   background: var(--quote);
   border: 1px solid var(--line);
@@ -129,31 +169,344 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 
 @media print {
   body { background: #fff; color: #000; font-size: 11pt; }
   section, nav.toc, .articulo { border-color: #ccc; break-inside: avoid; }
+  .part-banner { background: #eee; color: #000; border: 1px solid #000; }
 }
+
+.lector { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  background: var(--card); border: 1px solid var(--line); border-radius: 0 0 12px 12px; padding: 10px 12px; margin-bottom: 8px; }
+.lector button, .lector select { font: inherit; font-size: .95rem; min-height: 44px; border-radius: 8px;
+  border: 1px solid var(--accent); background: var(--card); color: var(--text); padding: 4px 14px; }
+.lector button { cursor: pointer; font-weight: 700; }
+.lector #leer { background: var(--accent); color: var(--card); }
+.lector button:disabled { opacity: .45; cursor: default; }
+.lector label { font-size: .9rem; color: var(--muted); display: flex; gap: 6px; align-items: center; max-width: 100%; }
+.lector select { max-width: 220px; min-width: 0; }
+#estado { flex-basis: 100%; margin: 0; font-size: .85rem; color: var(--muted); }
+.leyendo { background: var(--accent-soft); outline: 2px solid var(--accent); border-radius: 4px; }
+section { scroll-margin-top: 150px; }
+@media print { .lector { display: none; } }
+.part-banner.leyendo { background: var(--accent); outline: 4px solid var(--text); outline-offset: 2px; }
+.part-banner { scroll-margin-top: 150px; }
+@media (prefers-color-scheme: dark) { .part-banner.leyendo { background: var(--accent-soft); } }
 </style>
 </head>
 <body>
 <div class="wrap">
 
+<div class="lector" role="group" aria-label="Lectura en voz alta">
+  <button type="button" id="leer">▶ Escuchar</button>
+  <button type="button" id="pausa" disabled>⏸ Pausar</button>
+  <button type="button" id="parar" disabled>⏹ Detener</button>
+  <button type="button" id="inicio" hidden>↺ Desde el principio</button>
+  <label>Voz <select id="voz"></select></label>
+  <label>Ritmo <select id="ritmo">
+    <option value="0.8">Lento</option>
+    <option value="0.92" selected>Tranquilo</option>
+    <option value="1.05">Normal</option>
+    <option value="1.25">Rápido</option>
+  </select></label>
+  <p id="estado" aria-live="polite"></p>
+</div>
+
 <header class="hero">
-  <p class="kicker">Título II de la Constitución Española · arts. 56 a 65 CE</p>
-  <h1>TEMA 1 PARTE 3: LA CORONA. FUNCIONES CONSTITUCIONALES DEL REY</h1>
-  <p class="sub">Resumen de estudio y texto literal de los artículos</p>
+  <p class="kicker">Temario de Oposiciones · Constitución Española de 1978</p>
+  <h1>TEMA 1: DERECHOS Y DEBERES FUNDAMENTALES. LA CORONA</h1>
+  <p class="sub">Resumen orientado a examen tipo test, esquemas clave y texto literal de los artículos fundamentales</p>
 </header>
 
 <nav class="toc" aria-label="Índice">
-  <strong>Índice</strong>
-  <ol>
-    <li><a href="#corona">La Corona en la Constitución</a></li>
-    <li><a href="#estatuto">Estatuto constitucional del Rey</a></li>
-    <li><a href="#regencia">Regencia y tutela</a></li>
-    <li><a href="#juramento">Juramento constitucional</a></li>
-    <li><a href="#funciones">Funciones constitucionales del Rey</a></li>
-    <li><a href="#refrendo">El refrendo de los actos del Rey</a></li>
-    <li><a href="#casa">La Casa del Rey</a></li>
-    <li><a href="#articulos">Texto del Título II (arts. 56-65)</a></li>
-  </ol>
+  <div class="toc-group">
+    <strong>Parte I y II · Título I: Derechos y deberes fundamentales (arts. 10 a 55 CE)</strong>
+    <ol>
+      <li><a href="#estructura-t1">Estructura del Título I</a></li>
+      <li><a href="#principios-t1">Fundamento y nacionalidad (arts. 10-13)</a></li>
+      <li><a href="#derechos-clasif">Clasificación de los derechos (arts. 14-52)</a></li>
+      <li><a href="#garantias">Garantías de los derechos (art. 53)</a></li>
+      <li><a href="#defensor">El Defensor del Pueblo (art. 54)</a></li>
+      <li><a href="#suspension">Suspensión de derechos (art. 55)</a></li>
+      <li><a href="#articulos-t1">Artículos clave del Título I (texto literal)</a></li>
+    </ol>
+  </div>
+  <div class="toc-group">
+    <strong>Parte III · Título II: La Corona (arts. 56 a 65 CE)</strong>
+    <ol>
+      <li><a href="#corona">La Corona en la Constitución</a></li>
+      <li><a href="#estatuto">Estatuto constitucional del Rey</a></li>
+      <li><a href="#regencia">Regencia y tutela</a></li>
+      <li><a href="#juramento">Juramento constitucional</a></li>
+      <li><a href="#funciones">Funciones constitucionales del Rey</a></li>
+      <li><a href="#refrendo">El refrendo de los actos del Rey</a></li>
+      <li><a href="#casa">La Casa del Rey</a></li>
+      <li><a href="#articulos">Texto del Título II (arts. 56-65)</a></li>
+    </ol>
+  </div>
 </nav>
+
+<div class="part-banner">PARTE 1 Y 2: DERECHOS Y DEBERES FUNDAMENTALES. SU GARANTÍA Y SUSPENSIÓN (TÍTULO I · arts. 10 a 55 CE)</div>
+
+<section id="estructura-t1">
+  <h2>1. Estructura del Título I de la Constitución</h2>
+  <p>El <strong>Título I</strong> ("De los derechos y deberes fundamentales") comprende los <strong>artículos 10 a 55</strong> y es el más extenso de la Constitución. Se abre con el <strong>artículo 10</strong> (pórtico del Título) y se divide en <strong>cinco Capítulos</strong>:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Capítulo</th>
+          <th>Denominación</th>
+          <th>Artículos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pórtico</strong></td>
+          <td>Dignidad de la persona e interpretación</td>
+          <td>art. 10</td>
+        </tr>
+        <tr>
+          <td><strong>Capítulo I</strong></td>
+          <td>De los españoles y los extranjeros</td>
+          <td>arts. 11 a 13</td>
+        </tr>
+        <tr>
+          <td><strong>Capítulo II</strong></td>
+          <td>Derechos y libertades</td>
+          <td>arts. 14 a 38</td>
+        </tr>
+        <tr>
+          <td><em>— Sección 1.ª</em></td>
+          <td>De los derechos fundamentales y de las libertades públicas</td>
+          <td>arts. 15 a 29</td>
+        </tr>
+        <tr>
+          <td><em>— Sección 2.ª</em></td>
+          <td>De los derechos y deberes de los ciudadanos</td>
+          <td>arts. 30 a 38</td>
+        </tr>
+        <tr>
+          <td><strong>Capítulo III</strong></td>
+          <td>De los principios rectores de la política social y económica</td>
+          <td>arts. 39 a 52</td>
+        </tr>
+        <tr>
+          <td><strong>Capítulo IV</strong></td>
+          <td>De las garantías de las libertades y derechos fundamentales</td>
+          <td>arts. 53 y 54</td>
+        </tr>
+        <tr>
+          <td><strong>Capítulo V</strong></td>
+          <td>De la suspensión de los derechos y libertades</td>
+          <td>art. 55</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><strong>Ojo en el test:</strong> El <strong>artículo 14</strong> (igualdad ante la ley) está en el Capítulo II pero <em>fuera</em> de ambas secciones; sin embargo, goza de la <strong>máxima protección</strong> junto con la Sección 1.ª (arts. 15-29) y la objeción de conciencia del art. 30.2 (solo para el recurso de amparo).</div>
+</section>
+
+<section id="principios-t1">
+  <h2>2. Fundamento y nacionalidad (arts. 10 a 13 CE)</h2>
+  <ul>
+    <li><strong>Dignidad y derechos inviolables <span class="badge">art. 10.1 CE</span>:</strong> La dignidad de la persona, los derechos inviolables que le son inherentes, el libre desarrollo de la personalidad, el respeto a la ley y a los derechos de los demás son fundamento del orden político y de la paz social.</li>
+    <li><strong>Criterio interpretativo <span class="badge">art. 10.2 CE</span>:</strong> Las normas relativas a los derechos fundamentales y libertades se interpretarán de conformidad con la Declaración Universal de Derechos Humanos y los tratados y acuerdos internacionales ratificados por España.</li>
+    <li><strong>Nacionalidad <span class="badge">art. 11 CE</span>:</strong> Ningún español de origen podrá ser privado de su nacionalidad. Posibilidad de tratados de doble nacionalidad con países iberoamericanos o de particular vinculación.</li>
+    <li><strong>Mayoría de edad <span class="badge">art. 12 CE</span>:</strong> Los españoles son mayores de edad a los <strong>18 años</strong>.</li>
+    <li><strong>Extranjeros <span class="badge">art. 13 CE</span>:</strong> Gozan de las libertades públicas del Título I en los términos de tratados y leyes. Solo los españoles son titulares de los derechos del art. 23 (participación política), salvo lo que, atendiendo a criterios de <strong>reciprocidad</strong>, pueda establecerse para el derecho de sufragio <strong>activo y pasivo</strong> en las <strong>elecciones municipales</strong>. La extradición solo se concede en cumplimiento de tratado o ley, excluyendo delitos políticos (no se consideran como tales los actos de terrorismo).</li>
+  </ul>
+</section>
+
+<section id="derechos-clasif">
+  <h2>3. Clasificación de los derechos y deberes (arts. 14 a 52 CE)</h2>
+
+  <h3>A. Igualdad ante la ley <small>art. 14 CE</small></h3>
+  <p>Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social.</p>
+
+  <h3>B. Derechos fundamentales y libertades públicas <small>Sección 1.ª, Cap. II · arts. 15 a 29 CE</small></h3>
+  <div class="note"><strong>Clave de oposición:</strong> Se desarrollan por <strong>Ley Orgánica</strong> (art. 81.1 CE). Suelen preguntar qué artículo corresponde a cada derecho:</div>
+  <ul>
+    <li><strong>Art. 15:</strong> Derecho a la vida y a la integridad física y moral. Prohibición de tortura y tratos inhumanos o degradantes. Queda abolida la pena de muerte, salvo lo que puedan disponer las leyes penales militares para tiempos de guerra.</li>
+    <li><strong>Art. 16:</strong> Libertad ideológica, religiosa y de culto. Ninguna confesión tendrá carácter estatal.</li>
+    <li><strong>Art. 17:</strong> Derecho a la libertad y a la seguridad. Detención preventiva máxima de <strong>72 horas</strong>. Procedimiento de <em>habeas corpus</em>.</li>
+    <li><strong>Art. 18:</strong> Derecho al honor, a la intimidad personal y familiar y a la propia imagen. Inviolabilidad del domicilio y secreto de las comunicaciones (salvo resolución judicial).</li>
+    <li><strong>Art. 19:</strong> Libertad de residencia y circulación.</li>
+    <li><strong>Art. 20:</strong> Libertad de expresión, producción artística/científica, libertad de cátedra y derecho a comunicar/recibir información veraz. Prohibición de censura previa. Secuestro de publicaciones solo por resolución judicial.</li>
+    <li><strong>Art. 21:</strong> Derecho de reunión pacífica y sin armas (no necesita autorización previa; las manifestaciones en lugares de tránsito público requieren comunicación previa).</li>
+    <li><strong>Art. 22:</strong> Derecho de asociación. Prohibidas las asociaciones secretas y de carácter paramilitar. Disolución solo por resolución judicial motivada.</li>
+    <li><strong>Art. 23:</strong> Derecho de participación política (directa o por representantes) y acceso en condiciones de igualdad a funciones y cargos públicos.</li>
+    <li><strong>Art. 24:</strong> Tutela judicial efectiva, juez ordinario predeterminado por la ley, defensa, asistencia de letrado, presunción de inocencia y no indefensión.</li>
+    <li><strong>Art. 25:</strong> Principio de legalidad penal (<em>nulla poena sine lege</em>). Las penas privativas de libertad estarán orientadas hacia la reeducación y reinserción social. La Administración civil no podrá imponer sanciones que impliquen privación de libertad.</li>
+    <li><strong>Art. 26:</strong> Prohibición de los Tribunales de Honor en la Administración civil y organizaciones profesionales.</li>
+    <li><strong>Art. 27:</strong> Derecho a la educación y libertad de enseñanza. La enseñanza básica es obligatoria y gratuita. Se reconoce la autonomía de las Universidades.</li>
+    <li><strong>Art. 28:</strong> Libertad sindical (con peculiaridades/limitaciones para Fuerzas Armadas) y derecho de huelga de los trabajadores.</li>
+    <li><strong>Art. 29:</strong> Derecho de petición individual y colectiva por escrito (Fuerzas o Institutos armados solo individualmente).</li>
+  </ul>
+
+  <h3>C. Derechos y deberes de los ciudadanos <small>Sección 2.ª, Cap. II · arts. 30 a 38 CE</small></h3>
+  <ul>
+    <li><strong>Art. 30:</strong> Derecho y deber de defender a España. La ley regulará la <strong>objeción de conciencia</strong> (art. 30.2).</li>
+    <li><strong>Art. 31:</strong> Deber de contribuir al sostenimiento de los gastos públicos (sistema tributario justo, igualdad y progresividad, sin alcance confiscatorio).</li>
+    <li><strong>Art. 32:</strong> Derecho a contraer matrimonio con plena igualdad jurídica.</li>
+    <li><strong>Art. 33:</strong> Derecho a la propiedad privada y a la herencia (nadie podrá ser privado sino por causa justificada de utilidad pública o interés social, mediante la correspondiente indemnización).</li>
+    <li><strong>Art. 34:</strong> Derecho de fundación para fines de interés general.</li>
+    <li><strong>Art. 35:</strong> Deber de trabajar y derecho al trabajo.</li>
+    <li><strong>Art. 36:</strong> Colegios profesionales.</li>
+    <li><strong>Art. 37:</strong> Derecho a la negociación colectiva laboral y adopción de medidas de conflicto colectivo.</li>
+    <li><strong>Art. 38:</strong> Libertad de empresa en el marco de la economía de mercado.</li>
+  </ul>
+
+  <h3>D. Principios rectores de la política social y económica <small>Cap. III · arts. 39 a 52 CE</small></h3>
+  <p>No son derechos subjetivos exigibles directamente ante los tribunales, sino mandatos a los poderes públicos: protección de la familia (art. 39), progreso social y económico (art. 40), Seguridad Social (art. 41), protección de la salud (art. 43), acceso a la cultura (art. 44), medio ambiente adecuado (art. 45), patrimonio histórico (art. 46), <strong>vivienda digna y adecuada (art. 47)</strong>, juventud (art. 48), personas con discapacidad (art. 49), tercera edad (art. 50), defensa de consumidores y usuarios (art. 51) y organizaciones profesionales (art. 52).</p>
+</section>
+
+<section id="garantias">
+  <h2>4. Garantías de los derechos y libertades (art. 53 CE)</h2>
+  <div class="note"><strong>Pregunta clásica de examen:</strong> Diferenciar con exactitud los 3 niveles de protección según el artículo 53 CE.</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nivel de protección</th>
+          <th>Derechos incluidos</th>
+          <th>Reserva de ley y vinculación</th>
+          <th>Garantía jurisdiccional</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Nivel Máximo</strong><br><span class="badge">art. 53.2 CE</span></td>
+          <td>Art. 14 + Sección 1.ª Cap. II (arts. 15-29).<br><em>*Art. 30.2 (objeción de conciencia): solo amparo.</em></td>
+          <td>Vinculan a todos los poderes públicos. Reserva de <strong>Ley Orgánica</strong> (arts. 15-29, por art. 81.1) y respeto al contenido esencial.</td>
+          <td>Procedimiento ante tribunales ordinarios basado en los principios de <strong>preferencia y sumariedad</strong> + <strong>Recurso de amparo</strong> ante el Tribunal Constitucional.</td>
+        </tr>
+        <tr>
+          <td><strong>Nivel Medio / Ordinario</strong><br><span class="badge">art. 53.1 CE</span></td>
+          <td>Todo el Capítulo II (arts. 14-38), incluyendo Sección 2.ª (arts. 30-38).</td>
+          <td>Vinculan a todos los poderes públicos. Solo por <strong>ley ordinaria</strong> que respete su contenido esencial.</td>
+          <td>Tutela judicial ordinaria y <strong>Recurso de inconstitucionalidad</strong> (art. 161.1.a).</td>
+        </tr>
+        <tr>
+          <td><strong>Nivel Mínimo</strong><br><span class="badge">art. 53.3 CE</span></td>
+          <td>Capítulo III (arts. 39-52): Principios rectores de la política social y económica.</td>
+          <td>Informan la legislación positiva, la práctica judicial y la actuación de los poderes públicos.</td>
+          <td><strong>Solo</strong> pueden ser alegados ante la Jurisdicción ordinaria de acuerdo con lo que dispongan las leyes que los desarrollen.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="defensor">
+  <h2>5. El Defensor del Pueblo (art. 54 CE)</h2>
+  <ul>
+    <li>Es el <strong>alto comisionado de las Cortes Generales</strong>, designado por éstas para la defensa de los derechos comprendidos en el Título I.</li>
+    <li>A tal efecto podrá <strong>supervisar la actividad de la Administración</strong>, dando cuenta a las Cortes Generales.</li>
+    <li>Su regulación se efectúa mediante <strong>Ley Orgánica</strong> (LO 3/1981, de 6 de abril).</li>
+    <li>Elegido por mayoría de <strong>3/5</strong> en ambas Cámaras por un periodo de <strong>5 años</strong>.</li>
+  </ul>
+</section>
+
+<section id="suspension">
+  <h2>6. Suspensión de los derechos y libertades (art. 55 CE y LO 4/1981)</h2>
+  <p>La Constitución distingue dos tipos de suspensión: la <strong>general o colectiva</strong> (art. 55.1) y la <strong>individual</strong> (art. 55.2).</p>
+
+  <h3>A. Suspensión general: Estados de excepción y sitio <small>art. 55.1 CE</small></h3>
+  <div class="note"><strong>¡Trampa frecuente de test!</strong> El <strong>estado de alarma</strong> NO permite la suspensión de derechos fundamentales; solo pueden suspenderse en los estados de <strong>excepción</strong> y <strong>sitio</strong>.</div>
+  <p>Derechos que pueden suspenderse en estado de excepción o sitio (art. 55.1):</p>
+  <ul>
+    <li><strong>Art. 17:</strong> Libertad y seguridad personal (<em>*El <strong>art. 17.3</strong> —derecho del detenido a ser informado de sus derechos y asistencia de abogado— se exceptúa en el estado de <strong>excepción</strong>, pero SÍ puede suspenderse en estado de <strong>sitio</strong></em>).</li>
+    <li><strong>Art. 18.2 y 18.3:</strong> Inviolabilidad del domicilio y secreto de las comunicaciones.</li>
+    <li><strong>Art. 19:</strong> Libertad de residencia y circulación.</li>
+    <li><strong>Art. 20.1.a), 20.1.d) y 20.5:</strong> Libertad de expresión, derecho a la información y secuestro de publicaciones.</li>
+    <li><strong>Art. 21:</strong> Derecho de reunión y manifestación.</li>
+    <li><strong>Art. 28.2 y 37.2:</strong> Derecho de huelga y adopción de medidas de conflicto colectivo.</li>
+  </ul>
+
+  <h3>Comparativa rápida: Estados de Alarma, Excepción y Sitio <small>art. 116 CE y LO 4/1981</small></h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Estado</th>
+          <th>Declarado por</th>
+          <th>Plazo máximo inicial</th>
+          <th>Prórroga</th>
+          <th>¿Suspende derechos?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Alarma</strong></td>
+          <td>Gobierno (Decreto acordado en Consejo de Ministros), dando cuenta al Congreso.</td>
+          <td>15 días</td>
+          <td>Autorización del Congreso</td>
+          <td><strong>NO</strong> (solo limita)</td>
+        </tr>
+        <tr>
+          <td><strong>Excepción</strong></td>
+          <td>Gobierno (Decreto en Consejo de Ministros), <strong>previa autorización</strong> del Congreso.</td>
+          <td>30 días</td>
+          <td>Otros 30 días (mismos requisitos)</td>
+          <td><strong>SÍ</strong> (salvo art. 17.3)</td>
+        </tr>
+        <tr>
+          <td><strong>Sitio</strong></td>
+          <td><strong>Mayoría absoluta</strong> del Congreso, a propuesta exclusiva del Gobierno.</td>
+          <td>Determinado por el Congreso</td>
+          <td>Determinado por el Congreso</td>
+          <td><strong>SÍ</strong> (incluye art. 17.3)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>B. Suspensión individual <small>art. 55.2 CE</small></h3>
+  <p>Una <strong>Ley Orgánica</strong> puede determinar la forma y los casos en que, de forma individual y con la necesaria <strong>intervención judicial</strong> y el adecuado <strong>control parlamentario</strong>, pueden suspenderse para personas determinadas en investigaciones sobre la actuación de <strong>bandas armadas o elementos terroristas</strong> los siguientes derechos:</p>
+  <ul>
+    <li><strong>Art. 17.2:</strong> Duración máxima de la detención preventiva.</li>
+    <li><strong>Art. 18.2:</strong> Inviolabilidad del domicilio.</li>
+    <li><strong>Art. 18.3:</strong> Secreto de las comunicaciones.</li>
+  </ul>
+</section>
+
+<section id="articulos-t1">
+  <h2>Artículos clave del Título I: texto literal</h2>
+
+  <div class="articulo">
+    <h3>Artículo 10</h3>
+    <ol>
+      <li>La dignidad de la persona, los derechos inviolables que le son inherentes, el libre desarrollo de la personalidad, el respeto a la ley y a los derechos de los demás son fundamento del orden político y de la paz social.</li>
+      <li>Las normas relativas a los derechos fundamentales y a las libertades que la Constitución reconoce se interpretarán de conformidad con la Declaración Universal de Derechos Humanos y los tratados y acuerdos internacionales sobre las mismas materias ratificados por España.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 14</h3>
+    <p>Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 53</h3>
+    <ol>
+      <li>Los derechos y libertades reconocidos en el Capítulo segundo del presente Título vinculan a todos los poderes públicos. Sólo por ley, que en todo caso deberá respetar su contenido esencial, podrá regularse el ejercicio de tales derechos y libertades, que se tutelarán de acuerdo con lo previsto en el artículo 161, 1, a).</li>
+      <li>Cualquier ciudadano podrá recabar la tutela de las libertades y derechos reconocidos en el artículo 14 y la Sección primera del Capítulo segundo ante los Tribunales ordinarios por un procedimiento basado en los principios de preferencia y sumariedad y, en su caso, a través del recurso de amparo ante el Tribunal Constitucional. Este último recurso será aplicable a la objeción de conciencia reconocida en el artículo 30.</li>
+      <li>El reconocimiento, el respeto y la protección de los principios reconocidos en el Capítulo tercero informarán la legislación positiva, la práctica judicial y la actuación de los poderes públicos. Sólo podrán ser alegados ante la Jurisdicción ordinaria de acuerdo con lo que dispongan las leyes que los desarrollen.</li>
+    </ol>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 54</h3>
+    <p>Una ley orgánica regulará la institución del Defensor del Pueblo, como alto comisionado de las Cortes Generales, designado por éstas para la defensa de los derechos comprendidos en este Título, a cuyo efecto podrá supervisar la actividad de la Administración, dando cuenta a las Cortes Generales.</p>
+  </div>
+
+  <div class="articulo">
+    <h3>Artículo 55</h3>
+    <ol>
+      <li>Los derechos reconocidos en los artículos 17, 18, apartados 2 y 3, artículos 19, 20, apartados 1, a) y d), y 5, artículos 21, 28, apartado 2, y artículo 37, apartado 2, podrán ser suspendidos cuando se acuerde la declaración del estado de excepción o de sitio en los términos previstos en la Constitución. Se exceptúa de lo establecido anteriormente el apartado 3 del artículo 17 para el supuesto de declaración de estado de excepción.</li>
+      <li>Una ley orgánica podrá determinar la forma y los casos en los que, de forma individual y con la necesaria intervención judicial y el adecuado control parlamentario, los derechos reconocidos en los artículos 17, apartado 2, y 18, apartados 2 y 3, pueden ser suspendidos para personas determinadas, en relación con las investigaciones correspondientes a la actuación de bandas armadas o elementos terroristas. La utilización injustificada o abusiva de las facultades reconocidas en dicha ley orgánica producirá responsabilidad penal, como violación de los derechos y libertades reconocidos por las leyes.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="part-banner">PARTE 3: LA CORONA. FUNCIONES CONSTITUCIONALES DEL REY (TÍTULO II · arts. 56 a 65 CE)</div>
 
 <section id="corona">
   <h2>1. La Corona en la Constitución</h2>
@@ -374,7 +727,179 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 
   </div>
 </section>
 
-<footer>TEMA 1 PARTE 3 · La Corona. Funciones constitucionales del Rey</footer>
+<footer>TEMA 1 · La Constitución Española de 1978: Derechos y deberes fundamentales y La Corona</footer>
 </div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var leer = $('leer'), pausa = $('pausa'), parar = $('parar'), voz = $('voz'), ritmo = $('ritmo'), estado = $('estado'), inicio = $('inicio');
+  var synth = window.speechSynthesis;
+  if (!synth || !window.SpeechSynthesisUtterance) {
+    leer.disabled = voz.disabled = ritmo.disabled = true;
+    estado.textContent = 'Este navegador no permite la lectura en voz alta. Prueba con Edge, Chrome o Safari.';
+    return;
+  }
+
+  var voces = [], cola = [], pos = 0, turno = 0, modo = 'parado', actual = null;
+
+  // Puntúa las voces: primero las de sonido más natural y en español de España
+  function nota(v) {
+    var n = 0;
+    if (/natural|neural|premium|enhanced|mejorada/i.test(v.name)) n += 100;
+    if (/google/i.test(v.name)) n += 40;
+    if (/^es[-_]ES/i.test(v.lang)) n += 30;
+    if (/elvira|m[oó]nica|marisol/i.test(v.name)) n += 10;
+    return n;
+  }
+  function cargarVoces() {
+    var elegida = voz.value;
+    voces = synth.getVoices().filter(function (v) { return /^es/i.test(v.lang); })
+      .sort(function (a, b) { return nota(b) - nota(a); });
+    voz.innerHTML = '';
+    voces.forEach(function (v) { voz.add(new Option(v.name + ' (' + v.lang + ')', v.voiceURI)); });
+    if (!voces.length) voz.add(new Option('Voz del dispositivo', ''));
+    if (voces.some(function (v) { return v.voiceURI === elegida; })) voz.value = elegida;
+  }
+  cargarVoces();
+  synth.onvoiceschanged = cargarVoces;
+
+  // Convierte abreviaturas para que se pronuncien bien
+  var ORDINAL = { I: 'primero', II: 'segundo', III: 'tercero', IV: 'cuarto', V: 'quinto' };
+  function pronunciar(t) {
+    return t.replace(/\s+/g, ' ').trim()
+      .replace(/\b(t[ií]tulo|cap[ií]tulo|cap\.|parte) (III|II|IV|I|V)(?![\wÁÉÍÓÚáéíóú])/gi, function (m, palabra, r) {
+        var p = /^cap\./i.test(palabra) ? 'Capítulo' : palabra;
+        var o = ORDINAL[r.toUpperCase()];
+        if (/^parte$/i.test(p)) o = o.replace(/o$/, 'a').replace('tercera', 'tercera');
+        return p + ' ' + o;
+      })
+      .replace(/\barts\. /gi, 'artículos ')
+      .replace(/\bart\. /gi, 'artículo ')
+      .replace(/1\.ª/g, 'primera')
+      .replace(/2\.ª/g, 'segunda')
+      .replace(/\bLO (\d+)\/(\d+)/g, 'Ley Orgánica $1 de $2')
+      .replace(/\b3\/5\b/g, 'tres quintos')
+      .replace(/(\d)\.(?=\d|[a-z]\))/g, '$1 punto ')
+      .replace(/\bCE\b/g, 'de la Constitución')
+      .replace(/S\. M\./g, 'Su Majestad')
+      .replace(/Juan Carlos I\b/g, 'Juan Carlos primero')
+      .replace(/\*/g, '')
+      .replace(/ \+ /g, ' más ')
+      .replace(/ · /g, ', ')
+      .replace(/(\d)-(\d)/g, '$1 a $2');
+  }
+
+  // Texto que se va a leer de cada elemento (incluye títulos, avisos y tablas)
+  function limpio(el) {
+    var copia = el.cloneNode(true);
+    copia.querySelectorAll('br').forEach(function (br) { br.replaceWith(' '); });
+    copia.querySelectorAll('small').forEach(function (s) { s.before('. '); });
+    return copia.textContent.replace(/\s+/g, ' ').replace(/ \. /g, '. ').trim();
+  }
+  function punto(t) { return /[.:;!?]$/.test(t) ? t : t + '.'; }
+  function textoDe(el) {
+    if (el.tagName === 'TR') {
+      var titulos = el.closest('table').querySelectorAll('thead th');
+      return Array.prototype.map.call(el.cells, function (c, i) {
+        return punto((titulos[i] ? limpio(titulos[i]) + ': ' : '') + limpio(c));
+      }).join(' ');
+    }
+    var t = limpio(el);
+    // Los rótulos en mayúsculas se pasan a minúsculas para que no se deletreen
+    if (el.matches('h1, .part-banner')) {
+      t = t.toLowerCase().replace(/(^|[.:] |\()([a-záéíóúñ])/g, function (m, a, l) { return a + l.toUpperCase(); })
+        .replace(/título (iii|ii|i)\b/g, function (m, r) { return 'Título ' + r.toUpperCase(); })
+        .replace(/\bce\b/g, 'CE');
+    }
+    return t;
+  }
+
+  // Divide el texto en frases cortas (algunos navegadores cortan las locuciones largas)
+  function preparar() {
+    cola = [];
+    var nodos = document.querySelectorAll('header.hero p, header.hero h1, .part-banner, section h2, section h3, section p, section li, section .note, section tbody tr');
+    nodos.forEach(function (el) {
+      var texto = pronunciar(textoDe(el));
+      var lista = el.parentElement;
+      if (el.tagName === 'LI' && lista.tagName === 'OL') {
+        var i = Array.prototype.indexOf.call(lista.children, el);
+        texto = (lista.classList.contains('letras') ? 'Letra ' + 'abcdefghij'[i] : String(i + 1)) + '. ' + texto;
+      }
+      var trozo = '';
+      texto.split(/(?<=[.;:]) /).forEach(function (frase) {
+        frase.split(/(?<=,) /).forEach(function (parte) {
+          if (trozo && (trozo + ' ' + parte).length > 180) { cola.push({ el: el, texto: trozo }); trozo = ''; }
+          trozo += (trozo ? ' ' : '') + parte;
+        });
+        if (trozo.length > 40) { cola.push({ el: el, texto: trozo }); trozo = ''; }
+      });
+      if (trozo) cola.push({ el: el, texto: trozo });
+    });
+  }
+
+  function marcar(el) {
+    if (actual === el) return;
+    if (actual) actual.classList.remove('leyendo');
+    actual = el;
+    if (el) { el.classList.add('leyendo'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  }
+  // Guarda en el navegador la frase por la que va la lectura
+  var CLAVE = 'lectura:tema1-completo';
+  function guardado() {
+    try {
+      var n = Number(localStorage.getItem(CLAVE));
+      return n > 0 && n < cola.length ? n : 0;
+    } catch (e) { return 0; }
+  }
+  function guardar(n) {
+    try {
+      if (n > 0) localStorage.setItem(CLAVE, String(n)); else localStorage.removeItem(CLAVE);
+    } catch (e) {}
+  }
+  function botones() {
+    leer.disabled = modo === 'leyendo';
+    leer.textContent = modo === 'pausado' || (modo === 'parado' && guardado()) ? '▶ Continuar' : '▶ Escuchar';
+    inicio.hidden = !(modo !== 'parado' || guardado());
+    pausa.disabled = modo !== 'leyendo';
+    parar.disabled = modo === 'parado';
+  }
+  function decir() {
+    var mio = ++turno;
+    if (pos >= cola.length) { guardar(0); detener('Lectura terminada.'); return; }
+    guardar(pos);
+    var u = new SpeechSynthesisUtterance(cola[pos].texto);
+    var v = voces.filter(function (x) { return x.voiceURI === voz.value; })[0];
+    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'es-ES'; }
+    u.rate = Number(ritmo.value);
+    u.onend = function () { if (mio === turno) { pos++; decir(); } };
+    u.onerror = function () { if (mio === turno) detener('No se ha podido reproducir. Prueba con otra voz.'); };
+    marcar(cola[pos].el);
+    window.lecturaActual = u; // evita que el navegador descarte la locución
+    synth.speak(u);
+  }
+  function cortar() { turno++; synth.cancel(); synth.resume(); }
+  function detener(mensaje) {
+    cortar(); pos = 0; modo = 'parado'; marcar(null); botones();
+    estado.textContent = mensaje || '';
+  }
+
+  leer.onclick = function () {
+    if (modo === 'parado') pos = guardado();
+    cortar(); modo = 'leyendo'; botones(); estado.textContent = 'Leyendo…'; decir();
+  };
+  // Al pausar se corta y, al continuar, se repite la frase (la pausa nativa falla en muchos móviles)
+  pausa.onclick = function () { cortar(); modo = 'pausado'; botones(); estado.textContent = 'En pausa.'; };
+  parar.onclick = function () { detener('Lectura detenida. Se ha guardado por dónde ibas.'); };
+  inicio.onclick = function () { guardar(0); pos = 0; cortar(); modo = 'leyendo'; botones(); estado.textContent = 'Leyendo…'; decir(); };
+  voz.onchange = ritmo.onchange = function () { if (modo === 'leyendo') { cortar(); decir(); } };
+  window.addEventListener('pagehide', function () { detener(); });
+  preparar();
+  if (guardado()) {
+    var seccion = cola[guardado()].el.closest('section');
+    estado.textContent = 'Te quedaste en «' + (seccion ? seccion.querySelector('h2').textContent : 'el principio') + '».';
+  }
+  botones();
+})();
+</script>
 </body>
 </html>
