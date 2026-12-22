@@ -185,6 +185,8 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 
 .leyendo { background: var(--accent-soft); outline: 2px solid var(--accent); border-radius: 4px; }
 section { scroll-margin-top: 150px; }
 @media print { .lector { display: none; } }
+.pulsable { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .pulsable:not(.leyendo):not(.part-banner):hover { background: var(--accent-soft); } }
 .part-banner.leyendo { background: var(--accent); outline: 4px solid var(--text); outline-offset: 2px; }
 .part-banner { scroll-margin-top: 150px; }
 @media (prefers-color-scheme: dark) { .part-banner.leyendo { background: var(--accent-soft); } }
@@ -837,11 +839,11 @@ section { scroll-margin-top: 150px; }
     });
   }
 
-  function marcar(el) {
+  function marcar(el, sinMover) {
     if (actual === el) return;
     if (actual) actual.classList.remove('leyendo');
     actual = el;
-    if (el) { el.classList.add('leyendo'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    if (el) { el.classList.add('leyendo'); if (!sinMover) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   }
   // Guarda en el navegador la frase por la que va la lectura
   var CLAVE = 'lectura:tema1-completo';
@@ -892,11 +894,60 @@ section { scroll-margin-top: 150px; }
   parar.onclick = function () { detener('Lectura detenida. Se ha guardado por dónde ibas.'); };
   inicio.onclick = function () { guardar(0); pos = 0; cortar(); modo = 'leyendo'; botones(); estado.textContent = 'Leyendo…'; decir(); };
   voz.onchange = ritmo.onchange = function () { if (modo === 'leyendo') { cortar(); decir(); } };
+  // Posición (entre 0 y 1) del punto tocado dentro del texto de un elemento
+  function fraccion(el, x, y) {
+    var nodo, desplazamiento;
+    if (document.caretPositionFromPoint) {
+      var p = document.caretPositionFromPoint(x, y);
+      if (p) { nodo = p.offsetNode; desplazamiento = p.offset; }
+    } else if (document.caretRangeFromPoint) {
+      var r = document.caretRangeFromPoint(x, y);
+      if (r) { nodo = r.startContainer; desplazamiento = r.startOffset; }
+    }
+    if (!nodo || !el.contains(nodo)) return 0;
+    var rango = document.createRange();
+    rango.selectNodeContents(el);
+    rango.setEnd(nodo, desplazamiento);
+    return rango.toString().length / (el.textContent.length || 1);
+  }
+
+  // Frase de la lectura que corresponde al punto tocado
+  function fraseEn(el, x, y) {
+    var indices = [], total = 0;
+    cola.forEach(function (c, i) {
+      if (c.el === el) { indices.push(i); total += c.texto.length; }
+    });
+    // Las filas de tabla se leen siempre desde el principio de la fila
+    if (el.tagName === 'TR') return indices[0];
+    var objetivo = fraccion(el, x, y) * total, suma = 0;
+    for (var k = 0; k < indices.length; k++) {
+      suma += cola[indices[k]].texto.length;
+      if (objetivo < suma) return indices[k];
+    }
+    return indices[indices.length - 1];
+  }
+
+  // Al pulsar o tocar el texto, se lee desde ahí
+  document.querySelector('.wrap').addEventListener('click', function (e) {
+    if (e.target.closest('a, button, select, label, .lector')) return;
+    // Si se está seleccionando texto (para copiarlo), no se empieza a leer
+    if (String(window.getSelection())) return;
+    var el = e.target.closest('.pulsable');
+    if (!el) return;
+    var n = fraseEn(el, e.clientX, e.clientY);
+    if (n === undefined) return;
+    cortar(); pos = n; modo = 'leyendo'; botones(); estado.textContent = 'Leyendo…';
+    marcar(el, true); // sin mover la pantalla: ya estás mirando ese punto
+    decir();
+  });
+
   window.addEventListener('pagehide', function () { detener(); });
   preparar();
+  cola.forEach(function (c) { c.el.classList.add('pulsable'); });
+  estado.textContent = 'Toca cualquier parte del texto para escuchar desde ahí.';
   if (guardado()) {
     var seccion = cola[guardado()].el.closest('section');
-    estado.textContent = 'Te quedaste en «' + (seccion ? seccion.querySelector('h2').textContent : 'el principio') + '».';
+    estado.textContent = 'Te quedaste en «' + (seccion ? seccion.querySelector('h2').textContent : 'el principio') + '». Pulsa Continuar o toca otra parte del texto.';
   }
   botones();
 })();
